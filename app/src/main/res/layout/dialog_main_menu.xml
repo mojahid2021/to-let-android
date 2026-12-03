@@ -29,12 +29,13 @@
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <TextView
-                style="@style/ToLetTextHeading"
+            <ImageView
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/menu_sheet_title"
-                android:textSize="20sp" />
+                android:layout_height="38dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart"
+                android:src="@drawable/to_let_logo" />
 
             <TextView
                 style="@style/ToLetTextCaption"

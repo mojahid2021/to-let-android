@@ -128,9 +128,12 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
         PageHeaderView.bindTab(
                 binding.pageHeader,
                 this,
-                PageHeaderView.greetingTitle(requireContext(), user),
-                PageHeaderView.todaySubtitle(requireContext())
+                "",
+                PageHeaderView.greetingTitle(requireContext(), user)
+                        + " · "
+                        + PageHeaderView.todaySubtitle(requireContext())
         );
+        binding.pageHeader.showBrandLogo();
     }
 
     private void observeViewModel() {

@@ -57,6 +57,15 @@
                 android:padding="22dp"
                 android:visibility="gone">
 
+                <ImageView
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginBottom="12dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitStart"
+                    android:src="@drawable/to_let_logo" />
+
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

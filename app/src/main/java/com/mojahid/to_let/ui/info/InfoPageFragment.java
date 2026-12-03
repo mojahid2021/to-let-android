@@ -7,6 +7,7 @@ import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -245,10 +246,15 @@ public class InfoPageFragment extends Fragment {
         params.topMargin = UiKit.dp(ctx, 16);
         sign.setLayoutParams(params);
 
-        TextView english = new TextView(ctx);
-        english.setText(R.string.about_sign_english);
-        TextViewCompat.setTextAppearance(english, R.style.ToLetSignTitle);
-        sign.addView(english);
+        ImageView logo = new ImageView(ctx);
+        logo.setImageResource(R.drawable.to_let_logo);
+        logo.setAdjustViewBounds(true);
+        logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        logo.setContentDescription(getString(R.string.app_name));
+        LinearLayout.LayoutParams logoParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, UiKit.dp(ctx, 64));
+        logoParams.bottomMargin = UiKit.dp(ctx, 6);
+        sign.addView(logo, logoParams);
 
         TextView bangla = new TextView(ctx);
         bangla.setText(R.string.about_sign_bangla);

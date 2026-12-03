@@ -10,6 +10,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -201,6 +202,16 @@ public class AccountFragment extends Fragment {
         block.setBackgroundResource(R.drawable.bg_tile);
         int pad = UiKit.dp(ctx, 18);
         block.setPadding(pad, pad, pad, pad);
+
+        ImageView logo = new ImageView(ctx);
+        logo.setImageResource(R.drawable.to_let_logo);
+        logo.setAdjustViewBounds(true);
+        logo.setScaleType(ImageView.ScaleType.FIT_START);
+        logo.setContentDescription(getString(R.string.app_name));
+        LinearLayout.LayoutParams logoParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.WRAP_CONTENT, UiKit.dp(ctx, 48));
+        logoParams.bottomMargin = UiKit.dp(ctx, 10);
+        block.addView(logo, logoParams);
 
         TextView body = new TextView(ctx);
         body.setText(R.string.account_signed_out_body);

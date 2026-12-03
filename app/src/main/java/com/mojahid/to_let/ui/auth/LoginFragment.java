@@ -78,8 +78,8 @@ public class LoginFragment extends Fragment {
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
-                getString(R.string.app_name),
                 getString(R.string.login_button),
+                null,
                 v -> {
                     if (navigator != null) navigator.navigateBack();
                 }

@@ -88,7 +88,7 @@ public class VerifyOtpFragment extends Fragment {
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
-                getString(R.string.app_name),
+                getString(R.string.verify_otp_title),
                 "Step 2 of 2",
                 v -> {
                     if (navigator != null) navigator.navigateBack();

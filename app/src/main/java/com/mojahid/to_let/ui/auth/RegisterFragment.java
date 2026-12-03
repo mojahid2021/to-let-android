@@ -81,7 +81,7 @@ public class RegisterFragment extends Fragment {
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
-                getString(R.string.app_name),
+                getString(R.string.account_btn_register),
                 "Step 1 of 2",
                 v -> {
                     if (navigator != null) navigator.navigateBack();

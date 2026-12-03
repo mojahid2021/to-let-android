@@ -134,11 +134,18 @@ public class PageHeaderView extends FrameLayout {
         }
     }
 
+    public void showBrandLogo() {
+        binding.ivHeaderLogo.setVisibility(View.VISIBLE);
+        binding.tvHeaderTitle.setVisibility(View.GONE);
+    }
+
     public void setTitle(@StringRes int titleRes) {
         setTitle(getContext().getString(titleRes));
     }
 
     public void setTitle(@Nullable CharSequence title) {
+        binding.ivHeaderLogo.setVisibility(View.GONE);
+        binding.tvHeaderTitle.setVisibility(View.VISIBLE);
         binding.tvHeaderTitle.setText(title != null ? title : "");
     }
 

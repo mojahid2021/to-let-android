@@ -27,4 +27,9 @@
     <string name="detail_watch_video">Watch video tour</string>
     <string name="detail_virtual_tour">Open virtual tour</string>
     <string name="detail_open_in_maps">View address</string>
+    <string name="book_visit_pick_date">Select date</string>
+    <string name="book_visit_pick_time">Select time</string>
+    <string name="book_visit_prev_month">Previous month</string>
+    <string name="book_visit_next_month">Next month</string>
+    <string name="book_visit_time_past_hint">Please choose a future time for today.</string>
 </resources>

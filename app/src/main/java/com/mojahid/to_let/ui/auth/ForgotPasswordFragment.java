@@ -81,7 +81,7 @@ public class ForgotPasswordFragment extends Fragment {
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
-                getString(R.string.app_name),
+                getString(R.string.forgot_step1_title),
                 "Account recovery",
                 v -> {
                     if (Boolean.TRUE.equals(viewModel.getCodeSentStep().getValue())) {

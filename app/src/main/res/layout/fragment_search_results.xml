@@ -250,19 +250,13 @@
                             android:paddingEnd="20dp"
                             android:paddingBottom="24dp">
 
-                            <FrameLayout
-                                android:layout_width="64dp"
-                                android:layout_height="64dp"
-                                android:background="@drawable/bg_soft_card">
-
-                                <ImageView
-                                    android:layout_width="28dp"
-                                    android:layout_height="28dp"
-                                    android:layout_gravity="center"
-                                    android:contentDescription="@null"
-                                    android:src="@drawable/ic_brand_home"
-                                    app:tint="@color/brand_primary" />
-                            </FrameLayout>
+                            <ImageView
+                                android:layout_width="wrap_content"
+                                android:layout_height="52dp"
+                                android:adjustViewBounds="true"
+                                android:contentDescription="@string/app_name"
+                                android:scaleType="fitCenter"
+                                android:src="@drawable/to_let_logo" />
 
                             <TextView
                                 style="@style/ToLetTextHeading"

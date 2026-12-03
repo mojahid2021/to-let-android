@@ -173,19 +173,13 @@
                 android:padding="20dp"
                 android:visibility="gone">
 
-                <FrameLayout
-                    android:layout_width="52dp"
+                <ImageView
+                    android:layout_width="wrap_content"
                     android:layout_height="52dp"
-                    android:background="@drawable/bg_home_step_badge">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_buildings"
-                        app:tint="@color/brand_primary" />
-                </FrameLayout>
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
+                    android:scaleType="fitCenter"
+                    android:src="@drawable/to_let_logo" />
 
                 <TextView
                     android:id="@+id/tv_home_empty_title"
