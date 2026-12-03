@@ -18,10 +18,10 @@
             android:orientation="vertical"
             android:paddingBottom="96dp">
 
-            <!-- Tall Hero Photo Carousel -->
+            <!-- Tall Edge-to-Edge Hero Photo Carousel with Overlaid Title & Counter -->
             <FrameLayout
                 android:layout_width="match_parent"
-                android:layout_height="310dp">
+                android:layout_height="380dp">
 
                 <androidx.viewpager2.widget.ViewPager2
                     android:id="@+id/pager_photos"
@@ -29,20 +29,39 @@
                     android:layout_height="match_parent"
                     android:background="@color/bg_segmented_track" />
 
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="108dp"
+                    android:layout_gravity="top"
+                    android:background="@drawable/bg_detail_hero_top_scrim" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="196dp"
+                    android:layout_gravity="bottom"
+                    android:background="@drawable/bg_detail_hero_scrim" />
+
                 <LinearLayout
+                    android:id="@+id/hero_top_bar"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="top"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:padding="16dp">
+                    android:paddingStart="18dp"
+                    android:paddingTop="12dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="12dp">
 
                     <ImageView
                         android:id="@+id/btn_back"
                         style="@style/ToLetCircularButton"
-                        android:background="@drawable/bg_header_circle_btn"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_detail_hero_btn"
                         android:contentDescription="@string/back"
-                        android:elevation="4dp"
+                        android:elevation="2dp"
+                        android:padding="10dp"
                         android:src="@drawable/ic_chevron_back"
                         app:tint="@color/text_primary" />
 
@@ -54,25 +73,84 @@
                     <ImageView
                         android:id="@+id/btn_bookmark"
                         style="@style/ToLetCircularButton"
-                        android:background="@drawable/bg_header_circle_btn"
-                        android:contentDescription="Save building"
-                        android:elevation="4dp"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:background="@drawable/bg_detail_hero_btn"
+                        android:contentDescription="@string/home_save_property"
+                        android:elevation="2dp"
+                        android:padding="10dp"
                         android:src="@drawable/ic_heart_outline"
-                        app:tint="@color/favorite_heart" />
+                        app:tint="@color/text_primary" />
+
+                    <ImageView
+                        android:id="@+id/btn_share"
+                        style="@style/ToLetCircularButton"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginStart="8dp"
+                        android:background="@drawable/bg_detail_hero_btn"
+                        android:contentDescription="@string/detail_share_cd"
+                        android:elevation="2dp"
+                        android:padding="10dp"
+                        android:src="@drawable/ic_share"
+                        app:tint="@color/text_primary" />
                 </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tv_photo_counter"
-                    style="@style/ToLetPill"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginEnd="16dp"
-                    android:layout_marginBottom="34dp"
-                    android:background="@drawable/bg_featured_pill"
-                    android:textColor="@color/white"
-                    android:visibility="gone" />
+                <!-- Hero Bottom Title + Address + Page Counter -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="bottom"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="38dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tv_building_title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/archivo_bold"
+                            android:letterSpacing="-0.02"
+                            android:lineSpacingMultiplier="1.08"
+                            android:maxLines="2"
+                            android:textColor="@color/white"
+                            android:textSize="24sp" />
+
+                        <TextView
+                            android:id="@+id/tv_building_address"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/archivo"
+                            android:maxLines="1"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="13.5sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_photo_counter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:fontFamily="@font/archivo_bold"
+                        android:paddingBottom="1dp"
+                        android:textColor="#F2FFFFFF"
+                        android:textSize="12.5sp"
+                        android:visibility="gone" />
+                </LinearLayout>
             </FrameLayout>
 
-            <!-- White Rounded Content Sheet -->
+            <!-- White Rounded Content Sheet with Handle -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -80,14 +158,21 @@
                 android:background="@drawable/bg_bottom_sheet"
                 android:orientation="vertical"
                 android:paddingStart="20dp"
-                android:paddingTop="22dp"
+                android:paddingTop="10dp"
                 android:paddingEnd="20dp">
+
+                <View
+                    android:layout_width="38dp"
+                    android:layout_height="4dp"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginBottom="14dp"
+                    android:background="@drawable/bg_sheet_handle" />
 
                 <com.mojahid.to_let.ui.common.AlertBannerView
                     android:id="@+id/alert_banner"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="12dp" />
+                    android:layout_marginBottom="10dp" />
 
                 <ProgressBar
                     android:id="@+id/progress_loading"
@@ -97,61 +182,70 @@
                     android:layout_marginVertical="24dp"
                     android:visibility="gone" />
 
-                <!-- Title + Price /Month Row -->
+                <!-- Starting Rent + Availability Pill Row -->
                 <LinearLayout
+                    android:id="@+id/layout_sheet_summary"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="bottom"
+                    android:gravity="center_vertical"
                     android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tv_building_title"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:ellipsize="end"
-                        android:fontFamily="@font/archivo_bold"
-                        android:letterSpacing="-0.02"
-                        android:maxLines="2"
-                        android:textColor="@color/text_primary"
-                        android:textSize="21sp" />
 
                     <LinearLayout
                         android:id="@+id/layout_starting_price"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="10dp"
-                        android:gravity="bottom"
-                        android:orientation="horizontal"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
                         android:visibility="gone">
 
                         <TextView
-                            android:id="@+id/tv_starting_price"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/archivo_bold"
-                            android:letterSpacing="-0.02"
-                            android:textColor="@color/text_primary"
-                            android:textSize="17sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="2dp"
                             android:fontFamily="@font/archivo"
-                            android:text="@string/home_per_month"
+                            android:text="@string/detail_starting_from"
                             android:textColor="@color/text_secondary"
                             android:textSize="11.5sp" />
-                    </LinearLayout>
-                </LinearLayout>
 
-                <TextView
-                    android:id="@+id/tv_building_address"
-                    style="@style/ToLetTextSubheading"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="4dp"
-                    android:textSize="13.5sp" />
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="1dp"
+                            android:gravity="bottom"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/tv_starting_price"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/archivo_bold"
+                                android:letterSpacing="-0.02"
+                                android:textColor="@color/text_primary"
+                                android:textSize="21sp" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="3dp"
+                                android:paddingBottom="2dp"
+                                android:fontFamily="@font/archivo"
+                                android:text="@string/home_per_month"
+                                android:textColor="@color/text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tv_header_avail_pill"
+                        style="@style/ToLetPill"
+                        android:background="@drawable/bg_pill_mint"
+                        android:paddingStart="12dp"
+                        android:paddingTop="6dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="6dp"
+                        android:textColor="@color/status_success_dark"
+                        android:textSize="12sp"
+                        android:visibility="gone" />
+                </LinearLayout>
 
                 <!-- Soft-Gray Spec Pills Row (3 Beds, 3 Baths, 600 Sqft, Type, Floors, Host) -->
                 <HorizontalScrollView

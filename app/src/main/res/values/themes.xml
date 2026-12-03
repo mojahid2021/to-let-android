@@ -11,8 +11,9 @@
         <item name="android:textColorSecondary">@color/text_secondary</item>
         <item name="android:windowBackground">@color/bg_canvas</item>
         <item name="android:colorBackground">@color/bg_canvas</item>
-        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
         <item name="android:windowLightStatusBar">true</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>

@@ -1,6 +1,7 @@
 package com.mojahid.to_let.ui.tenant.flat;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -10,6 +11,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
@@ -19,6 +23,7 @@ import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentFlatDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
+import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
 import com.mojahid.to_let.util.DateTimeUtils;
 
@@ -30,7 +35,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-public class FlatDetailFragment extends Fragment {
+public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
 
     private static final String ARG_PROPERTY = "arg_property";
     private static final String ARG_FLAT = "arg_flat";
@@ -84,9 +89,24 @@ public class FlatDetailFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(FlatDetailViewModel.class);
 
+        final int baseTopPadding = binding.heroTopBar.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(binding.heroTopBar, (v, insets) -> {
+            Insets statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(
+                    v.getPaddingLeft(),
+                    baseTopPadding + statusBars.top,
+                    v.getPaddingRight(),
+                    v.getPaddingBottom()
+            );
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(binding.heroTopBar);
+
         binding.btnBack.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });
+
+        binding.btnShare.setOnClickListener(v -> shareFlat());
 
         photoAdapter = new PhotoSlideAdapter();
         binding.pagerFlatPhotos.setAdapter(photoAdapter);
@@ -187,12 +207,36 @@ public class FlatDetailFragment extends Fragment {
         }
     }
 
+    private void shareFlat() {
+        if (property == null || flat == null) return;
+        String flatLabel = flat.getFlatNumber() != null ? flat.getFlatNumber() : "-";
+        StringBuilder text = new StringBuilder();
+        if (property.getTitle() != null) {
+            text.append(property.getTitle()).append(" — ");
+        }
+        text.append("Flat ").append(flatLabel);
+        String addr = property.getAddress() != null ? property.getAddress() : "";
+        String city = property.getCity() != null ? property.getCity() : "";
+        String fullAddress = city.isEmpty() ? addr : (addr.isEmpty() ? city : addr + ", " + city);
+        if (!fullAddress.isEmpty()) {
+            text.append("\n").append(fullAddress);
+        }
+        text.append("\n").append(DateTimeUtils.formatCurrencyBdt(flat.getRentAmount()))
+                .append(getString(R.string.home_per_month));
+
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_SUBJECT, property.getTitle() + " - Flat " + flatLabel);
+        intent.putExtra(Intent.EXTRA_TEXT, text.toString());
+        startActivity(Intent.createChooser(intent, getString(R.string.detail_share_chooser)));
+    }
+
     private void updatePhotoCounter(int position) {
         if (property == null || flat == null) return;
         List<String> photos = !flat.getImages().isEmpty() ? flat.getImages() : property.getImages();
         if (photos.size() > 1) {
             binding.tvPhotoCounter.setVisibility(View.VISIBLE);
-            binding.tvPhotoCounter.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, photos.size()));
+            binding.tvPhotoCounter.setText(getString(R.string.detail_photo_counter_of, position + 1, photos.size()));
         } else {
             binding.tvPhotoCounter.setVisibility(View.GONE);
         }

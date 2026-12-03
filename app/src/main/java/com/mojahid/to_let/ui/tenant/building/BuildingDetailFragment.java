@@ -1,6 +1,7 @@
 package com.mojahid.to_let.ui.tenant.building;
 
 import android.content.Context;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -8,6 +9,11 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.widget.ImageViewCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -19,6 +25,7 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.FragmentBuildingDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
+import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
 import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
@@ -32,7 +39,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-public class BuildingDetailFragment extends Fragment {
+public class BuildingDetailFragment extends Fragment implements FullBleedStatusBar {
 
     private static final String ARG_PROPERTY_ID = "arg_property_id";
 
@@ -85,6 +92,19 @@ public class BuildingDetailFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(BuildingDetailViewModel.class);
 
+        final int baseTopPadding = binding.heroTopBar.getPaddingTop();
+        ViewCompat.setOnApplyWindowInsetsListener(binding.heroTopBar, (v, insets) -> {
+            Insets statusBars = insets.getInsets(WindowInsetsCompat.Type.statusBars());
+            v.setPadding(
+                    v.getPaddingLeft(),
+                    baseTopPadding + statusBars.top,
+                    v.getPaddingRight(),
+                    v.getPaddingBottom()
+            );
+            return insets;
+        });
+        ViewCompat.requestApplyInsets(binding.heroTopBar);
+
         photoAdapter = new PhotoSlideAdapter();
         binding.pagerPhotos.setAdapter(photoAdapter);
 
@@ -108,11 +128,11 @@ public class BuildingDetailFragment extends Fragment {
         binding.btnBookmark.setOnClickListener(v -> {
             if (propertyId != null && !propertyId.isEmpty()) {
                 boolean saved = viewModel.toggleSaved(propertyId);
-                binding.btnBookmark.setImageResource(
-                        saved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline
-                );
+                applyBookmarkVisual(saved);
             }
         });
+
+        binding.btnShare.setOnClickListener(v -> shareBuilding());
 
         binding.btnMessageLandlord.setOnClickListener(v -> {
             PropertyDto prop = viewModel.getProperty().getValue();
@@ -146,9 +166,46 @@ public class BuildingDetailFragment extends Fragment {
 
     private void updateBookmarkIcon() {
         boolean saved = propertyId != null && viewModel.isSaved(propertyId);
+        applyBookmarkVisual(saved);
+    }
+
+    private void applyBookmarkVisual(boolean saved) {
         binding.btnBookmark.setImageResource(
                 saved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline
         );
+        int tintColor = ContextCompat.getColor(
+                requireContext(),
+                saved ? R.color.home_heart_saved : R.color.text_primary
+        );
+        ImageViewCompat.setImageTintList(
+                binding.btnBookmark,
+                android.content.res.ColorStateList.valueOf(tintColor)
+        );
+    }
+
+    private void shareBuilding() {
+        PropertyDto prop = viewModel.getProperty().getValue();
+        if (prop == null) return;
+        StringBuilder text = new StringBuilder();
+        if (prop.getTitle() != null) {
+            text.append(prop.getTitle());
+        }
+        String addr = prop.getAddress() != null ? prop.getAddress() : "";
+        String city = prop.getCity() != null ? prop.getCity() : "";
+        String fullAddress = city.isEmpty() ? addr : (addr.isEmpty() ? city : addr + ", " + city);
+        if (!fullAddress.isEmpty()) {
+            text.append("\n").append(fullAddress);
+        }
+        CharSequence price = binding.tvStartingPrice.getText();
+        if (price != null && price.length() > 0 && binding.layoutStartingPrice.getVisibility() == View.VISIBLE) {
+            text.append("\n").append(getString(R.string.detail_starting_from))
+                    .append(" ").append(price).append(getString(R.string.home_per_month));
+        }
+        Intent intent = new Intent(Intent.ACTION_SEND);
+        intent.setType("text/plain");
+        intent.putExtra(Intent.EXTRA_SUBJECT, prop.getTitle());
+        intent.putExtra(Intent.EXTRA_TEXT, text.toString());
+        startActivity(Intent.createChooser(intent, getString(R.string.detail_share_chooser)));
     }
 
     private void updatePhotoCounter(int position) {
@@ -156,7 +213,7 @@ public class BuildingDetailFragment extends Fragment {
         int count = prop != null ? prop.getImages().size() : 0;
         if (count > 1) {
             binding.tvPhotoCounter.setVisibility(View.VISIBLE);
-            binding.tvPhotoCounter.setText(String.format(Locale.getDefault(), "%d / %d", position + 1, count));
+            binding.tvPhotoCounter.setText(getString(R.string.detail_photo_counter_of, position + 1, count));
         } else {
             binding.tvPhotoCounter.setVisibility(View.GONE);
         }
@@ -297,9 +354,23 @@ public class BuildingDetailFragment extends Fragment {
         if (!showFilter) availableOnly = false;
 
         binding.tvFlatsHeading.setText(getString(R.string.building_flats_heading, total));
-        binding.tvAvailableCount.setText(available > 0
+        String availLabel = available > 0
                 ? getString(R.string.building_available_count, available)
-                : getString(R.string.building_fully_rented));
+                : getString(R.string.building_fully_rented);
+        binding.tvAvailableCount.setText(availLabel);
+        if (total > 0) {
+            binding.tvHeaderAvailPill.setVisibility(View.VISIBLE);
+            binding.tvHeaderAvailPill.setText(availLabel);
+            binding.tvHeaderAvailPill.setBackgroundResource(
+                    available > 0 ? R.drawable.bg_pill_mint : R.drawable.bg_pill_grey
+            );
+            binding.tvHeaderAvailPill.setTextColor(ContextCompat.getColor(
+                    requireContext(),
+                    available > 0 ? R.color.status_success_dark : R.color.text_secondary
+            ));
+        } else {
+            binding.tvHeaderAvailPill.setVisibility(View.GONE);
+        }
 
         binding.toggleFlatFilter.setVisibility(showFilter ? View.VISIBLE : View.GONE);
         binding.btnFilterAll.setText(getString(R.string.building_filter_all, total));
