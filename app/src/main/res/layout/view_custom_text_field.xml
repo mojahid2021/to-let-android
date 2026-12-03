@@ -41,22 +41,16 @@
             android:textColorHint="@color/text_muted"
             android:textSize="14sp" />
 
-        <TextView
+        <ImageButton
             android:id="@+id/btn_toggle_password"
-            android:layout_width="wrap_content"
-            android:layout_height="28dp"
-            android:layout_marginStart="8dp"
-            android:background="@drawable/bg_password_toggle_pill"
-            android:clickable="true"
-            android:focusable="true"
-            android:fontFamily="@font/archivo_bold"
-            android:gravity="center"
-            android:minWidth="48dp"
-            android:paddingStart="10dp"
-            android:paddingEnd="10dp"
-            android:text="@string/show_password"
-            android:textColor="@color/brand_primary"
-            android:textSize="12sp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginStart="6dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/show_password"
+            android:padding="8dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_eye_open"
             android:visibility="gone" />
     </LinearLayout>
 

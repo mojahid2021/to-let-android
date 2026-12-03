@@ -11,16 +11,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <com.mojahid.to_let.ui.common.MainSheetView
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true"
-            android:overScrollMode="never">
+        android:layout_weight="1"
+        android:background="@color/bg_canvas"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -132,6 +129,5 @@
                 android:text="@string/create_account_link" />
         </LinearLayout>
         </LinearLayout>
-        </ScrollView>
-    </com.mojahid.to_let.ui.common.MainSheetView>
+    </ScrollView>
 </LinearLayout>

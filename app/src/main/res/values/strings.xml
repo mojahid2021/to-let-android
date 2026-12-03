@@ -66,6 +66,8 @@
     <string name="phone_helper">Your landlord and our team use this number to reach you.</string>
     <string name="create_password_label">Create a password</string>
     <string name="password_min_helper">Use at least 6 characters.</string>
+    <string name="confirm_password_label">Confirm password</string>
+    <string name="confirm_password_hint">Re-enter your password</string>
     <string name="terms_prefix">By continuing you agree to our </string>
     <string name="terms_link">Terms</string>
     <string name="terms_and"> and </string>

@@ -15,6 +15,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.AutoCompleteTextView;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -38,7 +39,7 @@ public class CustomTextField extends LinearLayout {
     private LinearLayout inputContainer;
     private ImageView ivLeadingIcon;
     private EditText editText;
-    private TextView btnTogglePassword;
+    private ImageButton btnTogglePassword;
     private LinearLayout footer;
     private TextView tvHelper;
     private TextView tvCounter;
@@ -153,18 +154,22 @@ public class CustomTextField extends LinearLayout {
         btnTogglePassword.setVisibility(View.VISIBLE);
         editText.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
-        btnTogglePassword.setText(R.string.show_password);
+        btnTogglePassword.setImageResource(R.drawable.ic_eye_open);
+        btnTogglePassword.setContentDescription(getContext().getString(R.string.show_password));
 
         btnTogglePassword.setOnClickListener(v -> {
             isPasswordVisible = !isPasswordVisible;
             int selection = editText.getSelectionEnd();
             if (isPasswordVisible) {
                 editText.setTransformationMethod(null);
-                btnTogglePassword.setText(R.string.hide_password);
+                btnTogglePassword.setImageResource(R.drawable.ic_eye_closed);
+                btnTogglePassword.setContentDescription(getContext().getString(R.string.hide_password));
             } else {
                 editText.setTransformationMethod(PasswordTransformationMethod.getInstance());
-                btnTogglePassword.setText(R.string.show_password);
+                btnTogglePassword.setImageResource(R.drawable.ic_eye_open);
+                btnTogglePassword.setContentDescription(getContext().getString(R.string.show_password));
             }
+            updateVisualState();
             if (selection >= 0) {
                 editText.setSelection(selection);
             }
@@ -306,6 +311,12 @@ public class CustomTextField extends LinearLayout {
         }
         if (ivLeadingIcon.getVisibility() == View.VISIBLE) {
             ivLeadingIcon.setColorFilter(iconTint);
+        }
+        if (btnTogglePassword.getVisibility() == View.VISIBLE) {
+            int toggleTint = isPasswordVisible
+                    ? ContextCompat.getColor(getContext(), R.color.brand_primary)
+                    : iconTint;
+            btnTogglePassword.setColorFilter(toggleTint);
         }
     }
 

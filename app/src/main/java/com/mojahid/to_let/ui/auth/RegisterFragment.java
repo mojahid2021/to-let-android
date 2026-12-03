@@ -70,8 +70,9 @@ public class RegisterFragment extends Fragment {
         binding.fieldLastName.setImeOptions(EditorInfo.IME_ACTION_NEXT);
         binding.fieldEmail.setImeOptions(EditorInfo.IME_ACTION_NEXT);
         binding.fieldPhone.setImeOptions(EditorInfo.IME_ACTION_NEXT);
-        binding.fieldPassword.setImeOptions(EditorInfo.IME_ACTION_DONE);
-        binding.fieldPassword.setOnEditorActionListener((v, actionId, event) -> {
+        binding.fieldPassword.setImeOptions(EditorInfo.IME_ACTION_NEXT);
+        binding.fieldConfirmPassword.setImeOptions(EditorInfo.IME_ACTION_DONE);
+        binding.fieldConfirmPassword.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 attemptRegister();
                 return true;
@@ -194,21 +195,24 @@ public class RegisterFragment extends Fragment {
         String email = binding.fieldEmail.getTrimmedText();
         String normalizedPhone = InputValidator.normalizePhone(binding.fieldPhone.getText());
         String password = binding.fieldPassword.getText();
+        String confirmPassword = binding.fieldConfirmPassword.getText();
 
         String firstErr = InputValidator.validateName(firstName, "First name");
         String lastErr = InputValidator.validateName(lastName, "Last name");
         String emailErr = InputValidator.validateEmail(email);
         String phoneErr = InputValidator.validatePhone(normalizedPhone);
         String passErr = InputValidator.validatePassword(password, 100);
+        String confirmErr = InputValidator.validateConfirmPassword(password, confirmPassword);
 
         binding.fieldFirstName.setErrorMessage(firstErr);
         binding.fieldLastName.setErrorMessage(lastErr);
         binding.fieldEmail.setErrorMessage(emailErr);
         binding.fieldPhone.setErrorMessage(phoneErr);
         binding.fieldPassword.setErrorMessage(passErr);
+        binding.fieldConfirmPassword.setErrorMessage(confirmErr);
 
         if (firstErr != null || lastErr != null || emailErr != null
-                || phoneErr != null || passErr != null) {
+                || phoneErr != null || passErr != null || confirmErr != null) {
             return;
         }
 

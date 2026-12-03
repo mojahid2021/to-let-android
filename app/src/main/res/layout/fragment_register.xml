@@ -11,16 +11,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content" />
 
-    <com.mojahid.to_let.ui.common.MainSheetView
+    <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1">
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true"
-            android:overScrollMode="never">
+        android:layout_weight="1"
+        android:background="@color/bg_canvas"
+        android:fillViewport="true"
+        android:overScrollMode="never">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -140,6 +137,17 @@
             android:layout_marginTop="5dp"
             android:text="@string/password_min_helper" />
 
+        <com.mojahid.to_let.ui.common.CustomTextField
+            android:id="@+id/field_confirm_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            app:fieldHint="@string/confirm_password_hint"
+            app:fieldIcon="@drawable/ic_lock"
+            app:fieldLabel="@string/confirm_password_label"
+            app:fieldMaxLength="100"
+            app:isPassword="true" />
+
         <Space
             android:layout_width="0dp"
             android:layout_height="0dp"
@@ -160,6 +168,5 @@
             android:layout_height="48dp"
             app:buttonText="@string/send_code_button" />
         </LinearLayout>
-        </ScrollView>
-    </com.mojahid.to_let.ui.common.MainSheetView>
+    </ScrollView>
 </LinearLayout>
