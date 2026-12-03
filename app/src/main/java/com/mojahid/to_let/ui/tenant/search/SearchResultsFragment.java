@@ -1,5 +1,6 @@
 package com.mojahid.to_let.ui.tenant.search;
 
+import com.mojahid.to_let.ui.common.UiKit;
 import android.content.Context;
 import android.os.Bundle;
 import android.text.Editable;
@@ -26,6 +27,8 @@ import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentSearchResultsBinding;
 import com.mojahid.to_let.ui.AppNavigator;
+import com.mojahid.to_let.ui.common.PageHeaderView;
+import com.mojahid.to_let.ui.shell.MainShellFragment;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
@@ -33,8 +36,10 @@ import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.Marker;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 public class SearchResultsFragment extends Fragment {
 
@@ -151,16 +156,19 @@ public class SearchResultsFragment extends Fragment {
     }
 
     private void setupListeners() {
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        bindHeader();
         binding.btnMapBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
+            if (getParentFragment() instanceof MainShellFragment) {
+                setMapMode(false);
+            } else if (navigator != null) {
+                navigator.navigateBack();
+            }
         });
         binding.btnMapSearch.setOnClickListener(v -> openFilterSheet());
 
         binding.swipeRefresh.setColorSchemeResources(R.color.brand_primary);
         binding.swipeRefresh.setOnRefreshListener(() -> viewModel.searchFirstPage());
+        bindCategoryChips();
 
         binding.etCityQuery.addTextChangedListener(new TextWatcher() {
             @Override
@@ -226,6 +234,28 @@ public class SearchResultsFragment extends Fragment {
         binding.btnTryChattogram.setOnClickListener(v -> retryWithCity("Chattogram"));
     }
 
+    private void bindHeader() {
+        if (binding == null) return;
+        boolean inShellTab = getParentFragment() instanceof MainShellFragment;
+        if (inShellTab) {
+            PageHeaderView.bindTab(
+                    binding.pageHeader,
+                    this,
+                    getString(R.string.tab_explore),
+                    getString(R.string.header_explore_subtitle)
+            );
+        } else {
+            String city = viewModel.getCity();
+            String title = (city != null && !city.isEmpty()) ? city : getString(R.string.tab_explore);
+            PageHeaderView.bindBack(
+                    binding.pageHeader,
+                    this,
+                    title,
+                    getString(R.string.header_explore_subtitle)
+            );
+        }
+    }
+
     private void retryWithCity(@NonNull String city) {
         viewModel.clearAllFilters();
         viewModel.setCity(city);
@@ -252,22 +282,55 @@ public class SearchResultsFragment extends Fragment {
         sheet.show(getChildFragmentManager(), "search_filters");
     }
 
+    private static final String[] CATEGORY_TYPES = {null, "APARTMENT", "HOUSE", "PENTHOUSE", "STUDIO"};
+    private static final int[] CATEGORY_LABELS = {
+            R.string.home_cat_all, R.string.home_cat_apartment, R.string.home_cat_house,
+            R.string.home_cat_penthouse, R.string.home_cat_studio};
+    private final List<TextView> categoryChips = new ArrayList<>();
+
+    private void bindCategoryChips() {
+        for (int i = 0; i < CATEGORY_TYPES.length; i++) {
+            String type = CATEGORY_TYPES[i];
+            TextView chip = UiKit.createChip(requireContext(), getString(CATEGORY_LABELS[i]),
+                    v -> onCategoryPicked(type));
+            binding.chipGroupCategories.addView(chip);
+            categoryChips.add(chip);
+        }
+        syncCategoryChips();
+    }
+
+    private void onCategoryPicked(@Nullable String type) {
+        if (Objects.equals(type, viewModel.getPropertyType())) return;
+        viewModel.setFilters(type, viewModel.getMaxRent(), viewModel.getBedrooms());
+        renderActiveFilterChips();
+        viewModel.searchFirstPage();
+    }
+
+    /** Shows the category that matches the current type; the filter sheet and chips can change it too. */
+    private void syncCategoryChips() {
+        String current = viewModel.getPropertyType();
+        for (int i = 0; i < categoryChips.size(); i++) {
+            UiKit.setChipSelected(categoryChips.get(i), Objects.equals(CATEGORY_TYPES[i], current));
+        }
+    }
+
     private void setMapMode(boolean mapMode) {
         isMapMode = mapMode;
         binding.btnModeList.setBackgroundResource(mapMode ? 0 : R.drawable.bg_chip_selected);
         binding.btnModeList.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                mapMode ? R.color.text_secondary : R.color.white
+                mapMode ? R.color.text_secondary : R.color.navy_primary
         ));
         binding.btnModeMap.setBackgroundResource(mapMode ? R.drawable.bg_chip_selected : 0);
         binding.btnModeMap.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                mapMode ? R.color.white : R.color.text_secondary
+                mapMode ? R.color.navy_primary : R.color.text_secondary
         ));
         updateVisibilityForResults(viewModel.getResults().getValue());
     }
 
     private void renderActiveFilterChips() {
+        syncCategoryChips();
         binding.layoutActiveChips.removeAllViews();
         boolean hasAny = false;
 
@@ -522,6 +585,7 @@ public class SearchResultsFragment extends Fragment {
     public void onResume() {
         super.onResume();
         if (binding != null) {
+            bindHeader();
             binding.mapView.onResume();
         }
     }

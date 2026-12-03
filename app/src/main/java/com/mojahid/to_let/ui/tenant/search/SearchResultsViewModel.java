@@ -20,7 +20,7 @@ import java.util.List;
 
 public class SearchResultsViewModel extends AndroidViewModel {
 
-    private static final int PAGE_SIZE = 20;
+    private static final int PAGE_SIZE = 12;   // website Explore: limit 12
 
     private final PropertyRepository propertyRepository;
 

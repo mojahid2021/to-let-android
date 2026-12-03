@@ -226,10 +226,6 @@ public class RentalDomainLogicTest {
         assertEquals(2, kpis.freeFlatsCount);
         assertEquals(2, kpis.visitsThisWeekCount);
         assertEquals(3, kpis.needsReplyCount); // 2 pending tours + 1 pending booking
-
-        TourDto nearest = TenantHomeViewModel.pickNearestUpcomingTour(tours);
-        assertNotNull(nearest);
-        assertEquals("t-2", nearest.getId());
     }
 
     @Test

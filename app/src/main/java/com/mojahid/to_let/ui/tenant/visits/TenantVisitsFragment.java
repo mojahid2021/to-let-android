@@ -91,15 +91,15 @@ public class TenantVisitsFragment extends Fragment implements TenantVisitsAdapte
     private void updateTabUi(int activeTab) {
         binding.tabUpcoming.setBackgroundResource(activeTab == 0 ? R.drawable.bg_chip_selected : 0);
         binding.tabUpcoming.setTextColor(ContextCompat.getColor(
-                requireContext(), activeTab == 0 ? R.color.white : R.color.text_secondary
+                requireContext(), activeTab == 0 ? R.color.navy_primary : R.color.text_secondary
         ));
         binding.tabPast.setBackgroundResource(activeTab == 1 ? R.drawable.bg_chip_selected : 0);
         binding.tabPast.setTextColor(ContextCompat.getColor(
-                requireContext(), activeTab == 1 ? R.color.white : R.color.text_secondary
+                requireContext(), activeTab == 1 ? R.color.navy_primary : R.color.text_secondary
         ));
         binding.tabCancelled.setBackgroundResource(activeTab == 2 ? R.drawable.bg_chip_selected : 0);
         binding.tabCancelled.setTextColor(ContextCompat.getColor(
-                requireContext(), activeTab == 2 ? R.color.white : R.color.text_secondary
+                requireContext(), activeTab == 2 ? R.color.navy_primary : R.color.text_secondary
         ));
     }
 

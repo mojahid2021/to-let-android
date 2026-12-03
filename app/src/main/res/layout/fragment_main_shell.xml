@@ -1,153 +1,177 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_canvas"
     android:clipChildren="false"
-    android:clipToPadding="false">
+    android:clipToPadding="false"
+    android:orientation="vertical">
 
     <FrameLayout
         android:id="@+id/shell_content_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent" />
-
-    <!-- Subtle Bottom Scrim for Floating Navigation Contrast -->
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="96dp"
-        android:layout_gravity="bottom"
-        android:background="@drawable/bg_floating_nav_scrim" />
-
-    <!-- Floating Circular Icon-Only Navigation Bar -->
-    <LinearLayout
-        android:id="@+id/tabbar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="18dp"
+        android:layout_height="0dp"
+        android:layout_weight="1"
         android:clipChildren="false"
-        android:clipToPadding="false"
+        android:clipToPadding="false" />
+
+    <LinearLayout
+        android:id="@+id/bottom_nav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_nav"
+        android:baselineAligned="false"
         android:gravity="center"
         android:orientation="horizontal"
-        android:paddingStart="8dp"
-        android:paddingTop="4dp"
-        android:paddingEnd="8dp"
-        android:paddingBottom="4dp">
+        android:paddingStart="6dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp"
+        android:paddingBottom="10dp">
 
-        <!-- Tab 0 -->
-        <FrameLayout
-            android:id="@+id/tab_0"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_floating_nav_active"
-            android:clickable="true"
-            android:contentDescription="@string/tab_home"
-            android:elevation="6dp"
-            android:focusable="true">
+        <LinearLayout
+            android:id="@+id/nav_home"
+            style="@style/ToLetNavTab">
 
-            <ImageView
-                android:id="@+id/tab_0_icon"
-                android:layout_width="22dp"
-                android:layout_height="22dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_home_filled"
-                app:tint="@color/white" />
-        </FrameLayout>
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_pill"
+                android:duplicateParentState="true">
 
-        <!-- Tab 1 -->
-        <FrameLayout
-            android:id="@+id/tab_1"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_floating_nav_inactive"
-            android:clickable="true"
-            android:contentDescription="@string/tab_visits"
-            android:elevation="6dp"
-            android:focusable="true">
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_home_filled"
+                    app:tint="@color/nav_item_color" />
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/tab_1_icon"
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_calendar_outline"
-                app:tint="@color/text_primary" />
-        </FrameLayout>
+            <TextView
+                android:id="@+id/tv_nav_home"
+                style="@style/ToLetNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tab_home" />
+        </LinearLayout>
 
-        <!-- Tab 2 -->
-        <FrameLayout
-            android:id="@+id/tab_2"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_floating_nav_inactive"
-            android:clickable="true"
-            android:contentDescription="@string/tab_applied"
-            android:elevation="6dp"
-            android:focusable="true">
+        <LinearLayout
+            android:id="@+id/nav_explore"
+            style="@style/ToLetNavTab">
 
-            <ImageView
-                android:id="@+id/tab_2_icon"
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_document"
-                app:tint="@color/text_primary" />
-        </FrameLayout>
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_pill"
+                android:duplicateParentState="true">
 
-        <!-- Tab 3 -->
-        <FrameLayout
-            android:id="@+id/tab_3"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_floating_nav_inactive"
-            android:clickable="true"
-            android:contentDescription="@string/tab_messages"
-            android:elevation="6dp"
-            android:focusable="true">
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_search_filled"
+                    app:tint="@color/nav_item_color" />
+            </FrameLayout>
 
-            <ImageView
-                android:id="@+id/tab_3_icon"
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_messages"
-                app:tint="@color/text_primary" />
-        </FrameLayout>
+            <TextView
+                android:id="@+id/tv_nav_explore"
+                style="@style/ToLetNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tab_explore" />
+        </LinearLayout>
 
-        <!-- Tab 4 -->
-        <FrameLayout
-            android:id="@+id/tab_4"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:background="@drawable/bg_floating_nav_inactive"
-            android:clickable="true"
-            android:contentDescription="@string/tab_profile"
-            android:elevation="6dp"
-            android:focusable="true">
+        <LinearLayout
+            android:id="@+id/nav_saved"
+            style="@style/ToLetNavTab">
 
-            <ImageView
-                android:id="@+id/tab_4_icon"
-                android:layout_width="21dp"
-                android:layout_height="21dp"
-                android:layout_gravity="center"
-                android:contentDescription="@null"
-                android:src="@drawable/ic_person_outline"
-                app:tint="@color/text_primary" />
-        </FrameLayout>
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_pill"
+                android:duplicateParentState="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_heart_filled"
+                    app:tint="@color/nav_item_color" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_nav_saved"
+                style="@style/ToLetNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tab_saved" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_dashboard"
+            style="@style/ToLetNavTab">
+
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_pill"
+                android:duplicateParentState="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_dashboard"
+                    app:tint="@color/nav_item_color" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_nav_dashboard"
+                style="@style/ToLetNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tab_dashboard" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/nav_account"
+            style="@style/ToLetNavTab">
+
+            <FrameLayout
+                android:layout_width="64dp"
+                android:layout_height="32dp"
+                android:background="@drawable/bg_nav_pill"
+                android:duplicateParentState="true">
+
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:duplicateParentState="true"
+                    android:src="@drawable/ic_person_filled"
+                    app:tint="@color/nav_item_color" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_nav_account"
+                style="@style/ToLetNavLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/tab_account" />
+        </LinearLayout>
     </LinearLayout>
-</FrameLayout>
+</LinearLayout>

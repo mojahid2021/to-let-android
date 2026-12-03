@@ -65,7 +65,7 @@ public class BookVisitViewModel extends AndroidViewModel {
             @Nullable String note
     ) {
         if (scheduledDate.getTime() <= System.currentTimeMillis() + 60_000L) {
-            errorMessage.setValue("Please pick a date and time in the future.");
+            errorMessage.setValue("Please pick a future date and time.");
             return;
         }
         String noteError = InputValidator.validateNote(note);

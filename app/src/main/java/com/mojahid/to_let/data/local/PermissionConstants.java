@@ -45,4 +45,14 @@ public final class PermissionConstants {
 
     // Media
     public static final String MEDIA_FILE_CREATE = "media.file.create";
+
+    // Bills and payments (landlord)
+    public static final String BILL_BILL_VIEW = "bill.bill.view";
+    public static final String BILL_SUMMARY_VIEW = "bill.summary.view";
+    public static final String BILL_RENTAL_VIEW = "bill.rental.view";
+    public static final String BILL_RENT_GENERATE = "bill.rent.generate";
+    public static final String BILL_BILL_CREATE = "bill.bill.create";
+    public static final String BILL_BILL_UPDATE = "bill.bill.update";
+    public static final String BILL_STATUS_UPDATE = "bill.bill-status.update";
+    public static final String BILL_PAYMENT_CREATE = "bill.bill-payment.create";
 }

@@ -4,18 +4,20 @@ import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.core.view.WindowInsetsControllerCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 
-import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.dto.BookingDto;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.FlatPayloadDto;
@@ -26,12 +28,19 @@ import com.mojahid.to_let.ui.auth.ForgotPasswordFragment;
 import com.mojahid.to_let.ui.auth.LoginFragment;
 import com.mojahid.to_let.ui.auth.RegisterFragment;
 import com.mojahid.to_let.ui.auth.VerifyOtpFragment;
-import com.mojahid.to_let.ui.auth.WelcomeFragment;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.NavDrawerView;
+import com.mojahid.to_let.ui.dashboard.SectionFragment;
+import com.mojahid.to_let.ui.info.ContactFragment;
+import com.mojahid.to_let.ui.info.InfoPage;
+import com.mojahid.to_let.ui.info.InfoPageFragment;
 import com.mojahid.to_let.ui.landlord.ApplicationReviewFragment;
 import com.mojahid.to_let.ui.landlord.BuildingEditorFragment;
 import com.mojahid.to_let.ui.landlord.FlatEditorFragment;
+import com.mojahid.to_let.ui.listing.ListYourHomeFragment;
 import com.mojahid.to_let.ui.messages.ChatFragment;
+import com.mojahid.to_let.ui.neighborhoods.NeighborhoodDetailFragment;
+import com.mojahid.to_let.ui.neighborhoods.NeighborhoodsFragment;
 import com.mojahid.to_let.ui.profile.BecomeLandlordFragment;
 import com.mojahid.to_let.ui.profile.ChangePasswordFragment;
 import com.mojahid.to_let.ui.profile.EditProfileFragment;
@@ -49,6 +58,10 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
     private static final String TAG_MAIN_SHELL = "main_shell";
 
+    private DrawerLayout drawerLayout;
+    private NavDrawerView navDrawerView;
+    private OnBackPressedCallback drawerBackCallback;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -56,17 +69,63 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         setContentView(R.layout.activity_main);
         configureSystemBarsAppearance();
 
-        View rootContainer = findViewById(R.id.root_container);
+        drawerLayout = findViewById(R.id.drawer_layout);
+        navDrawerView = findViewById(R.id.nav_drawer_view);
         View fragmentContainer = findViewById(R.id.fragment_container);
         View toastOverlayContainer = findViewById(R.id.toast_overlay_container);
-        ViewCompat.setOnApplyWindowInsetsListener(rootContainer, (v, insets) -> {
+
+        drawerLayout.setScrimColor(0x66002D3A);
+        drawerLayout.setDrawerElevation(0f);
+
+        final int drawerBaseTop = navDrawerView.getPaddingTop();
+        final int drawerBaseBottom = navDrawerView.getPaddingBottom();
+
+        ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (v, insets) -> {
             Insets contentInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
             fragmentContainer.setPadding(contentInsets.left, contentInsets.top, contentInsets.right, contentInsets.bottom);
 
             Insets barInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             toastOverlayContainer.setPadding(barInsets.left, barInsets.top, barInsets.right, barInsets.bottom);
+            navDrawerView.setPadding(
+                    barInsets.left,
+                    drawerBaseTop + barInsets.top,
+                    0,
+                    drawerBaseBottom + barInsets.bottom
+            );
             return insets;
         });
+
+        drawerBackCallback = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                closeDrawerIfOpen();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, drawerBackCallback);
+
+        drawerLayout.addDrawerListener(new DrawerLayout.SimpleDrawerListener() {
+            @Override
+            public void onDrawerStateChanged(int newState) {
+                if (newState == DrawerLayout.STATE_DRAGGING || newState == DrawerLayout.STATE_SETTLING) {
+                    if (!drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                        bindDrawerMenu();
+                    }
+                }
+            }
+
+            @Override
+            public void onDrawerOpened(@NonNull View drawerView) {
+                drawerBackCallback.setEnabled(true);
+                bindDrawerMenu();
+            }
+
+            @Override
+            public void onDrawerClosed(@NonNull View drawerView) {
+                drawerBackCallback.setEnabled(false);
+            }
+        });
+
+        getSupportFragmentManager().addOnBackStackChangedListener(this::syncDrawerLockMode);
 
         ToLetApplication app = (ToLetApplication) getApplication();
         app.getSessionEventBus().getSessionExpired().observe(this, event -> {
@@ -81,31 +140,59 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
             }
         });
 
+        // Public-first, like the website: Home is always the first screen. Sign-in is pushed on demand.
         if (savedInstanceState == null) {
-            SessionManager sessionManager = app.getSessionManager();
-            if (sessionManager.hasToken()) {
-                navigateToMainShell();
-            } else {
-                navigateToWelcome();
-            }
+            navigateToMainShell();
+        } else {
+            syncDrawerLockMode();
         }
     }
 
     @Override
-    public void navigateToWelcome() {
-        clearBackStack();
-        replaceRoot(WelcomeFragment.newInstance(), null);
+    public void openDrawerMenu() {
+        if (drawerLayout == null) return;
+        bindDrawerMenu();
+        drawerLayout.openDrawer(GravityCompat.START);
+    }
+
+    private void closeDrawerIfOpen() {
+        if (drawerLayout != null && drawerLayout.isDrawerOpen(GravityCompat.START)) {
+            drawerLayout.closeDrawer(GravityCompat.START);
+        }
+    }
+
+    private void bindDrawerMenu() {
+        if (navDrawerView == null) return;
+        ToLetApplication app = (ToLetApplication) getApplication();
+        Fragment shell = getSupportFragmentManager().findFragmentByTag(TAG_MAIN_SHELL);
+        if (!(shell instanceof MainShellFragment)) {
+            shell = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        }
+        int activeTab = (shell instanceof MainShellFragment)
+                ? ((MainShellFragment) shell).getCurrentTab()
+                : MainShellFragment.TAB_HOME;
+        navDrawerView.bind(app.getSessionManager(), activeTab, this, this::closeDrawerIfOpen);
+    }
+
+    private void syncDrawerLockMode() {
+        if (drawerLayout == null) return;
+        boolean atRoot = getSupportFragmentManager().getBackStackEntryCount() == 0;
+        drawerLayout.setDrawerLockMode(atRoot
+                ? DrawerLayout.LOCK_MODE_UNLOCKED
+                : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
+        if (!atRoot) {
+            closeDrawerIfOpen();
+        }
     }
 
     @Override
     public void navigateToLogin(@Nullable String infoMessage) {
+        closeDrawerIfOpen();
         if (infoMessage != null && !infoMessage.isEmpty()) {
             clearBackStack();
-            replaceRoot(WelcomeFragment.newInstance(), null);
-            pushFragment(LoginFragment.newInstance(infoMessage));
-        } else {
-            pushFragment(LoginFragment.newInstance(null));
+            ensureShellRoot();
         }
+        pushFragment(LoginFragment.newInstance(infoMessage));
     }
 
     @Override
@@ -123,15 +210,23 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         pushFragment(ForgotPasswordFragment.newInstance());
     }
 
+    /** After signing in, return to the screen that asked for it; otherwise open Account. */
     @Override
     public void navigateToProfile() {
-        navigateToMainShell();
+        FragmentManager fm = getSupportFragmentManager();
+        if (fm.getBackStackEntryCount() > 0) {
+            fm.popBackStack();
+        } else {
+            switchShellTab(MainShellFragment.TAB_ACCOUNT);
+        }
+        refreshSessionPermissionsSilently();
     }
 
     @Override
     public void navigateToMainShell() {
         clearBackStack();
         replaceRoot(MainShellFragment.newInstance(), TAG_MAIN_SHELL);
+        syncDrawerLockMode();
         refreshSessionPermissionsSilently();
     }
 
@@ -154,27 +249,17 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
                         msg
                 );
                 navigateToLogin(msg);
-            } else if (result.isSuccess()) {
-                Fragment existing = getSupportFragmentManager().findFragmentByTag(TAG_MAIN_SHELL);
-                if (existing instanceof MainShellFragment) {
-                    ((MainShellFragment) existing).syncWorkspaceModeFromSession();
-                }
             }
         });
     }
 
     @Override
     public void switchShellTab(int tabIndex) {
+        closeDrawerIfOpen();
         clearBackStack();
         MainShellFragment shell = findOrAttachMainShell();
         shell.selectTab(tabIndex);
-    }
-
-    @Override
-    public void switchWorkspaceMode(boolean landlordMode) {
-        clearBackStack();
-        MainShellFragment shell = findOrAttachMainShell();
-        shell.setLandlordMode(landlordMode);
+        syncDrawerLockMode();
     }
 
     @Override
@@ -199,6 +284,31 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openNeighborhoods() {
+        pushFragment(NeighborhoodsFragment.newInstance());
+    }
+
+    @Override
+    public void openNeighborhood(@NonNull String slug) {
+        pushFragment(NeighborhoodDetailFragment.newInstance(slug));
+    }
+
+    @Override
+    public void openInfoPage(@NonNull InfoPage page) {
+        pushFragment(InfoPageFragment.newInstance(page));
+    }
+
+    @Override
+    public void openContact() {
+        pushFragment(ContactFragment.newInstance());
+    }
+
+    @Override
+    public void openListYourHome() {
+        pushFragment(ListYourHomeFragment.newInstance());
+    }
+
+    @Override
     public void openBookVisit(@NonNull PropertyDto property) {
         pushFragment(BookVisitFragment.newInstance(property));
     }
@@ -211,6 +321,31 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     @Override
     public void openApplicationDetail(@NonNull List<BookingDto> applicationRows) {
         pushFragment(ApplicationDetailFragment.newInstance(applicationRows));
+    }
+
+    @Override
+    public void openTourRequests() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_TOURS));
+    }
+
+    @Override
+    public void openApplications() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_APPLICATIONS));
+    }
+
+    @Override
+    public void openMyProperties() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_PROPERTIES));
+    }
+
+    @Override
+    public void openInquiries() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_INQUIRIES));
+    }
+
+    @Override
+    public void openBills() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_BILLS));
     }
 
     @Override
@@ -271,13 +406,15 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         if (fm.getBackStackEntryCount() > 0) {
             fm.popBackStack();
         } else {
-            SessionManager sessionManager = ((ToLetApplication) getApplication()).getSessionManager();
-            if (sessionManager.hasToken()) {
-                navigateToMainShell();
-            } else {
-                navigateToWelcome();
-            }
+            navigateToMainShell();
         }
+    }
+
+    /** Dashboard sub-pages start from a clean stack: the Dashboard tab sits underneath, Back returns to it. */
+    private void openDashboardPage(@NonNull Fragment page) {
+        clearBackStack();
+        findOrAttachMainShell().selectTab(MainShellFragment.TAB_DASHBOARD);
+        pushFragment(page);
     }
 
     @NonNull
@@ -300,6 +437,10 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         return created;
     }
 
+    private void ensureShellRoot() {
+        findOrAttachMainShell();
+    }
+
     private void replaceRoot(@NonNull Fragment fragment, @Nullable String tag) {
         getSupportFragmentManager()
                 .beginTransaction()
@@ -309,6 +450,7 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     private void pushFragment(@NonNull Fragment fragment) {
+        closeDrawerIfOpen();
         getSupportFragmentManager()
                 .beginTransaction()
                 .setCustomAnimations(

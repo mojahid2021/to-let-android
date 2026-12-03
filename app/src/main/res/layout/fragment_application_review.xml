@@ -6,36 +6,22 @@
     android:background="@color/bg_canvas"
     android:orientation="vertical">
 
-    <!-- Seamless Fixed Header -->
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_canvas"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:layout_height="wrap_content" />
 
-        <ImageButton
-            android:id="@+id/btn_back"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back" />
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
-            style="@style/ToLetTextHeading"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:text="@string/application_review_title"
-            android:textSize="20sp" />
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-    <ScrollView
+            <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -70,7 +56,7 @@
                     android:layout_width="56dp"
                     android:layout_height="56dp"
                     android:background="@drawable/bg_circle_avatar_warm"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:textColor="@color/white"
                     android:textSize="18sp" />
@@ -94,7 +80,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="sans-serif"
+                        android:fontFamily="@font/archivo"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
 
@@ -103,7 +89,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:fontFamily="sans-serif"
+                        android:fontFamily="@font/archivo"
                         android:textColor="@color/text_muted"
                         android:textSize="12sp" />
                 </LinearLayout>
@@ -137,7 +123,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -162,7 +148,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -195,7 +181,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -220,7 +206,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:textColor="@color/text_primary"
                         android:textSize="16sp" />
                 </LinearLayout>
@@ -247,7 +233,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:lineSpacingMultiplier="1.35"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
@@ -266,7 +252,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:text="Before you decide"
                     android:textColor="@color/status_warning_dark"
                     android:textSize="13sp" />
@@ -276,7 +262,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:lineSpacingMultiplier="1.35"
                     android:textColor="@color/text_primary"
                     android:textSize="13sp" />
@@ -316,5 +302,7 @@
             android:layout_height="48dp"
             android:layout_weight="1"
             app:buttonText="Approve" />
-    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

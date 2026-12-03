@@ -40,9 +40,10 @@
                     <ImageView
                         android:id="@+id/btn_back"
                         style="@style/ToLetCircularButton"
+                        android:background="@drawable/bg_header_circle_btn"
                         android:contentDescription="@string/back"
                         android:elevation="4dp"
-                        android:src="@drawable/ic_back"
+                        android:src="@drawable/ic_chevron_back"
                         app:tint="@color/text_primary" />
 
                     <View
@@ -53,6 +54,7 @@
                     <ImageView
                         android:id="@+id/btn_bookmark"
                         style="@style/ToLetCircularButton"
+                        android:background="@drawable/bg_header_circle_btn"
                         android:contentDescription="Save building"
                         android:elevation="4dp"
                         android:src="@drawable/ic_heart_outline"
@@ -108,7 +110,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:letterSpacing="-0.02"
                         android:maxLines="2"
                         android:textColor="@color/text_primary"
@@ -127,7 +129,7 @@
                             android:id="@+id/tv_starting_price"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:letterSpacing="-0.02"
                             android:textColor="@color/text_primary"
                             android:textSize="17sp" />
@@ -136,7 +138,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="2dp"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:text="@string/home_per_month"
                             android:textColor="@color/text_secondary"
                             android:textSize="11.5sp" />
@@ -189,7 +191,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -218,7 +220,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -247,7 +249,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -274,7 +276,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -301,7 +303,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -327,7 +329,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -403,7 +405,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:ellipsize="end"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:letterSpacing="-0.015"
                                 android:maxLines="1"
                                 android:textColor="@color/text_primary"
@@ -414,7 +416,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="3dp"
-                                android:fontFamily="sans-serif"
+                                android:fontFamily="@font/archivo"
                                 android:text="@string/home_per_month"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11.5sp"
@@ -456,7 +458,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:text="@string/message_landlord"
                         android:textColor="@color/text_primary"
                         android:textSize="14sp" />
@@ -469,7 +471,7 @@
                         app:tint="@color/text_muted" />
                 </LinearLayout>
 
-                <!-- Flats Section -->
+                <!-- Flats Section: website "Flats in this building" with the All / Available filter -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -478,11 +480,11 @@
                     android:orientation="horizontal">
 
                     <TextView
+                        android:id="@+id/tv_flats_heading"
                         style="@style/ToLetTextHeading"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="Flats in this building"
                         android:textSize="17sp" />
 
                     <TextView
@@ -492,12 +494,64 @@
                         android:textColor="@color/brand_primary" />
                 </LinearLayout>
 
+                <TextView
+                    style="@style/ToLetTextCaption"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/building_flats_hint" />
+
+                <LinearLayout
+                    android:id="@+id/toggle_flat_filter"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/btn_filter_all"
+                        style="@style/ToLetSegmentedButton" />
+
+                    <TextView
+                        android:id="@+id/btn_filter_available"
+                        style="@style/ToLetSegmentedButton" />
+                </LinearLayout>
+
                 <androidx.recyclerview.widget.RecyclerView
                     android:id="@+id/rv_flats"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="12dp"
                     android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    android:id="@+id/tv_flats_filter_empty"
+                    style="@style/ToLetTextBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="@string/building_flats_filter_empty"
+                    android:visibility="gone" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:id="@+id/slot_apply_flats"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <TextView
+                        style="@style/ToLetTextCaption"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:text="@string/building_apply_note" />
+                </LinearLayout>
             </LinearLayout>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>

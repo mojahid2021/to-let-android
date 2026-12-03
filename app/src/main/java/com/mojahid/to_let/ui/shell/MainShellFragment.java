@@ -1,42 +1,42 @@
 package com.mojahid.to_let.ui.shell;
 
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.FrameLayout;
-import android.widget.ImageView;
+import android.widget.TextView;
 
-import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import androidx.annotation.StringRes;
-import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 
 import com.mojahid.to_let.R;
-import com.mojahid.to_let.ToLetApplication;
-import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.databinding.FragmentMainShellBinding;
-import com.mojahid.to_let.ui.home.ProfileFragment;
-import com.mojahid.to_let.ui.landlord.LandlordApplicationsFragment;
-import com.mojahid.to_let.ui.landlord.LandlordBuildingsFragment;
-import com.mojahid.to_let.ui.landlord.LandlordHomeFragment;
-import com.mojahid.to_let.ui.landlord.LandlordVisitsFragment;
-import com.mojahid.to_let.ui.messages.MessagesFragment;
-import com.mojahid.to_let.ui.tenant.applications.TenantApplicationsFragment;
+import com.mojahid.to_let.ui.account.AccountFragment;
+import com.mojahid.to_let.ui.dashboard.DashboardFragment;
+import com.mojahid.to_let.ui.saved.SavedHomesFragment;
 import com.mojahid.to_let.ui.tenant.home.TenantHomeFragment;
-import com.mojahid.to_let.ui.tenant.visits.TenantVisitsFragment;
+import com.mojahid.to_let.ui.tenant.search.SearchResultsFragment;
 
+/** Five-tab shell that mirrors the website header: Home, Explore, Saved, Dashboard, Account. */
 public class MainShellFragment extends Fragment {
 
+    public static final int TAB_HOME = 0;
+    public static final int TAB_EXPLORE = 1;
+    public static final int TAB_SAVED = 2;
+    public static final int TAB_DASHBOARD = 3;
+    public static final int TAB_ACCOUNT = 4;
+
     private static final String STATE_TAB_INDEX = "state_tab_index";
-    private static final String STATE_LANDLORD_MODE = "state_landlord_mode";
 
     private FragmentMainShellBinding binding;
-    private SessionManager sessionManager;
-    private int currentTabIndex = 0;
-    private boolean landlordMode = false;
+    private int currentTab = TAB_HOME;
+    private View[] navItems;
+    private TextView[] navLabels;
+    private Typeface fontRegular;
+    private Typeface fontBold;
 
     public static MainShellFragment newInstance() {
         return new MainShellFragment();
@@ -56,159 +56,71 @@ public class MainShellFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        sessionManager = ((ToLetApplication) requireActivity().getApplication()).getSessionManager();
-
         if (savedInstanceState != null) {
-            currentTabIndex = savedInstanceState.getInt(STATE_TAB_INDEX, 0);
-            landlordMode = savedInstanceState.getBoolean(STATE_LANDLORD_MODE, false)
-                    && sessionManager.isLandlordCapable();
-        } else {
-            landlordMode = sessionManager.isLandlordMode();
-            currentTabIndex = 0;
+            currentTab = savedInstanceState.getInt(STATE_TAB_INDEX, TAB_HOME);
         }
 
-        binding.tab0.setOnClickListener(v -> selectTab(0));
-        binding.tab1.setOnClickListener(v -> selectTab(1));
-        binding.tab2.setOnClickListener(v -> selectTab(2));
-        binding.tab3.setOnClickListener(v -> selectTab(3));
-        binding.tab4.setOnClickListener(v -> selectTab(4));
+        fontRegular = ResourcesCompat.getFont(requireContext(), R.font.archivo);
+        fontBold = ResourcesCompat.getFont(requireContext(), R.font.archivo_bold);
 
-        configureTabsForMode();
-        updateTabSelectionUi();
+        navItems = new View[]{binding.navHome, binding.navExplore, binding.navSaved, binding.navDashboard, binding.navAccount};
+        navLabels = new TextView[]{binding.tvNavHome, binding.tvNavExplore, binding.tvNavSaved, binding.tvNavDashboard, binding.tvNavAccount};
+        for (int i = 0; i < navItems.length; i++) {
+            final int tab = i;
+            navItems[i].setOnClickListener(v -> selectTab(tab));
+        }
+        markNav(currentTab);
+
         if (getChildFragmentManager().findFragmentById(R.id.shell_content_container) == null) {
-            showTabFragment(currentTabIndex);
+            showTab(currentTab);
         }
     }
 
     @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
-        outState.putInt(STATE_TAB_INDEX, currentTabIndex);
-        outState.putBoolean(STATE_LANDLORD_MODE, landlordMode);
+        outState.putInt(STATE_TAB_INDEX, currentTab);
     }
 
-    public void selectTab(int tabIndex) {
-        if (tabIndex < 0 || tabIndex > 4) return;
-        if (currentTabIndex == tabIndex
-                && getChildFragmentManager().findFragmentById(R.id.shell_content_container) != null) {
-            return;
-        }
-        currentTabIndex = tabIndex;
-        updateTabSelectionUi();
-        showTabFragment(tabIndex);
+    public void selectTab(int tab) {
+        if (binding == null || tab < TAB_HOME || tab > TAB_ACCOUNT) return;
+        boolean shown = getChildFragmentManager().findFragmentById(R.id.shell_content_container) != null;
+        if (tab == currentTab && shown) return;
+
+        currentTab = tab;
+        markNav(tab);
+        showTab(tab);
     }
 
-    public void setLandlordMode(boolean enabled) {
-        boolean target = enabled && sessionManager.isLandlordCapable();
-        sessionManager.setLandlordMode(target);
-        if (landlordMode == target) return;
-        landlordMode = target;
-        currentTabIndex = 0;
-        configureTabsForMode();
-        updateTabSelectionUi();
-        showTabFragment(0);
-    }
-
-    public void syncWorkspaceModeFromSession() {
-        if (sessionManager == null || binding == null) return;
-        boolean desired = sessionManager.isLandlordMode();
-        if (desired != landlordMode) {
-            landlordMode = desired;
-            currentTabIndex = 0;
-            configureTabsForMode();
-            updateTabSelectionUi();
-            showTabFragment(0);
+    /** Highlights the active tab. */
+    private void markNav(int tab) {
+        if (navItems == null) return;
+        for (int i = 0; i < navItems.length; i++) {
+            boolean selected = (i == tab);
+            navItems[i].setSelected(selected);
+            if (navLabels != null && navLabels[i] != null) {
+                navLabels[i].setTypeface(selected ? fontBold : fontRegular);
+            }
         }
     }
 
-    private void configureTabsForMode() {
-        if (landlordMode) {
-            setTabMeta(binding.tab0, binding.tab0Icon, R.drawable.ic_home_tab, R.string.tab_home);
-            setTabMeta(binding.tab1, binding.tab1Icon, R.drawable.ic_buildings, R.string.tab_buildings);
-            setTabMeta(binding.tab2, binding.tab2Icon, R.drawable.ic_document, R.string.tab_apps);
-            setTabMeta(binding.tab3, binding.tab3Icon, R.drawable.ic_calendar_outline, R.string.tab_visits);
-            setTabMeta(binding.tab4, binding.tab4Icon, R.drawable.ic_person_outline, R.string.tab_profile);
-        } else {
-            setTabMeta(binding.tab0, binding.tab0Icon, R.drawable.ic_home_tab, R.string.tab_home);
-            setTabMeta(binding.tab1, binding.tab1Icon, R.drawable.ic_calendar_outline, R.string.tab_visits);
-            setTabMeta(binding.tab2, binding.tab2Icon, R.drawable.ic_document, R.string.tab_applied);
-            setTabMeta(binding.tab3, binding.tab3Icon, R.drawable.ic_messages, R.string.tab_messages);
-            setTabMeta(binding.tab4, binding.tab4Icon, R.drawable.ic_person_outline, R.string.tab_profile);
-        }
+    /** Current tab index, so a screen can tell whether it is the visible tab. */
+    public int getCurrentTab() {
+        return currentTab;
     }
 
-    private void setTabMeta(
-            @NonNull FrameLayout button,
-            @NonNull ImageView icon,
-            @DrawableRes int iconRes,
-            @StringRes int labelRes
-    ) {
-        icon.setImageResource(iconRes);
-        button.setContentDescription(getString(labelRes));
-    }
-
-    private void updateTabSelectionUi() {
-        boolean homeActive = currentTabIndex == 0;
-        binding.tab0Icon.setImageResource(homeActive ? R.drawable.ic_home_filled : R.drawable.ic_home_tab);
-        applyTabState(binding.tab0, binding.tab0Icon, homeActive);
-        applyTabState(binding.tab1, binding.tab1Icon, currentTabIndex == 1);
-        applyTabState(binding.tab2, binding.tab2Icon, currentTabIndex == 2);
-        applyTabState(binding.tab3, binding.tab3Icon, currentTabIndex == 3);
-        applyTabState(binding.tab4, binding.tab4Icon, currentTabIndex == 4);
-    }
-
-    private void applyTabState(
-            @NonNull FrameLayout pill,
-            @NonNull ImageView icon,
-            boolean active
-    ) {
-        pill.setBackgroundResource(
-                active ? R.drawable.bg_floating_nav_active : R.drawable.bg_floating_nav_inactive
-        );
-        int iconTint = ContextCompat.getColor(
-                requireContext(), active ? R.color.white : R.color.text_primary
-        );
-        icon.setColorFilter(iconTint);
-    }
-
-    private void showTabFragment(int index) {
+    private void showTab(int tab) {
         Fragment fragment;
-        if (landlordMode) {
-            switch (index) {
-                case 1:
-                    fragment = LandlordBuildingsFragment.newInstance();
-                    break;
-                case 2:
-                    fragment = LandlordApplicationsFragment.newInstance();
-                    break;
-                case 3:
-                    fragment = LandlordVisitsFragment.newInstance();
-                    break;
-                case 4:
-                    fragment = ProfileFragment.newInstance();
-                    break;
-                default:
-                    fragment = LandlordHomeFragment.newInstance();
-                    break;
-            }
+        if (tab == TAB_EXPLORE) {
+            fragment = SearchResultsFragment.newInstance(null, null, null, null, null);
+        } else if (tab == TAB_SAVED) {
+            fragment = SavedHomesFragment.newInstance();
+        } else if (tab == TAB_DASHBOARD) {
+            fragment = DashboardFragment.newInstance();
+        } else if (tab == TAB_ACCOUNT) {
+            fragment = AccountFragment.newInstance();
         } else {
-            switch (index) {
-                case 1:
-                    fragment = TenantVisitsFragment.newInstance();
-                    break;
-                case 2:
-                    fragment = TenantApplicationsFragment.newInstance();
-                    break;
-                case 3:
-                    fragment = MessagesFragment.newInstance();
-                    break;
-                case 4:
-                    fragment = ProfileFragment.newInstance();
-                    break;
-                default:
-                    fragment = TenantHomeFragment.newInstance();
-                    break;
-            }
+            fragment = TenantHomeFragment.newInstance();
         }
 
         getChildFragmentManager()

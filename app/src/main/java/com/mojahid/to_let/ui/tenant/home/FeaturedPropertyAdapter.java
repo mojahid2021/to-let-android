@@ -14,9 +14,11 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.ItemPropertyFeaturedBinding;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -52,6 +54,8 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
                 parent,
                 false
         );
+        binding.getRoot().setClipToOutline(true);
+        UiKit.attachPressScale(binding.getRoot());
         return new PropertyViewHolder(binding);
     }
 
@@ -70,6 +74,26 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
         String city = item.getCity() != null ? item.getCity().trim() : "";
         b.tvAddress.setText(city.isEmpty() ? address : (address.isEmpty() ? city : address + ", " + city));
 
+        b.tvTypeChip.setText(formatPropertyType(item.getPropertyType()));
+
+        // Availability overlay pill
+        int availableFlats = item.getAvailableFlatCount();
+        if (availableFlats > 0) {
+            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
+            b.viewAvailDot.setVisibility(View.VISIBLE);
+            b.tvAvailabilityBadge.setText(ctx.getResources().getQuantityString(
+                    R.plurals.home_flats_available, availableFlats, availableFlats));
+        } else if (item.isAvailable()) {
+            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
+            b.viewAvailDot.setVisibility(View.VISIBLE);
+            b.tvAvailabilityBadge.setText(R.string.status_available);
+        } else {
+            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
+            b.viewAvailDot.setVisibility(View.GONE);
+            b.tvAvailabilityBadge.setText(R.string.status_unavailable);
+        }
+
+        // Representative flat specs & rent
         FlatDto representativeFlat = pickRepresentativeFlat(item.getFlats());
         if (representativeFlat != null) {
             if (representativeFlat.getRentAmount() > 0) {
@@ -89,13 +113,24 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
             b.layoutBathsPill.setVisibility(View.VISIBLE);
             b.ivBathsIcon.setImageResource(R.drawable.ic_bath);
             int baths = representativeFlat.getBathrooms();
-            String bathsLabel = String.format(
+            b.tvBathsChip.setText(String.format(
                     Locale.getDefault(),
                     "%d %s",
                     baths,
                     baths == 1 ? "Bath" : "Baths"
-            );
-            b.tvBathsChip.setText(bathsLabel);
+            ));
+
+            Integer sqft = representativeFlat.getSizeSqFt();
+            if (sqft != null && sqft > 0) {
+                b.layoutAreaPill.setVisibility(View.VISIBLE);
+                b.tvAreaChip.setText(String.format(
+                        Locale.getDefault(),
+                        "%s sqft",
+                        NumberFormat.getIntegerInstance(Locale.getDefault()).format(sqft)
+                ));
+            } else {
+                b.layoutAreaPill.setVisibility(View.GONE);
+            }
         } else {
             b.layoutPrice.setVisibility(View.GONE);
             b.ivBedsIcon.setImageResource(R.drawable.ic_cat_apartment);
@@ -107,24 +142,27 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
                     floors == 1 ? "Floor" : "Floors"
             ));
 
-            b.layoutBathsPill.setVisibility(View.VISIBLE);
-            b.ivBathsIcon.setImageResource(R.drawable.ic_cat_house);
-            b.tvBathsChip.setText(item.isAvailable() ? "Available" : "Occupied");
+            b.layoutBathsPill.setVisibility(View.GONE);
+            b.layoutAreaPill.setVisibility(View.GONE);
         }
 
-        b.tvTypeChip.setText(formatPropertyType(item.getPropertyType()));
-
         boolean saved = item.getId() != null && listener.isSaved(item.getId());
-        b.btnBookmark.setImageResource(R.drawable.ic_heart_filled);
+        b.btnBookmark.setImageResource(saved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
         b.btnBookmark.setColorFilter(ContextCompat.getColor(
                 ctx,
-                saved ? R.color.favorite_heart : R.color.white
+                saved ? R.color.home_heart_saved : R.color.white
         ));
 
         b.getRoot().setOnClickListener(v -> listener.onPropertyClicked(item));
-        b.btnFavoriteContainer.setOnClickListener(v ->
-                listener.onBookmarkToggled(item, holder.getBindingAdapterPosition())
-        );
+        b.btnFavoriteContainer.setOnClickListener(v -> {
+            v.animate().scaleX(0.86f).scaleY(0.86f).setDuration(90)
+                    .withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(140).start())
+                    .start();
+            int pos = holder.getBindingAdapterPosition();
+            if (pos != RecyclerView.NO_POSITION) {
+                listener.onBookmarkToggled(item, pos);
+            }
+        });
     }
 
     @Nullable
@@ -153,6 +191,8 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
         String upper = raw.trim().toUpperCase(Locale.US);
         if ("HOUSE".equals(upper)) return "House";
         if ("VILLA".equals(upper)) return "Villa";
+        if ("PENTHOUSE".equals(upper)) return "Penthouse";
+        if ("STUDIO".equals(upper)) return "Studio";
         if ("APARTMENT".equals(upper)) return "Apartment";
         String lower = upper.toLowerCase(Locale.US);
         return Character.toUpperCase(lower.charAt(0)) + lower.substring(1);

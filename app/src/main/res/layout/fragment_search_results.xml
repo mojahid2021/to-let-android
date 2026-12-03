@@ -12,92 +12,116 @@
         android:layout_height="match_parent"
         android:orientation="vertical">
 
-        <!-- Fixed Seamless Search Header -->
-        <LinearLayout
+        <com.mojahid.to_let.ui.common.PageHeaderView
+            android:id="@+id/page_header"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/bg_canvas"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="6dp">
+            android:layout_height="wrap_content" />
 
-            <ImageView
-                android:id="@+id/btn_back"
-                style="@style/ToLetCircularButton"
-                android:contentDescription="@string/back"
-                android:src="@drawable/ic_back"
-                app:tint="@color/text_primary" />
+        <com.mojahid.to_let.ui.common.MainSheetView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical">
+
+                <!-- Seamless Search Input & Filter Row -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clipChildren="false"
+                    android:clipToPadding="false"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="20dp"
+                    android:paddingTop="18dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="6dp">
 
             <LinearLayout
                 android:layout_width="0dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="10dp"
+                android:layout_height="52dp"
                 android:layout_weight="1"
-                android:background="@drawable/bg_home_search_pill"
-                android:elevation="1.5dp"
+                android:background="@drawable/bg_home_search_elevated"
+                android:elevation="2dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="16dp"
-                android:paddingEnd="12dp">
+                android:paddingEnd="7dp">
 
                 <ImageView
-                    android:layout_width="18dp"
-                    android:layout_height="18dp"
+                    android:layout_width="19dp"
+                    android:layout_height="19dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_search"
-                    app:tint="@color/text_secondary" />
+                    app:tint="@color/brand_primary" />
 
                 <EditText
                     android:id="@+id/et_city_query"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginStart="9dp"
+                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:background="@null"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:hint="@string/home_search_hint"
                     android:imeOptions="actionSearch"
+                    android:importantForAutofill="no"
                     android:inputType="textCapWords"
                     android:maxLines="1"
                     android:textColor="@color/text_primary"
                     android:textColorHint="@color/text_muted"
-                    android:textSize="13.5sp" />
+                    android:textSize="14sp" />
 
                 <ImageView
                     android:id="@+id/btn_clear_city"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:layout_marginEnd="4dp"
                     android:contentDescription="@string/clear_filters"
-                    android:padding="4dp"
+                    android:padding="6dp"
                     android:src="@drawable/ic_close"
                     android:visibility="gone"
                     app:tint="@color/text_muted" />
+
+                <FrameLayout
+                    android:id="@+id/btn_open_filters"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_home_filter_circle"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <ImageView
+                        android:layout_width="17dp"
+                        android:layout_height="17dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/filters_title"
+                        android:src="@drawable/ic_filter_lines"
+                        app:tint="@color/home_chip_selected_fg" />
+                </FrameLayout>
             </LinearLayout>
-
-            <FrameLayout
-                android:id="@+id/btn_open_filters"
-                android:layout_width="50dp"
-                android:layout_height="50dp"
-                android:layout_marginStart="10dp"
-                android:background="@drawable/bg_circle_orange"
-                android:clickable="true"
-                android:elevation="3dp"
-                android:focusable="true">
-
-                <ImageView
-                    android:layout_width="21dp"
-                    android:layout_height="21dp"
-                    android:layout_gravity="center"
-                    android:contentDescription="@string/filters_title"
-                    android:src="@drawable/ic_filter_lines"
-                    app:tint="@color/white" />
-            </FrameLayout>
         </LinearLayout>
+
+        <!-- Category row (website Explore: All homes, Apartments, Houses, Penthouses, Studios) -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingStart="20dp"
+            android:paddingTop="8dp"
+            android:paddingEnd="20dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/chip_group_categories"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
 
         <!-- Active Filters Strip -->
         <HorizontalScrollView
@@ -138,7 +162,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/archivo"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -280,7 +304,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Dhaka"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -311,7 +335,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Chattogram"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -332,7 +356,9 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:visibility="gone" />
-        </FrameLayout>
+                </FrameLayout>
+            </LinearLayout>
+        </com.mojahid.to_let.ui.common.MainSheetView>
     </LinearLayout>
 
     <!-- Full-Screen Map Mode Overlay -->
@@ -364,9 +390,10 @@
             <ImageView
                 android:id="@+id/btn_map_back"
                 style="@style/ToLetCircularButton"
+                android:background="@drawable/bg_header_circle_btn"
                 android:contentDescription="@string/back"
                 android:elevation="5dp"
-                android:src="@drawable/ic_back"
+                android:src="@drawable/ic_chevron_back"
                 app:tint="@color/text_primary" />
 
             <View
@@ -409,6 +436,7 @@
             <ImageView
                 android:id="@+id/btn_map_search"
                 style="@style/ToLetCircularButton"
+                android:background="@drawable/bg_header_circle_btn"
                 android:contentDescription="@string/filters_title"
                 android:elevation="5dp"
                 android:src="@drawable/ic_search"
@@ -423,12 +451,12 @@
             android:layout_marginTop="74dp"
             android:background="@drawable/bg_banner_warning"
             android:elevation="4dp"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/archivo_bold"
             android:paddingStart="14dp"
             android:paddingTop="7dp"
             android:paddingEnd="14dp"
             android:paddingBottom="7dp"
-            android:text="No buildings in these results have map coordinates"
+            android:text="No map coordinates available for these properties"
             android:textColor="@color/status_warning_dark"
             android:textSize="12sp"
             android:visibility="gone" />
@@ -508,7 +536,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:letterSpacing="-0.015"
                         android:maxLines="1"
                         android:textColor="@color/text_primary"
@@ -527,7 +555,7 @@
                             android:id="@+id/tv_map_preview_price"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:textColor="@color/text_primary"
                             android:textSize="15sp" />
 
@@ -535,7 +563,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="2dp"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:text="@string/home_per_month"
                             android:textColor="@color/text_secondary"
                             android:textSize="11sp" />
@@ -548,7 +576,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -582,7 +610,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:textColor="@color/text_primary"
                             android:textSize="11.5sp" />
                     </LinearLayout>
@@ -597,7 +625,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="30dp"
                         android:background="@drawable/bg_spec_pill"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:paddingStart="14dp"
                         android:paddingEnd="14dp"

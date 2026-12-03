@@ -34,7 +34,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/archivo_bold"
             android:letterSpacing="-0.015"
             android:maxLines="1"
             android:textColor="@color/text_primary"
@@ -70,7 +70,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -98,7 +98,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -134,7 +134,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -162,7 +162,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="5dp"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:maxLines="1"
                     android:textColor="@color/text_secondary"
                     android:textSize="12sp" />
@@ -176,7 +176,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
             android:background="@drawable/bg_pill_available_solid"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/archivo_bold"
             android:paddingStart="13dp"
             android:paddingTop="4dp"
             android:paddingEnd="13dp"

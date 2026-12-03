@@ -1,7 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <declare-styleable name="CustomTextField">
-        <attr name="fieldLabel" format="string" />
+        <attr name="fieldLabel" format="string|reference" />
+        <attr name="fieldHelper" format="string|reference" />
+        <attr name="fieldCounter" format="boolean" />
+        <attr name="fieldMinLines" format="integer" />
         <attr name="fieldHint" format="string" />
         <attr name="fieldIcon" format="reference" />
         <attr name="isPassword" format="boolean" />

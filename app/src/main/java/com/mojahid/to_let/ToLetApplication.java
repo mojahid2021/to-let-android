@@ -9,6 +9,7 @@ import com.mojahid.to_let.data.remote.ApiClient;
 import com.mojahid.to_let.data.remote.ApiErrorParser;
 import com.mojahid.to_let.data.repository.AuthRepository;
 import com.mojahid.to_let.data.repository.BookingRepository;
+import com.mojahid.to_let.data.repository.BillRepository;
 import com.mojahid.to_let.data.repository.InquiryRepository;
 import com.mojahid.to_let.data.repository.MediaRepository;
 import com.mojahid.to_let.data.repository.PropertyRepository;
@@ -28,6 +29,7 @@ public class ToLetApplication extends Application {
     private TourRepository tourRepository;
     private BookingRepository bookingRepository;
     private InquiryRepository inquiryRepository;
+    private BillRepository billRepository;
 
     @Override
     public void onCreate() {
@@ -47,6 +49,7 @@ public class ToLetApplication extends Application {
         tourRepository = new TourRepository(apiClient.getTourApiService(), sessionManager, errorParser, sessionEventBus);
         bookingRepository = new BookingRepository(apiClient.getBookingApiService(), sessionManager, errorParser, sessionEventBus);
         inquiryRepository = new InquiryRepository(apiClient.getInquiryApiService(), sessionManager, errorParser, sessionEventBus);
+        billRepository = new BillRepository(apiClient.getBillApiService(), sessionManager, errorParser, sessionEventBus);
     }
 
     public SessionManager getSessionManager() {
@@ -79,6 +82,10 @@ public class ToLetApplication extends Application {
 
     public BookingRepository getBookingRepository() {
         return bookingRepository;
+    }
+
+    public BillRepository getBillRepository() {
+        return billRepository;
     }
 
     public InquiryRepository getInquiryRepository() {

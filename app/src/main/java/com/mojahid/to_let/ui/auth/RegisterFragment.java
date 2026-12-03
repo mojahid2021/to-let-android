@@ -27,6 +27,7 @@ import com.mojahid.to_let.data.remote.dto.RegisterResponse;
 import com.mojahid.to_let.databinding.FragmentRegisterBinding;
 import com.mojahid.to_let.ui.AuthNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class RegisterFragment extends Fragment {
@@ -78,9 +79,14 @@ public class RegisterFragment extends Fragment {
             return false;
         });
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                getString(R.string.app_name),
+                "Step 1 of 2",
+                v -> {
+                    if (navigator != null) navigator.navigateBack();
+                }
+        );
         binding.btnRegister.setOnClickListener(v -> attemptRegister());
 
         observeViewModel();

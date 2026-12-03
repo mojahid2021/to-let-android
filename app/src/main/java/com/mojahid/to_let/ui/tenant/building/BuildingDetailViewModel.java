@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.local.PermissionConstants;
 import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
@@ -127,5 +128,10 @@ public class BuildingDetailViewModel extends AndroidViewModel {
             }
         }
         return null;
+    }
+
+    /** Website canApply: the account may send flat applications. */
+    public boolean canApplyForFlats() {
+        return sessionManager.hasPermission(PermissionConstants.BOOKING_APPLICATION_CREATE);
     }
 }

@@ -6,37 +6,22 @@
     android:background="@color/bg_canvas"
     android:orientation="vertical">
 
-    <!-- Seamless Fixed Header -->
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_canvas"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:layout_height="wrap_content" />
 
-        <ImageView
-            android:id="@+id/btn_back"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back"
-            app:tint="@color/text_primary" />
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
-            style="@style/ToLetTextHeading"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:text="@string/become_landlord_title"
-            android:textSize="20sp" />
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-    <ScrollView
+            <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -85,7 +70,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:text="Verification status"
                         android:textColor="@color/text_primary"
                         android:textSize="15sp" />
@@ -147,7 +132,7 @@
                             android:id="@+id/tv_nid_front_placeholder"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/brand_primary"
@@ -164,7 +149,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="@string/nid_front_label"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -186,7 +171,7 @@
                         android:background="@drawable/bg_pill_blue"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
@@ -224,7 +209,7 @@
                             android:id="@+id/tv_nid_back_placeholder"
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="+"
                             android:textColor="@color/brand_primary"
@@ -241,7 +226,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="@string/nid_back_label"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -263,7 +248,7 @@
                         android:background="@drawable/bg_pill_blue"
                         android:clickable="true"
                         android:focusable="true"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:paddingStart="12dp"
                         android:paddingEnd="12dp"
@@ -344,5 +329,7 @@
             android:layout_width="match_parent"
             android:layout_height="48dp"
             app:buttonText="@string/submit_upgrade_request" />
-    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

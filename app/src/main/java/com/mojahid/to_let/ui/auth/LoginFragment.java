@@ -16,6 +16,7 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.databinding.FragmentLoginBinding;
 import com.mojahid.to_let.ui.AuthNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class LoginFragment extends Fragment {
@@ -75,9 +76,14 @@ public class LoginFragment extends Fragment {
             return false;
         });
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                getString(R.string.app_name),
+                getString(R.string.login_button),
+                v -> {
+                    if (navigator != null) navigator.navigateBack();
+                }
+        );
         binding.btnLogin.setOnClickListener(v -> attemptLogin());
         binding.tvForgotPassword.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateToForgotPassword();

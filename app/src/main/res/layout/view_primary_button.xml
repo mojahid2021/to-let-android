@@ -6,7 +6,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/archivo_bold"
         android:letterSpacing="0.01"
         android:text="Continue"
         android:textColor="@color/brand_on_primary"

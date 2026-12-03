@@ -14,11 +14,11 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
+import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.InquiryThreadDto;
 import com.mojahid.to_let.databinding.FragmentChatBinding;
 import com.mojahid.to_let.ui.AppNavigator;
-
-import java.util.Locale;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 
 public class ChatFragment extends Fragment {
 
@@ -103,20 +103,24 @@ public class ChatFragment extends Fragment {
         binding.rvMessages.setLayoutManager(lm);
         binding.rvMessages.setAdapter(adapter);
 
-        binding.tvHeaderTitle.setText(initialPropertyTitle);
-        binding.tvHeaderAvatar.setText(extractInitials(initialPropertyTitle));
-
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
-        binding.btnRefresh.setOnClickListener(v -> viewModel.refreshThread(true));
-        binding.tvHeaderPropertyLink.setOnClickListener(v -> {
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                initialPropertyTitle,
+                null
+        );
+        binding.pageHeader.setSubtitleLink("View building details ›", v -> {
             InquiryThreadDto t = viewModel.getThread().getValue();
             String propId = t != null && t.getPropertyId() != null ? t.getPropertyId() : initialPropertyId;
             if (navigator != null && propId != null && !propId.isEmpty()) {
                 navigator.openBuildingDetail(propId);
             }
         });
+        binding.pageHeader.showRightAction(
+                R.drawable.ic_refresh,
+                getString(R.string.refresh_profile),
+                v -> viewModel.refreshThread(true)
+        );
 
         binding.qrVisit.setOnClickListener(v -> fillQuickReply(binding.qrVisit.getText().toString()));
         binding.qrOnMyWay.setOnClickListener(v -> fillQuickReply(binding.qrOnMyWay.getText().toString()));
@@ -157,8 +161,7 @@ public class ChatFragment extends Fragment {
         viewModel.getThread().observe(getViewLifecycleOwner(), t -> {
             adapter.setContext(viewModel.getCurrentUserId(), t);
             if (t != null && t.getPropertyTitle() != null && !t.getPropertyTitle().isEmpty()) {
-                binding.tvHeaderTitle.setText(t.getPropertyTitle());
-                binding.tvHeaderAvatar.setText(extractInitials(t.getPropertyTitle()));
+                binding.pageHeader.setTitle(t.getPropertyTitle());
             }
         });
 
@@ -195,17 +198,6 @@ public class ChatFragment extends Fragment {
                 binding.rvMessages.scrollToPosition(list.size() - 1);
             }
         });
-    }
-
-    @NonNull
-    private static String extractInitials(@NonNull String title) {
-        String[] parts = title.trim().split("\\s+");
-        if (parts.length == 0 || parts[0].isEmpty()) return "TL";
-        String first = parts[0].substring(0, 1).toUpperCase(Locale.US);
-        if (parts.length > 1 && !parts[1].isEmpty()) {
-            return first + parts[1].substring(0, 1).toUpperCase(Locale.US);
-        }
-        return first;
     }
 
     @Override

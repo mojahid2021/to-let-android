@@ -17,6 +17,7 @@ import com.mojahid.to_let.data.remote.dto.UserDto;
 import com.mojahid.to_let.databinding.FragmentEditProfileBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class EditProfileFragment extends Fragment {
@@ -58,9 +59,12 @@ public class EditProfileFragment extends Fragment {
         binding.fieldFirstName.setInputType(nameInputType);
         binding.fieldLastName.setInputType(nameInputType);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.edit_profile_title),
+                getString(R.string.account_title)
+        );
         binding.btnCancel.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });

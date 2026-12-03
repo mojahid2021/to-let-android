@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Public home: clean header, interactive search & filters, listings, neighborhoods, process, and landlord CTA. -->
+<resources>
+    <string name="home_account_cd">Open account</string>
+    <string name="header_menu_cd">Open navigation menu</string>
+    <string name="header_hello_name">Hello, %1$s</string>
+    <string name="header_hello_guest">Hello, Guest</string>
+    <string name="header_today_date">Today %1$s.</string>
+    <string name="header_explore_subtitle">Dhaka rentals</string>
+    <string name="header_saved_subtitle">Compare side by side</string>
+    <string name="header_dashboard_subtitle">Your rental overview</string>
+    <string name="header_account_guest">Guest account</string>
+    <string name="menu_sheet_title">Menu</string>
+    <string name="menu_sheet_subtitle">Jump to any section</string>
+
+    <string name="drawer_brand_tagline">Dhaka home rentals</string>
+    <string name="drawer_close_cd">Close navigation drawer</string>
+    <string name="drawer_guest_title">Welcome to To-Let</string>
+    <string name="drawer_guest_subtitle">Sign in to save homes &amp; book tours</string>
+    <string name="drawer_role_landlord">Landlord</string>
+    <string name="drawer_role_tenant">Tenant</string>
+    <string name="drawer_section_browse">Browse</string>
+    <string name="drawer_section_activity">Activity</string>
+    <string name="drawer_section_more">More</string>
+    <string name="drawer_version">To-Let • v%1$s</string>
+
+    <string name="home_search_pill">Search city or area…</string>
+    <string name="home_search_clear_cd">Clear search</string>
+    <string name="home_search_filter_cd">Filter homes</string>
+    <string name="home_filter_rent_cap">Up to %1$s</string>
+    <string name="home_filter_beds_min">%1$d+ Beds</string>
+    <string name="home_filter_clear_all">Clear all</string>
+
+    <string name="home_listings_title">Up for rent now</string>
+    <string name="home_cat_all">All homes</string>
+    <string name="home_cat_apartment">Apartments</string>
+    <string name="home_cat_house">Houses</string>
+    <string name="home_cat_penthouse">Penthouses</string>
+    <string name="home_cat_studio">Studios</string>
+    <string name="home_see_all_count">See all %1$d</string>
+    <string name="home_see_all_plain">See all</string>
+
+    <plurals name="home_flats_available">
+        <item quantity="one">%1$d flat available</item>
+        <item quantity="other">%1$d flats available</item>
+    </plurals>
+    <string name="home_per_month_short">/mo</string>
+
+    <string name="home_neighborhoods_title">Explore neighborhoods</string>
+    <string name="home_neighborhoods_all">All areas</string>
+
+    <string name="home_how_title">How To-Let works</string>
+    <string name="home_how_subtitle">Tour first. Zero guesswork.</string>
+    <string name="home_step_1_title">Pick a building &amp; flat</string>
+    <string name="home_step_1_body">Browse buildings by area, type, bedrooms, and monthly rent with transparent flat availability.</string>
+    <string name="home_step_2_title">Tour in person first</string>
+    <string name="home_step_2_body">Request a visit directly with the landlord. Once your confirmed tour takes place, applications unlock.</string>
+    <string name="home_step_3_title">Apply online with confidence</string>
+    <string name="home_step_3_body">Apply for 1 to 10 available flats in the building and track every decision from your dashboard.</string>
+
+    <string name="home_landlord_tag">For Landlords</string>
+    <string name="home_landlord_title">Have a flat to rent out?</string>
+    <string name="home_landlord_body">Publish your building, manage tour requests, and approve tenants directly from your phone.</string>
+
+    <string name="home_empty_all_title">No properties listed yet</string>
+    <string name="home_empty_all_body">Verified landlords can publish buildings and flats directly from their dashboard.</string>
+    <string name="home_empty_search_title">No matching homes found</string>
+    <string name="home_empty_search_body">Try another area or clear your active search filters.</string>
+    <string name="home_empty_type_title">No %1$s homes right now</string>
+    <string name="home_empty_type_body">Try switching back to All homes or browse all neighborhoods on the explore page.</string>
+    <string name="home_show_all">Show all homes</string>
+    <string name="home_clear_search_filters">Clear search &amp; filters</string>
+    <string name="home_list_your_home">List your home</string>
+</resources>

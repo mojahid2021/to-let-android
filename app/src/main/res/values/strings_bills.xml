@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bills and payments (website /dashboard/bills). Copy matches the web page. -->
+<resources>
+    <string name="bills_tab_bills">Bills</string>
+    <string name="bills_tab_rentals">Active rentals (%1$d)</string>
+    <string name="bills_btn_generate">Generate rent</string>
+    <string name="bills_btn_add">Add utility bill</string>
+
+    <string name="bills_filter_month">Billing month</string>
+    <string name="bills_filter_building">Building</string>
+    <string name="bills_filter_status">Status</string>
+    <string name="bills_filter_kind">Kind</string>
+    <string name="bills_all_buildings">All buildings</string>
+    <string name="bills_all_statuses">All statuses</string>
+    <string name="bills_all_kinds">All kinds</string>
+    <string name="bills_status_unpaid">Unpaid</string>
+    <string name="bills_status_partial">Partially paid</string>
+    <string name="bills_status_paid">Paid</string>
+    <string name="bills_status_void">Void</string>
+
+    <string name="bills_sum_billed">Total billed</string>
+    <string name="bills_sum_collected">Collected</string>
+    <string name="bills_sum_outstanding">Outstanding</string>
+    <string name="bills_sum_overdue">Overdue bills</string>
+    <string name="bills_sum_building_header">Building (%1$s)</string>
+    <string name="bills_sum_row">Billed %1$s · Collected %2$s · Outstanding %3$s · Overdue %4$d</string>
+
+    <string name="bills_empty_title">No bills found</string>
+    <string name="bills_empty_body">Adjust your filters or generate rent bills for %1$s.</string>
+    <string name="bills_no_permission_title">No billing permissions</string>
+    <string name="bills_no_permission_body">Bills, rent generation, and payment recording are available to landlord accounts with billing permissions.</string>
+
+    <string name="bills_meta_flat">Flat %1$s (Floor %2$d)</string>
+    <string name="bills_meta_tenant">%1$s %2$s (%3$s)</string>
+    <string name="bills_meta_line">Month %1$s · Due %2$s</string>
+    <string name="bills_paid_balance">Paid %1$s · Balance %2$s</string>
+    <string name="bills_overdue">Overdue</string>
+    <string name="bills_btn_pay">Record payment</string>
+    <string name="bills_btn_edit">Edit</string>
+    <string name="bills_btn_void">Void</string>
+    <string name="bills_btn_payments_show">Payments (%1$d)</string>
+    <string name="bills_btn_payments_hide">Hide payments</string>
+    <string name="bills_payments_empty">No payments recorded yet.</string>
+
+    <string name="bills_rentals_empty_title">No active approved rentals</string>
+    <string name="bills_rentals_empty_body">Approved booking applications appear here once a tenant is assigned to a flat.</string>
+    <string name="bills_rental_title">%1$s · Flat %2$s</string>
+    <string name="bills_rental_floor">Floor %1$d · %2$s, %3$s</string>
+    <string name="bills_rental_rent">%1$s/mo</string>
+    <string name="bills_rental_tenant">Tenant: %1$s %2$s</string>
+    <string name="bills_rental_tenant_line">%1$s · Started %2$s</string>
+
+    <string name="bills_gen_title">Generate monthly rent bills</string>
+    <string name="bills_gen_month">Billing month (YYYY-MM)</string>
+    <string name="bills_due_date">Due date</string>
+    <string name="bills_gen_building">Building (optional)</string>
+    <string name="bills_gen_submit">Run rent generation</string>
+
+    <string name="bills_add_title">Add utility or other bill</string>
+    <string name="bills_add_rental">Active rental</string>
+    <string name="bills_add_rental_pick">Select a rental...</string>
+    <string name="bills_add_kind">Bill kind</string>
+    <string name="bills_add_label">Label (1–120 chars)</string>
+    <string name="bills_add_label_hint">Electricity, Dec 2026</string>
+    <string name="bills_add_amount">Amount (BDT)</string>
+    <string name="bills_add_amount_hint">1450.50</string>
+    <string name="bills_add_month">Billing month</string>
+    <string name="bills_add_submit">Create bill</string>
+
+    <string name="bills_edit_title">Edit bill: %1$s</string>
+    <string name="bills_edit_label">Label</string>
+    <string name="bills_edit_submit">Save changes</string>
+
+    <string name="bills_pay_title">Record payment for %1$s</string>
+    <string name="bills_pay_balance">Remaining balance: %1$s</string>
+    <string name="bills_pay_amount">Amount (BDT)</string>
+    <string name="bills_pay_method">Payment method</string>
+    <string name="bills_pay_note">Note (optional)</string>
+    <string name="bills_pay_note_hint">Bank slip or reference</string>
+    <string name="bills_pay_submit">Record payment</string>
+
+    <string name="bills_method_cash">Cash</string>
+    <string name="bills_method_bank">Bank transfer</string>
+    <string name="bills_method_wallet">Mobile wallet</string>
+    <string name="bills_method_other">Other</string>
+
+    <string name="bills_kind_rent">Rent</string>
+    <string name="bills_kind_electricity">Electricity</string>
+    <string name="bills_kind_gas">Gas</string>
+    <string name="bills_kind_water">Water</string>
+    <string name="bills_kind_service">Service charge</string>
+    <string name="bills_kind_internet">Internet</string>
+    <string name="bills_kind_other">Other</string>
+
+    <string name="bills_fb_generated">Generated %1$d rent bill(s) for %2$s (%3$d skipped).</string>
+    <string name="bills_fb_added">Added \"%1$s\" (%2$s).</string>
+    <string name="bills_fb_updated">Updated \"%1$s\".</string>
+    <string name="bills_fb_voided">Voided \"%1$s\".</string>
+    <string name="bills_fb_recorded">Recorded %1$s payment for \"%2$s\" (%3$s).</string>
+
+    <string name="bills_err_rental">Please select an active rental.</string>
+    <string name="bills_err_amount">Enter a valid amount greater than 0.</string>
+    <string name="bills_err_pay_amount">Enter a payment amount greater than 0.</string>
+    <string name="bills_err_label">Enter a label (1–120 characters).</string>
+    <string name="bills_err_month">Enter a month as YYYY-MM.</string>
+    <string name="bills_err_due">Enter a due date.</string>
+    <string name="bills_err_generic">Something went wrong. Please try again.</string>
+</resources>

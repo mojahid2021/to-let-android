@@ -15,6 +15,7 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.databinding.FragmentChangePasswordBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class ChangePasswordFragment extends Fragment {
@@ -51,9 +52,12 @@ public class ChangePasswordFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(ChangePasswordViewModel.class);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.change_password_title),
+                getString(R.string.account_title)
+        );
         binding.btnCancel.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });

@@ -27,6 +27,7 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentBuildingEditorBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import org.osmdroid.events.MapEventsReceiver;
@@ -109,12 +110,19 @@ public class BuildingEditorFragment extends Fragment {
             if (argProp != null) {
                 populateForm(argProp);
             } else {
-                binding.tvTitle.setText(R.string.add_building_title);
                 binding.btnSave.setText("Create building");
                 binding.tvFloorsValue.setText(String.valueOf(totalFloors));
                 binding.tvFlatsHelper.setVisibility(View.VISIBLE);
             }
         }
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(viewModel.getExistingProperty().getValue() != null || argProp != null
+                        ? R.string.edit_building_title
+                        : R.string.add_building_title),
+                getString(R.string.landlord_workspace_label)
+        );
 
         setupPhotoRecycler();
         setupMap();
@@ -126,7 +134,7 @@ public class BuildingEditorFragment extends Fragment {
     }
 
     private void populateForm(@NonNull PropertyDto p) {
-        binding.tvTitle.setText(R.string.edit_building_title);
+        binding.pageHeader.setTitle(R.string.edit_building_title);
         binding.btnSave.setText("Save building");
         binding.fieldTitle.setText(p.getTitle() != null ? p.getTitle() : "");
         binding.fieldAddress.setText(p.getAddress() != null ? p.getAddress() : "");
@@ -220,9 +228,6 @@ public class BuildingEditorFragment extends Fragment {
     }
 
     private void setupListeners() {
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
         binding.btnCancel.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });
@@ -381,11 +386,11 @@ public class BuildingEditorFragment extends Fragment {
         boolean isApt = "APARTMENT".equals(selectedType);
         binding.btnTypeApartment.setBackgroundResource(isApt ? R.drawable.bg_chip_selected : 0);
         binding.btnTypeApartment.setTextColor(ContextCompat.getColor(
-                requireContext(), isApt ? R.color.white : R.color.text_secondary
+                requireContext(), isApt ? R.color.navy_primary : R.color.text_secondary
         ));
         binding.btnTypeHouse.setBackgroundResource(!isApt ? R.drawable.bg_chip_selected : 0);
         binding.btnTypeHouse.setTextColor(ContextCompat.getColor(
-                requireContext(), !isApt ? R.color.white : R.color.text_secondary
+                requireContext(), !isApt ? R.color.navy_primary : R.color.text_secondary
         ));
     }
 

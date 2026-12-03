@@ -6,51 +6,22 @@
     android:background="@color/bg_canvas"
     android:orientation="vertical">
 
-    <!-- Seamless Fixed Header -->
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_canvas"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:layout_height="wrap_content" />
 
-        <ImageButton
-            android:id="@+id/btn_back"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back" />
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tv_building_subtitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="sans-serif"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/tv_title"
-                style="@style/ToLetTextHeading"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/add_flat_title"
-                android:textSize="20sp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <ScrollView
+            <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -126,7 +97,7 @@
                             android:layout_weight="1"
                             android:clickable="true"
                             android:focusable="true"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="Floor 1"
                             android:textColor="@color/text_primary"
@@ -352,7 +323,7 @@
                     android:background="@drawable/bg_dashed_photo_add"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:padding="8dp"
                     android:text="+ Add photo"
@@ -382,7 +353,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="10dp"
                     android:layout_weight="1"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:lineSpacingMultiplier="1.35"
                     android:text="The flat shows as free to tenants until you mark it rented or approve an application."
                     android:textColor="@color/status_info"
@@ -423,5 +394,7 @@
             android:layout_height="48dp"
             android:layout_weight="0.6"
             app:buttonText="Save flat" />
-    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

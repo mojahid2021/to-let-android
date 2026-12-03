@@ -6,81 +6,22 @@
     android:background="@color/bg_canvas"
     android:orientation="vertical">
 
-    <!-- Seamless Fixed Header -->
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_canvas"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:layout_height="wrap_content" />
 
-        <ImageView
-            android:id="@+id/btn_back"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back"
-            app:tint="@color/text_primary" />
-
-        <TextView
-            android:id="@+id/tv_header_avatar"
-            android:layout_width="42dp"
-            android:layout_height="42dp"
-            android:layout_marginStart="12dp"
-            android:background="@drawable/bg_circle_avatar_warm"
-            android:elevation="1dp"
-            android:fontFamily="sans-serif-medium"
-            android:gravity="center"
-            android:text="TL"
-            android:textColor="@color/white"
-            android:textSize="14sp" />
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
-            android:layout_marginEnd="8dp"
-            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/tv_header_title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="-0.015"
-                android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/tv_header_property_link"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:clickable="true"
-                android:ellipsize="end"
-                android:focusable="true"
-                android:fontFamily="sans-serif-medium"
-                android:maxLines="1"
-                android:text="View building details ›"
-                android:textColor="@color/brand_primary"
-                android:textSize="12sp" />
-        </LinearLayout>
-
-        <ImageView
-            android:id="@+id/btn_refresh"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/refresh_profile"
-            android:src="@drawable/ic_refresh"
-            app:tint="@color/text_primary" />
-    </LinearLayout>
-
-    <com.mojahid.to_let.ui.common.AlertBannerView
+            <com.mojahid.to_let.ui.common.AlertBannerView
         android:id="@+id/alert_banner"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -154,7 +95,7 @@
                     android:background="@drawable/bg_pill_blue"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
@@ -170,7 +111,7 @@
                     android:background="@drawable/bg_pill_grey"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
@@ -186,7 +127,7 @@
                     android:background="@drawable/bg_pill_grey"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:paddingStart="12dp"
                     android:paddingEnd="12dp"
@@ -209,7 +150,7 @@
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:background="@drawable/bg_chat_input"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/archivo"
                 android:hint="@string/chat_input_hint"
                 android:inputType="textMultiLine|textCapSentences"
                 android:maxLength="2000"
@@ -239,7 +180,9 @@
                     android:contentDescription="Send message"
                     android:src="@drawable/ic_send"
                     app:tint="@color/white" />
-            </FrameLayout>
+                </FrameLayout>
+            </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
+        </LinearLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

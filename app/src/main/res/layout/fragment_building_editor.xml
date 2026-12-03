@@ -6,37 +6,22 @@
     android:background="@color/bg_canvas"
     android:orientation="vertical">
 
-    <!-- Seamless Fixed Header -->
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:background="@color/bg_canvas"
-        android:clipToPadding="false"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="20dp"
-        android:paddingTop="14dp"
-        android:paddingEnd="20dp"
-        android:paddingBottom="10dp">
+        android:layout_height="wrap_content" />
 
-        <ImageButton
-            android:id="@+id/btn_back"
-            style="@style/ToLetCircularButton"
-            android:contentDescription="@string/back"
-            android:src="@drawable/ic_back" />
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
-        <TextView
-            android:id="@+id/tv_title"
-            style="@style/ToLetTextHeading"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
-            android:layout_weight="1"
-            android:text="@string/add_building_title"
-            android:textSize="20sp" />
-    </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
 
-    <ScrollView
+            <ScrollView
         android:id="@+id/scroll_form"
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -156,7 +141,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="5"
                             android:textColor="@color/text_primary"
@@ -217,7 +202,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
                 android:background="@drawable/bg_input_normal"
-                android:fontFamily="sans-serif"
+                android:fontFamily="@font/archivo"
                 android:gravity="top|start"
                 android:hint="Quiet road, lift, generator backup and secure gate (at least 10 characters)."
                 android:importantForAutofill="no"
@@ -259,7 +244,7 @@
                     android:background="@drawable/bg_dashed_photo_add"
                     android:clickable="true"
                     android:focusable="true"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:padding="8dp"
                     android:text="+ Add photo"
@@ -341,5 +326,7 @@
             android:layout_height="48dp"
             android:layout_weight="0.6"
             app:buttonText="Save building" />
-    </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

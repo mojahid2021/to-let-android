@@ -21,6 +21,7 @@ import com.mojahid.to_let.data.remote.dto.LandlordUpgradeRequestDto;
 import com.mojahid.to_let.databinding.FragmentBecomeLandlordBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
@@ -76,9 +77,12 @@ public class BecomeLandlordFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(BecomeLandlordViewModel.class);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.become_landlord_title),
+                getString(R.string.account_title)
+        );
         binding.btnPickFront.setOnClickListener(v -> launchPicker(true));
         binding.btnPickBack.setOnClickListener(v -> launchPicker(false));
         binding.btnSubmit.setOnClickListener(v -> submit());

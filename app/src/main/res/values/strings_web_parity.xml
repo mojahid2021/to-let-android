@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Strings for the screens added to match the website. -->
+<resources>
+    <string name="tab_explore">Explore</string>
+    <string name="tab_saved">Saved</string>
+    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_account">Account</string>
+
+    <!-- Account tab -->
+    <string name="account_title">Account</string>
+    <string name="account_signed_out_body">Sign in to save homes, book tours, apply for flats and read your messages.</string>
+    <string name="account_section_yours">Your account</string>
+    <string name="account_section_explore">Explore</string>
+    <string name="account_section_company">Company</string>
+    <string name="account_row_dashboard">Dashboard</string>
+    <string name="account_row_settings">Account settings</string>
+    <string name="account_row_password">Change password</string>
+    <string name="account_row_upgrade">Landlord upgrade</string>
+    <string name="account_row_logout">Log out</string>
+    <string name="account_logged_out_toast">You have been signed out.</string>
+    <string name="account_row_explore">Explore homes</string>
+    <string name="account_row_neighborhoods">Neighborhoods</string>
+    <string name="account_row_how">How it works</string>
+    <string name="account_row_saved">Saved homes</string>
+    <string name="account_row_list_home">List your home</string>
+    <string name="account_row_faq">Renting FAQ</string>
+    <string name="account_row_about">About</string>
+    <string name="account_row_contact">Contact</string>
+    <string name="account_row_terms">Terms of use</string>
+    <string name="account_row_privacy">Privacy policy</string>
+    <string name="account_row_email">Email us</string>
+    <string name="account_btn_login">Log in</string>
+    <string name="account_btn_register">Register</string>
+
+    <!-- Dashboard (website DashboardShell and overview) -->
+    <string name="dashboard_title">Dashboard</string>
+    <string name="dashboard_signed_out_body">Sign in to open your dashboard.</string>
+    <string name="dashboard_tile_saved">Saved homes</string>
+    <string name="dashboard_tile_tours">Tour requests</string>
+    <string name="dashboard_tile_applications">Applications</string>
+    <string name="dashboard_tile_properties">My properties</string>
+    <string name="dashboard_tile_bills">Bills and payments</string>
+    <string name="dashboard_tile_inquiries">Inquiries</string>
+    <string name="dashboard_tile_open">Open</string>
+    <string name="dashboard_figure_empty">–</string>
+    <string name="dashboard_section_title">Sections</string>
+    <string name="dashboard_landlord_title">Have a home to let?</string>
+    <string name="dashboard_landlord_body_create">You can create and manage property listings directly from your dashboard.</string>
+    <string name="dashboard_landlord_body_upgrade">Request a landlord account upgrade to list and manage rental properties.</string>
+    <string name="dashboard_landlord_btn_create">Manage properties</string>
+    <string name="dashboard_landlord_btn_upgrade">Request landlord upgrade</string>
+    <string name="dashboard_browse">Browse homes</string>
+    <string name="dashboard_btn_login">Log in</string>
+
+    <!-- Dashboard sections (website tabs and titles) -->
+    <string name="section_title_tours">Tour requests</string>
+    <string name="section_title_applications">Applications</string>
+    <string name="section_title_properties">My properties</string>
+    <string name="section_title_inquiries">Inquiries</string>
+    <string name="section_title_bills">Bills and payments</string>
+    <string name="section_tab_my_tours">My tours</string>
+    <string name="section_tab_my_applications">My applications</string>
+    <string name="section_tab_for_my_properties">For my properties</string>
+
+    <!-- Saved homes and compare (website /saved) -->
+    <string name="saved_title">Saved homes</string>
+    <string name="saved_intro">Everything you\'ve hearted, side by side. Your list is kept on this device.</string>
+    <string name="saved_empty_title">Nothing saved yet</string>
+    <string name="saved_empty_body">Tap the heart on any property and it will appear here, side by side, so you can compare buildings, flats, and rents.</string>
+    <string name="saved_btn_browse">Browse homes</string>
+    <string name="saved_remove">Remove %1$s from saved</string>
+    <string name="saved_row_type">Type</string>
+    <string name="saved_row_city">City</string>
+    <string name="saved_row_address">Address</string>
+    <string name="saved_row_floors">Total floors</string>
+    <string name="saved_row_available">Available flats</string>
+    <string name="saved_row_rent">Starting rent</string>
+    <string name="saved_row_book">Book a tour</string>
+    <string name="saved_row_view">View and book</string>
+    <string name="saved_rent_per_month">%1$s/mo</string>
+</resources>

@@ -181,4 +181,15 @@ public final class InputValidator {
         }
         return null;
     }
+
+    private static final Pattern BD_MOBILE_PATTERN = Pattern.compile("^(?:\\+?880|0)1[3-9]\\d{8}$");
+
+    /** Website rule for local forms: Bangladeshi mobile with or without +880, spaces or dashes ignored. */
+    public static boolean isBdMobile(String value) {
+        return value != null && BD_MOBILE_PATTERN.matcher(value.replaceAll("[\\s-]", "")).matches();
+    }
+
+    public static boolean isEmail(String value) {
+        return value != null && EMAIL_PATTERN.matcher(value.trim()).matches();
+    }
 }

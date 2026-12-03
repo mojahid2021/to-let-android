@@ -1,70 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/bg_canvas">
+    android:background="@color/bg_canvas"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.mojahid.to_let.ui.common.PageHeaderView
+        android:id="@+id/page_header"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical">
+        android:layout_height="wrap_content" />
 
-        <!-- Seamless Fixed Header -->
-        <LinearLayout
+    <com.mojahid.to_let.ui.common.MainSheetView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@color/bg_canvas"
-            android:clipToPadding="false"
-            android:gravity="center_vertical"
-            android:orientation="horizontal"
-            android:paddingStart="20dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="10dp">
+            android:layout_height="match_parent">
 
-            <ImageView
-                android:id="@+id/btn_back"
-                style="@style/ToLetCircularButton"
-                android:contentDescription="@string/back"
-                android:src="@drawable/ic_back"
-                app:tint="@color/text_primary" />
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tv_property_name"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:fontFamily="sans-serif"
-                    android:maxLines="1"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tv_flat_heading"
-                    style="@style/ToLetTextHeading"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:ellipsize="end"
-                    android:maxLines="1"
-                    android:textSize="20sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <ScrollView
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipToPadding="false"
-            android:fillViewport="true"
-            android:overScrollMode="never">
+            <ScrollView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:overScrollMode="never">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -102,7 +63,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -127,7 +88,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:background="@drawable/bg_circle_mint"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="✓"
                         android:textColor="@color/white"
@@ -143,7 +104,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Visit completed"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -151,7 +112,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:text="Confirmed visit verified"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
@@ -175,7 +136,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:background="@drawable/bg_circle_mint"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="✓"
                         android:textColor="@color/white"
@@ -191,7 +152,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Application sent"
                             android:textColor="@color/text_primary"
                             android:textSize="14sp" />
@@ -200,7 +161,7 @@
                             android:id="@+id/tv_applied_date"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -225,7 +186,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:background="@drawable/bg_circle_primary"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="3"
                         android:textColor="@color/white"
@@ -242,7 +203,7 @@
                             android:id="@+id/tv_step3_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Landlord decision"
                             android:textColor="@color/brand_primary"
                             android:textSize="14sp" />
@@ -251,7 +212,7 @@
                             android:id="@+id/tv_step3_sub"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -276,7 +237,7 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:background="@drawable/bg_pill_grey"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="4"
                         android:textColor="@color/text_secondary"
@@ -293,7 +254,7 @@
                             android:id="@+id/tv_step4_title"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:text="Move in"
                             android:textColor="@color/text_secondary"
                             android:textSize="14sp" />
@@ -302,7 +263,7 @@
                             android:id="@+id/tv_move_in_date"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:textColor="@color/text_secondary"
                             android:textSize="12sp" />
                     </LinearLayout>
@@ -340,13 +301,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
-                    android:fontFamily="sans-serif"
+                    android:fontFamily="@font/archivo"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
             </LinearLayout>
             </LinearLayout>
-        </ScrollView>
-    </LinearLayout>
+            </ScrollView>
 
     <!-- Bottom Sticky Action Row -->
     <LinearLayout
@@ -368,14 +328,16 @@
             android:layout_weight="1"
             app:buttonText="@string/message_landlord" />
 
-        <TextView
-            android:id="@+id/btn_cancel_application"
-            style="@style/ToLetDangerButton"
-            android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:layout_marginStart="10dp"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:text="@string/cancel" />
-    </LinearLayout>
-</FrameLayout>
+                <TextView
+                    android:id="@+id/btn_cancel_application"
+                    style="@style/ToLetDangerButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="10dp"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:text="@string/cancel" />
+            </LinearLayout>
+        </FrameLayout>
+    </com.mojahid.to_let.ui.common.MainSheetView>
+</LinearLayout>

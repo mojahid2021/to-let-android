@@ -22,6 +22,7 @@ import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.FragmentBookVisitBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.text.SimpleDateFormat;
@@ -86,12 +87,17 @@ public class BookVisitFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(BookVisitViewModel.class);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        String subtitle = property != null
+                ? property.getTitle() + " · " + property.getAddress()
+                : null;
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.book_visit_title),
+                subtitle
+        );
 
         if (property != null) {
-            binding.tvPropertySubtitle.setText(property.getTitle() + " · " + property.getAddress());
             viewModel.checkActiveTour(property.getId());
         }
 
@@ -105,8 +111,7 @@ public class BookVisitFragment extends Fragment {
             TourDto existing = viewModel.getExistingActiveTour().getValue();
             if (existing != null) {
                 if (navigator != null) {
-                    navigator.navigateBack();
-                    navigator.switchShellTab(1);
+                    navigator.openTourRequests();
                 }
                 return;
             }
@@ -274,7 +279,7 @@ public class BookVisitFragment extends Fragment {
         view.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         view.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                selected ? R.color.white : R.color.text_primary
+                selected ? R.color.navy_primary : R.color.text_primary
         ));
     }
 
@@ -334,12 +339,11 @@ public class BookVisitFragment extends Fragment {
             if (created != null) {
                 CustomToast.showSuccess(
                         requireContext(),
-                        "Visit requested",
-                        "We sent your request to the landlord for confirmation."
+                        getString(R.string.visit_requested_title),
+                        getString(R.string.visit_requested_body)
                 );
                 if (navigator != null) {
-                    navigator.navigateBack();
-                    navigator.switchShellTab(1);
+                    navigator.openTourRequests();
                 }
             }
         });

@@ -26,6 +26,7 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentFlatEditorBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 
 import java.util.List;
 import java.util.Locale;
@@ -131,16 +132,17 @@ public class FlatEditorFragment extends Fragment {
                     : Math.max(1, args.getInt(ARG_TOTAL_FLOORS, 1));
         }
 
+        String headerTitle = getString(
+                (existingFlat != null || draft != null) ? R.string.edit_flat_title : R.string.add_flat_title
+        );
+        String headerSubtitle = property != null
+                ? (property.getTitle() != null ? property.getTitle() : "Building")
+                : "New building";
+        PageHeaderView.bindBack(binding.pageHeader, this, headerTitle, headerSubtitle);
+
         if (!initializedForm) {
             initializedForm = true;
-            if (property != null) {
-                binding.tvBuildingSubtitle.setText(property.getTitle() != null ? property.getTitle() : "Building");
-            } else {
-                binding.tvBuildingSubtitle.setText("New building");
-            }
-
             if (existingFlat != null) {
-                binding.tvTitle.setText(R.string.edit_flat_title);
                 binding.fieldFlatNumber.setText(existingFlat.getFlatNumber() != null ? existingFlat.getFlatNumber() : "");
                 floorNumber = Math.max(1, Math.min(totalFloors, existingFlat.getFloorNumber()));
                 bedrooms = existingFlat.getBedrooms();
@@ -154,7 +156,6 @@ public class FlatEditorFragment extends Fragment {
                 binding.btnDeleteFlat.setVisibility(viewModel.canDeleteFlat() ? View.VISIBLE : View.GONE);
                 viewModel.initPhotos(existingFlat.getImages());
             } else if (draft != null) {
-                binding.tvTitle.setText(R.string.edit_flat_title);
                 binding.fieldFlatNumber.setText(draft.getFlatNumber() != null ? draft.getFlatNumber() : "");
                 floorNumber = draft.getFloorNumber() != null
                         ? Math.max(1, Math.min(totalFloors, draft.getFloorNumber()))
@@ -168,8 +169,6 @@ public class FlatEditorFragment extends Fragment {
                     binding.fieldRent.setText(String.valueOf(Math.round(draft.getRentAmount())));
                 }
                 viewModel.initPhotos(draft.getImages());
-            } else {
-                binding.tvTitle.setText(R.string.add_flat_title);
             }
         }
 
@@ -195,9 +194,6 @@ public class FlatEditorFragment extends Fragment {
     }
 
     private void setupListeners() {
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
         binding.btnCancel.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });
@@ -321,18 +317,18 @@ public class FlatEditorFragment extends Fragment {
         boolean isAvailable = "AVAILABLE".equals(flatStatus);
         binding.btnStatusAvailable.setBackgroundResource(isAvailable ? R.drawable.bg_chip_selected : 0);
         binding.btnStatusAvailable.setTextColor(ContextCompat.getColor(
-                requireContext(), isAvailable ? R.color.white : R.color.text_secondary
+                requireContext(), isAvailable ? R.color.navy_primary : R.color.text_secondary
         ));
         binding.btnStatusRented.setBackgroundResource(!isAvailable ? R.drawable.bg_chip_selected : 0);
         binding.btnStatusRented.setTextColor(ContextCompat.getColor(
-                requireContext(), !isAvailable ? R.color.white : R.color.text_secondary
+                requireContext(), !isAvailable ? R.color.navy_primary : R.color.text_secondary
         ));
     }
 
     private void applyChip(@NonNull TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
-                requireContext(), selected ? R.color.white : R.color.text_primary
+                requireContext(), selected ? R.color.navy_primary : R.color.text_primary
         ));
     }
 

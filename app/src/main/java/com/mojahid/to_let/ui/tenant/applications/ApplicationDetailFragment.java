@@ -21,6 +21,7 @@ import com.mojahid.to_let.data.remote.dto.BookingDto;
 import com.mojahid.to_let.databinding.FragmentApplicationDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.util.ArrayList;
@@ -80,9 +81,12 @@ public class ApplicationDetailFragment extends Fragment {
         viewModel = new ViewModelProvider(this).get(ApplicationDetailViewModel.class);
         viewModel.setInitialRows(initialRows);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                "Application",
+                null
+        );
 
         observeViewModel();
     }
@@ -116,7 +120,6 @@ public class ApplicationDetailFragment extends Fragment {
 
         BookingDto primary = rows.get(0);
         String propertyTitle = primary.getProperty() != null ? primary.getProperty().getTitle() : "Building";
-        binding.tvPropertyName.setText(propertyTitle);
 
         StringBuilder flatTitle = new StringBuilder();
         for (int i = 0; i < rows.size(); i++) {
@@ -126,7 +129,8 @@ public class ApplicationDetailFragment extends Fragment {
             if (i > 0) flatTitle.append(", ");
             flatTitle.append(num);
         }
-        binding.tvFlatHeading.setText((rows.size() > 1 ? "Flats " : "Flat ") + flatTitle);
+        binding.pageHeader.setTitle((rows.size() > 1 ? "Flats " : "Flat ") + flatTitle);
+        binding.pageHeader.setSubtitle(propertyTitle);
         binding.tvAppliedDate.setText(DateTimeUtils.formatDateShort(primary.getCreatedAt()));
 
         TenantApplicationsViewModel.ApplicationGroup group =

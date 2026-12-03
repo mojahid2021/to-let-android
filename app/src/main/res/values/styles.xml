@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Clean Modern Sans-Serif Typography Scale -->
     <style name="ToLetTextHeading">
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">22sp</item>
         <item name="android:letterSpacing">-0.02</item>
@@ -10,14 +10,14 @@
     </style>
 
     <style name="ToLetTextSubheading">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/archivo</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:lineSpacingMultiplier">1.38</item>
     </style>
 
     <style name="ToLetTextOverline">
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/text_muted</item>
         <item name="android:textSize">11sp</item>
         <item name="android:textAllCaps">true</item>
@@ -25,28 +25,28 @@
     </style>
 
     <style name="ToLetTextSectionLabel">
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:letterSpacing">-0.005</item>
     </style>
 
     <style name="ToLetTextBody">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/archivo</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">14sp</item>
         <item name="android:lineSpacingMultiplier">1.4</item>
     </style>
 
     <style name="ToLetTextCaption">
-        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:fontFamily">@font/archivo</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:textSize">12sp</item>
         <item name="android:lineSpacingMultiplier">1.35</item>
     </style>
 
     <style name="ToLetTextLink">
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/brand_primary</item>
         <item name="android:textSize">13sp</item>
         <item name="android:clickable">true</item>
@@ -58,12 +58,44 @@
         <item name="android:paddingBottom">4dp</item>
     </style>
 
+    <!-- Text action (Back, See all, Pay): link-style label with a ripple, in place of Material text buttons -->
+    <style name="ToLetTextButton" parent="ToLetTextLink">
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+    </style>
+
+    <!-- Bottom navigation tab: pill sits behind the icon only; label sits underneath. -->
+    <style name="ToLetNavTab">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:gravity">center</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
+        <item name="android:background">@null</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+
+    <style name="ToLetNavLabel">
+        <item name="android:duplicateParentState">true</item>
+        <item name="android:fontFamily">@font/archivo</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textColor">@color/nav_item_color</item>
+    </style>
+
     <!-- Actions (Pill CTA Buttons) -->
     <style name="ToLetSecondaryButton">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">48dp</item>
         <item name="android:background">@drawable/bg_button_secondary</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">14sp</item>
         <item name="android:gravity">center</item>
@@ -77,7 +109,7 @@
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">48dp</item>
         <item name="android:background">@drawable/bg_button_danger</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/status_error</item>
         <item name="android:textSize">14sp</item>
         <item name="android:gravity">center</item>
@@ -95,7 +127,7 @@
         <item name="android:paddingEnd">10dp</item>
         <item name="android:paddingTop">4dp</item>
         <item name="android:paddingBottom">4dp</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textSize">11sp</item>
         <item name="android:gravity">center</item>
     </style>
@@ -106,7 +138,7 @@
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
         <item name="android:gravity">center</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textSize">13sp</item>
         <item name="android:background">@drawable/bg_chip_normal</item>
         <item name="android:textColor">@color/text_primary</item>
@@ -131,14 +163,14 @@
         <item name="android:layout_height">34dp</item>
         <item name="android:layout_weight">1</item>
         <item name="android:gravity">center</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textSize">13sp</item>
         <item name="android:textColor">@color/text_secondary</item>
         <item name="android:clickable">true</item>
         <item name="android:focusable">true</item>
     </style>
 
-    <style name="ToLetOtpDigitBox">
+    <style name="ToLetOtpDigitBox" tools:targetApi="26">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">52dp</item>
         <item name="android:layout_weight">1</item>
@@ -146,7 +178,7 @@
         <item name="android:gravity">center</item>
         <item name="android:inputType">number</item>
         <item name="android:maxLength">6</item>
-        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:fontFamily">@font/archivo_bold</item>
         <item name="android:textColor">@color/text_primary</item>
         <item name="android:textSize">20sp</item>
         <item name="android:cursorVisible">true</item>
@@ -164,5 +196,30 @@
         <item name="android:windowIsFloating">false</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
+    </style>
+
+    <!-- Painted-sign lettering: condensed black caps in royal blue (web .type-sign and Sign.tsx) -->
+    <style name="ToLetSignTitle">
+        <item name="android:fontFamily">@font/archivo_sign</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">40sp</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:lineSpacingMultiplier">0.86</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="ToLetSignSmall">
+        <item name="android:fontFamily">@font/archivo_sign</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:lineSpacingMultiplier">0.86</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <style name="ToLetButtonText">
+        <item name="android:fontFamily">@font/archivo_bold</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
     </style>
 </resources>

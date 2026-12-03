@@ -12,11 +12,13 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.BookingDto;
 import com.mojahid.to_let.data.remote.dto.ParticipantDto;
 import com.mojahid.to_let.databinding.FragmentApplicationReviewBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.InputValidator;
 
@@ -73,9 +75,13 @@ public class ApplicationReviewFragment extends Fragment {
 
         bindBooking(booking);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        String propertyTitle = booking.getProperty() != null ? booking.getProperty().getTitle() : null;
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.application_review_title),
+                propertyTitle
+        );
 
         binding.btnApprove.setOnClickListener(v -> {
             if (booking.getId() != null) {

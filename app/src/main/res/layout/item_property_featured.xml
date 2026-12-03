@@ -3,53 +3,57 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="16dp"
-    android:background="@drawable/bg_home_card"
+    android:layout_marginBottom="18dp"
+    android:background="@drawable/bg_home_property_card"
     android:clickable="true"
     android:elevation="2dp"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    android:orientation="vertical"
-    android:padding="10dp">
+    android:orientation="vertical">
 
-    <!-- Rounded Cover Photo with Featured Badge & Frosted Heart Circle -->
+    <!-- Full-Bleed Architectural Cover Photo with Clean Overlays -->
     <FrameLayout
         android:layout_width="match_parent"
-        android:layout_height="205dp"
-        android:background="@drawable/bg_home_card_photo"
-        android:clipToOutline="true">
+        android:layout_height="214dp">
 
         <ImageView
             android:id="@+id/iv_cover"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/bg_segmented_track"
+            android:background="@color/border_subtle"
             android:contentDescription="@null"
             android:scaleType="centerCrop" />
 
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="88dp"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_home_photo_scrim" />
+
+        <!-- Property Type Pill (Top-Start) -->
         <TextView
-            android:id="@+id/tv_featured_badge"
+            android:id="@+id/tv_type_chip"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="top|start"
             android:layout_margin="12dp"
-            android:background="@drawable/bg_featured_pill"
-            android:fontFamily="sans-serif-medium"
-            android:paddingStart="14dp"
-            android:paddingTop="6dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="6dp"
-            android:text="@string/home_featured_badge"
+            android:background="@drawable/bg_home_type_overlay"
+            android:fontFamily="@font/archivo_bold"
+            android:paddingStart="12dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp"
             android:textColor="@color/white"
             android:textSize="11.5sp" />
 
+        <!-- Save / Heart Button (Top-End) -->
         <FrameLayout
             android:id="@+id/btn_favorite_container"
-            android:layout_width="38dp"
-            android:layout_height="38dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_gravity="top|end"
             android:layout_margin="12dp"
-            android:background="@drawable/bg_heart_glass_circle"
+            android:background="@drawable/bg_home_heart_btn"
             android:clickable="true"
             android:contentDescription="@string/home_save_property"
             android:focusable="true">
@@ -60,9 +64,40 @@
                 android:layout_height="19dp"
                 android:layout_gravity="center"
                 android:contentDescription="@null"
-                android:src="@drawable/ic_heart_filled"
+                android:src="@drawable/ic_heart_outline"
                 app:tint="@color/white" />
         </FrameLayout>
+
+        <!-- Availability Status Pill (Bottom-Start over scrim) -->
+        <LinearLayout
+            android:id="@+id/layout_availability_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|start"
+            android:layout_margin="12dp"
+            android:background="@drawable/bg_home_avail_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="10dp"
+            android:paddingTop="5dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="5dp">
+
+            <View
+                android:id="@+id/view_avail_dot"
+                android:layout_width="6dp"
+                android:layout_height="6dp"
+                android:background="@drawable/bg_home_live_dot" />
+
+            <TextView
+                android:id="@+id/tv_availability_badge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="@font/archivo_bold"
+                android:textColor="@color/white"
+                android:textSize="11.5sp" />
+        </LinearLayout>
     </FrameLayout>
 
     <!-- Card Details -->
@@ -70,12 +105,60 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingStart="6dp"
+        android:paddingStart="16dp"
         android:paddingTop="14dp"
-        android:paddingEnd="6dp"
-        android:paddingBottom="6dp">
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp">
 
-        <!-- Title + Monthly Rent Price -->
+        <!-- Full-Width Property Title -->
+        <TextView
+            android:id="@+id/tv_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="@font/archivo_bold"
+            android:letterSpacing="-0.015"
+            android:maxLines="1"
+            android:textColor="@color/text_primary"
+            android:textSize="17sp" />
+
+        <!-- Address with Subtle Location Pin -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_location_pin_outline"
+                app:tint="@color/text_muted" />
+
+            <TextView
+                android:id="@+id/tv_address"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:ellipsize="end"
+                android:fontFamily="@font/archivo"
+                android:maxLines="1"
+                android:textColor="@color/text_secondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <!-- Clean Hairline Divider -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="13dp"
+            android:layout_marginBottom="13dp"
+            android:background="@color/border_subtle" />
+
+        <!-- Specs Row + Monthly Rent -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -83,17 +166,99 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView
-                android:id="@+id/tv_title"
+            <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:fontFamily="sans-serif-medium"
-                android:letterSpacing="-0.015"
-                android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textSize="16.5sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/layout_beds_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_home_spec_chip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="10dp">
+
+                    <ImageView
+                        android:id="@+id/iv_beds_icon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_bed"
+                        app:tint="@color/brand_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_beds_chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/archivo_bold"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_baths_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_home_spec_chip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="10dp">
+
+                    <ImageView
+                        android:id="@+id/iv_baths_icon"
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_bath"
+                        app:tint="@color/brand_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_baths_chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/archivo_bold"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/layout_area_pill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_home_spec_chip"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingStart="9dp"
+                    android:paddingEnd="10dp"
+                    android:visibility="gone">
+
+                    <ImageView
+                        android:layout_width="13dp"
+                        android:layout_height="13dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_area_sqft"
+                        app:tint="@color/brand_primary" />
+
+                    <TextView
+                        android:id="@+id/tv_area_chip"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="5dp"
+                        android:fontFamily="@font/archivo_bold"
+                        android:textColor="@color/text_primary"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
 
             <LinearLayout
                 android:id="@+id/layout_price"
@@ -107,116 +272,21 @@
                     android:id="@+id/tv_price"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
-                    android:letterSpacing="-0.015"
-                    android:textColor="@color/text_primary"
-                    android:textSize="15.5sp" />
+                    android:fontFamily="@font/archivo_bold"
+                    android:letterSpacing="-0.02"
+                    android:textColor="@color/brand_primary"
+                    android:textSize="17sp" />
 
                 <TextView
                     android:id="@+id/tv_price_period"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="2dp"
-                    android:fontFamily="sans-serif"
-                    android:text="@string/home_per_month"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="11sp" />
+                    android:fontFamily="@font/archivo"
+                    android:text="@string/home_per_month_short"
+                    android:textColor="@color/text_muted"
+                    android:textSize="11.5sp" />
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- Location Subtitle -->
-        <TextView
-            android:id="@+id/tv_address"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="3dp"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif"
-            android:maxLines="1"
-            android:textColor="@color/text_secondary"
-            android:textSize="12.5sp" />
-
-        <!-- Bottom Spec Pills + Property Type Badge -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:id="@+id/layout_beds_pill"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:background="@drawable/bg_spec_pill"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="11dp"
-                android:paddingEnd="12dp">
-
-                <ImageView
-                    android:id="@+id/iv_beds_icon"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_bed"
-                    app:tint="@color/text_secondary" />
-
-                <TextView
-                    android:id="@+id/tv_beds_chip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/layout_baths_pill"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:layout_marginStart="8dp"
-                android:background="@drawable/bg_spec_pill"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="11dp"
-                android:paddingEnd="12dp">
-
-                <ImageView
-                    android:id="@+id/iv_baths_icon"
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_bath"
-                    app:tint="@color/text_secondary" />
-
-                <TextView
-                    android:id="@+id/tv_baths_chip"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:fontFamily="sans-serif-medium"
-                    android:textColor="@color/text_primary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="0dp"
-                android:layout_height="0dp"
-                android:layout_weight="1" />
-
-            <TextView
-                android:id="@+id/tv_type_chip"
-                android:layout_width="wrap_content"
-                android:layout_height="32dp"
-                android:background="@drawable/bg_spec_pill"
-                android:fontFamily="sans-serif-medium"
-                android:gravity="center"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp"
-                android:textColor="@color/text_primary"
-                android:textSize="12sp" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The To-Let sign: white board, 3dp ink border, hard 4dp ink offset shadow (web components/Sign.tsx). -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="4dp" android:left="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/navy_primary" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+    <item android:bottom="4dp" android:right="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/bg_surface" />
+            <stroke android:width="3dp" android:color="@color/navy_primary" />
+            <corners android:radius="6dp" />
+        </shape>
+    </item>
+</layer-list>

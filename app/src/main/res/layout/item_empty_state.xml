@@ -10,7 +10,7 @@
         android:id="@+id/tv_empty_title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/archivo_bold"
         android:textColor="@color/text_primary"
         android:textSize="15sp" />
 
@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:fontFamily="sans-serif"
+        android:fontFamily="@font/archivo"
         android:lineSpacingMultiplier="1.32"
         android:textColor="@color/text_secondary"
         android:textSize="13sp" />
@@ -32,7 +32,7 @@
         android:background="@drawable/bg_button_primary"
         android:clickable="true"
         android:focusable="true"
-        android:fontFamily="sans-serif-medium"
+        android:fontFamily="@font/archivo_bold"
         android:gravity="center"
         android:textColor="@color/brand_on_primary"
         android:textSize="14sp"

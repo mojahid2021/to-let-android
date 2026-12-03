@@ -20,12 +20,15 @@ import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.FragmentBuildingDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.Marker;
 
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
@@ -38,6 +41,8 @@ public class BuildingDetailFragment extends Fragment {
     private AppNavigator navigator;
     private PhotoSlideAdapter photoAdapter;
     private BuildingFlatAdapter flatAdapter;
+    private List<FlatDto> allFlats = Collections.emptyList();
+    private boolean availableOnly;
     private String propertyId;
 
     public static BuildingDetailFragment newInstance(@NonNull String propertyId) {
@@ -91,6 +96,8 @@ public class BuildingDetailFragment extends Fragment {
         });
         binding.rvFlats.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvFlats.setAdapter(flatAdapter);
+        binding.btnFilterAll.setOnClickListener(v -> selectFlatFilter(false));
+        binding.btnFilterAvailable.setOnClickListener(v -> selectFlatFilter(true));
 
         setupDetailMap();
 
@@ -230,15 +237,12 @@ public class BuildingDetailFragment extends Fragment {
     }
 
     private void bindFlats(@NonNull List<FlatDto> flats) {
-        flatAdapter.submitList(flats);
-        int avail = 0;
+        allFlats = flats;
+        renderFlats();
         FlatDto representative = null;
         double minRent = Double.MAX_VALUE;
         for (FlatDto f : flats) {
-            if (f.isAvailable()) {
-                avail++;
-                if (representative == null) representative = f;
-            }
+            if (f.isAvailable() && representative == null) representative = f;
             if (f.getRentAmount() > 0 && f.getRentAmount() < minRent) {
                 minRent = f.getRentAmount();
             }
@@ -246,8 +250,6 @@ public class BuildingDetailFragment extends Fragment {
         if (representative == null && !flats.isEmpty()) {
             representative = flats.get(0);
         }
-
-        binding.tvAvailableCount.setText(String.format(Locale.getDefault(), "%d available", avail));
 
         if (minRent < Double.MAX_VALUE) {
             String formattedRent = DateTimeUtils.formatCurrencyBdt(minRent);
@@ -283,6 +285,57 @@ public class BuildingDetailFragment extends Fragment {
         }
     }
 
+    /** Website "Flats in this building": counts, the All / Available filter, and the apply action. */
+    private void renderFlats() {
+        if (binding == null) return;
+        int total = allFlats.size();
+        int available = 0;
+        for (FlatDto f : allFlats) {
+            if (f.isAvailable()) available++;
+        }
+        boolean showFilter = available > 0 && available < total;
+        if (!showFilter) availableOnly = false;
+
+        binding.tvFlatsHeading.setText(getString(R.string.building_flats_heading, total));
+        binding.tvAvailableCount.setText(available > 0
+                ? getString(R.string.building_available_count, available)
+                : getString(R.string.building_fully_rented));
+
+        binding.toggleFlatFilter.setVisibility(showFilter ? View.VISIBLE : View.GONE);
+        binding.btnFilterAll.setText(getString(R.string.building_filter_all, total));
+        binding.btnFilterAvailable.setText(getString(R.string.building_filter_available, available));
+        UiKit.markSelected(availableOnly ? binding.btnFilterAvailable : binding.btnFilterAll,
+                binding.btnFilterAll, binding.btnFilterAvailable);
+
+        List<FlatDto> visible = new ArrayList<>();
+        for (FlatDto f : allFlats) {
+            if (!availableOnly || f.isAvailable()) visible.add(f);
+        }
+        flatAdapter.submitList(visible);
+        binding.tvFlatsFilterEmpty.setVisibility(visible.isEmpty() && total > 0 ? View.VISIBLE : View.GONE);
+        renderApplyFlats(available);
+    }
+
+    /** Apply action pre-selects the first available flat; the apply screen allows 1 to 10 flats. */
+    private void renderApplyFlats(int available) {
+        PropertyDto prop = viewModel.getProperty().getValue();
+        binding.slotApplyFlats.removeAllViews();
+        if (prop == null || available == 0 || viewModel.isOwnBuilding(prop) || !viewModel.canApplyForFlats()) {
+            return;
+        }
+        FlatDto firstAvailable = null;
+        for (FlatDto f : allFlats) {
+            if (f.isAvailable()) {
+                firstAvailable = f;
+                break;
+            }
+        }
+        final FlatDto initial = firstAvailable;
+        binding.slotApplyFlats.addView(UiKit.createButton(requireContext(),
+                getString(R.string.building_apply_flats), UiKit.ButtonStyle.PRIMARY,
+                v -> navigator.openApplyFlat(prop, initial)));
+    }
+
     private void refreshPrimaryCta() {
         PropertyDto prop = viewModel.getProperty().getValue();
         if (prop == null) return;
@@ -304,7 +357,7 @@ public class BuildingDetailFragment extends Fragment {
         if (navigator == null) return;
         TourDto activeTour = viewModel.getActiveTour().getValue();
         if (activeTour != null) {
-            navigator.switchShellTab(1);
+            navigator.openTourRequests();
             return;
         }
         PropertyDto prop = viewModel.getProperty().getValue();
@@ -336,5 +389,11 @@ public class BuildingDetailFragment extends Fragment {
         }
         super.onDestroyView();
         binding = null;
+    }
+
+    private void selectFlatFilter(boolean available) {
+        if (available == availableOnly) return;
+        availableOnly = available;
+        renderFlats();
     }
 }

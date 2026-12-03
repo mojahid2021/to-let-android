@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Website copy for the guide, static and listing screens. Generated from the web source. -->
+<resources>
+    <string name="neighborhood_gulshan_name">Gulshan</string>
+    <string name="neighborhood_gulshan_tagline">Lake-edge calm behind the embassy row.</string>
+    <string name="neighborhood_gulshan_intro">Gulshan is Dhaka\'s most international address: embassies, corporate offices and the city\'s busiest café and restaurant strip, wrapped around Gulshan Lake. Flats here are newer, taller and better serviced than almost anywhere else in the city.</string>
+    <string name="neighborhood_gulshan_getting">Gulshan 1 and Gulshan 2 circles are the hubs, linked by Gulshan Avenue. Banani and the Tejgaon office district are next door. Rush hour on the avenues is slow, so living close to work matters more than distance on a map.</string>
+    <string name="neighborhood_gulshan_daily">Supermarkets, pharmacies, gyms and international schools are within a short rickshaw ride. Expect higher service charges, which usually cover lifts, security and generator backup.</string>
+    <string name="neighborhood_dhanmondi_name">Dhanmondi</string>
+    <string name="neighborhood_dhanmondi_tagline">Old trees, a long lake, and the city\'s best bookshops.</string>
+    <string name="neighborhood_dhanmondi_intro">Dhanmondi feels lived-in in the best way. Shaded numbered roads run down to Dhanmondi Lake, with bookshops, tea stalls, universities and hospitals woven right into the residential blocks.</string>
+    <string name="neighborhood_dhanmondi_getting">Satmasjid Road and Mirpur Road carry most traffic; the Dhaka Metro Line 6 stations along Begum Rokeya and Farmgate are a short ride away. Within Dhanmondi, walking or taking a rickshaw is easiest.</string>
+    <string name="neighborhood_dhanmondi_daily">Every numbered road has a corner grocer, bakery and pharmacy. Cafés around Road 27 and Satmasjid Road stay lively well into the evening.</string>
+    <string name="neighborhood_baridhara_name">Baridhara</string>
+    <string name="neighborhood_baridhara_tagline">Walled lanes, embassy row, and quiet evenings.</string>
+    <string name="neighborhood_baridhara_intro">Baridhara\'s Diplomatic Zone is one of the quietest pockets in Dhaka. Streets are gated at night, traffic is light, and many buildings are low-rise residences with gardens and terraces.</string>
+    <string name="neighborhood_baridhara_getting">Baridhara sits right across Gulshan Lake from Gulshan 2 and connects north toward Bashundhara and the airport road via Pragati Sarani.</string>
+    <string name="neighborhood_baridhara_daily">Quieter than Gulshan or Banani after dark, with international schools, clinics and clubs a few minutes away in Gulshan and Banani.</string>
+    <string name="neighborhood_uttara_name">Uttara</string>
+    <string name="neighborhood_uttara_tagline">Wide avenues, metro stations, and room to breathe.</string>
+    <string name="neighborhood_uttara_intro">Planned in numbered sectors north of the airport, Uttara has wider streets, lower buildings and noticeably calmer air than central Dhaka. The Metro Rail now links Uttara North straight down to Motijheel.</string>
+    <string name="neighborhood_uttara_getting">Uttara North, Uttara Center and Uttara South metro stations run along the western edge, cutting the trip to Farmgate or Motijheel to under 40 minutes.</string>
+    <string name="neighborhood_uttara_daily">Each sector has its own market, mosques, schools and parks. Sector 3, 4, 7 and 11 are the most established residential blocks.</string>
+    <string name="neighborhood_banani_name">Banani</string>
+    <string name="neighborhood_banani_tagline">Leafy avenues, coffee shops, and five minutes to anywhere.</string>
+    <string name="neighborhood_banani_intro">Sitting between Gulshan and Mohakhali, Banani packs offices, universities, bakeries and quiet residential blocks into a walkable grid. Road 11 is one of Dhaka\'s liveliest food streets, yet two blocks over it is calm.</string>
+    <string name="neighborhood_banani_getting">Kemal Ataturk Avenue runs straight across from Airport Road into Gulshan 2. Most errands inside Banani take ten minutes on foot.</string>
+    <string name="neighborhood_banani_daily">Everything from specialty coffee and gyms to tailors and clinics sits along Road 11 and Kamal Ataturk, with Banani Lake on the eastern edge.</string>
+    <string name="guide_neighborhoods_title">Choose the street first</string>
+    <string name="guide_neighborhoods_intro">Where you live in Dhaka decides your commute, your evenings and your rent. Here\'s what each area is really like.</string>
+    <string name="guide_neighborhood_explore">Explore area</string>
+    <string name="guide_neighborhood_back">Neighborhoods</string>
+    <string name="guide_neighborhood_getting">Getting around</string>
+    <string name="guide_neighborhood_daily">Day to day</string>
+    <string name="guide_neighborhood_fit">A good fit if you want</string>
+    <string name="guide_neighborhood_browse">Browse %1$s properties</string>
+    <string name="guide_neighborhood_other">Other neighborhoods</string>
+    <string name="guide_browse_homes">Browse homes</string>
+    <string name="info_how_title">Renting, without the guesswork</string>
+    <string name="info_how_intro">Tolet is for people who\'d rather see a home properly once than chase ten To-Let signs. Here\'s what happens from first click to move-in.</string>
+    <string name="how_checks_heading">What we check on every visit</string>
+    <string name="how_checks_intro">Before a home is listed, someone from Tolet walks through it. These are the things photos never tell you.</string>
+    <string name="how_costs_heading">What you’ll pay, and when</string>
+    <string name="how_costs_intro">Every owner sets their own terms, and each listing says what they ask for. These are the usual costs when renting in Dhaka.</string>
+    <string name="how_ready_title">Ready to look?</string>
+    <string name="how_read_faq">Read the FAQ</string>
+    <string name="info_faq_title">Questions, answered</string>
+    <string name="info_faq_intro">The things people ask us most about renting and listing homes in Dhaka.</string>
+    <string name="faq_still">Still stuck?</string>
+    <string name="faq_send_message">Send us a message</string>
+    <string name="info_about_title">We started with the sign</string>
+    <string name="info_about_intro">Anyone who has hunted for a flat in Dhaka knows the hand-painted To-Let board on the gate, the phone number, and the hope that the inside matches the outside. Tolet keeps the board and fixes the rest.</string>
+    <string name="about_sign_bangla">বাসা ভাড়া হবে</string>
+    <string name="about_sign_english">To-let</string>
+    <string name="about_p1">Renting in Dhaka usually means calling numbers from signs, visiting flats that look nothing like their description, and finding out about the service charge after you’ve paid the advance.</string>
+    <string name="about_p2">Tolet does the first visit for you. We check the things that matter day to day, write them down plainly, and only then put the home online. When you book a tour, a Tolet host meets you there.</string>
+    <string name="about_p3">We work in four neighborhoods today: Gulshan, Dhanmondi, Baridhara and Uttara.</string>
+    <string name="about_principles_heading">What we hold ourselves to</string>
+    <string name="about_get_in_touch">Get in touch</string>
+    <string name="info_terms_title">Terms of use</string>
+    <string name="info_terms_intro">These terms explain what Tolet does, what it doesn\'t do, and what we expect from people who use the site. By using Tolet you agree to them.</string>
+    <string name="legal_updated">Last updated %1$s</string>
+    <string name="legal_updated_date">14 November 2026</string>
+    <string name="info_privacy_title">Privacy policy</string>
+    <string name="info_privacy_intro">This page explains what information Tolet keeps, where it\'s stored and how you can remove it.</string>
+    <string name="info_contact_title">Talk to us</string>
+    <string name="info_contact_intro">Questions about a home, a tour you\'ve booked, or listing your own place? Send a message and a person will reply.</string>
+    <string name="contact_name">Your name</string>
+    <string name="contact_reply">Mobile or email</string>
+    <string name="contact_reply_hint">so we can reply</string>
+    <string name="contact_topic">What\'s it about?</string>
+    <string name="contact_message">Message</string>
+    <string name="contact_send">Send message</string>
+    <string name="contact_sent_title">Message sent</string>
+    <string name="contact_sent_body">Thanks, %1$s. We’ll reply to %2$s within one working day.</string>
+    <string name="contact_send_another">Send another message</string>
+    <string name="contact_err_name">Enter your name.</string>
+    <string name="contact_err_reply">Enter a mobile number (01XXX-XXXXXX) or an email address.</string>
+    <string name="contact_err_message">Write a little more so we can help (at least 10 characters).</string>
+    <string name="contact_email_address">hello@tolet.example</string>
+    <string name="list_type_apartment">Apartment</string>
+    <string name="list_type_house">House</string>
+    <string name="list_type_penthouse">Penthouse</string>
+    <string name="list_type_studio">Studio</string>
+    <string name="contact_email_label">Email</string>
+    <string name="contact_hours_label">Hours</string>
+    <string name="contact_hours">Saturday to Thursday, 10:00 to 19:00</string>
+    <string name="contact_office_label">Office</string>
+    <string name="contact_office">Gulshan, Dhaka. Visits by appointment.</string>
+    <string name="contact_faq_pre">Quick answers to common questions are in the</string>
+    <string name="contact_faq_link">FAQ</string>
+    <string name="contact_faq_post">.</string>
+    <string name="list_title">Let your home with Tolet</string>
+    <string name="list_intro">Owners in Gulshan, Dhanmondi, Baridhara and Uttara list with us because every tenant has already seen the home in person.</string>
+    <string name="list_form_heading">Tell us about the home</string>
+    <string name="list_form_intro">We’ll call to arrange a visit. Nothing goes live until you’ve approved the listing.</string>
+    <string name="list_f_name">Your name</string>
+    <string name="list_f_phone">Mobile number</string>
+    <string name="list_f_email">Email</string>
+    <string name="list_f_email_hint">optional</string>
+    <string name="list_f_area">Neighborhood</string>
+    <string name="list_f_type">Type of home</string>
+    <string name="list_f_beds">Bedrooms</string>
+    <string name="list_f_rent">Rent (৳/month)</string>
+    <string name="list_f_notes">Anything we should know?</string>
+    <string name="list_f_notes_hint">optional</string>
+    <string name="list_f_consent_pre">I agree to the</string>
+    <string name="list_f_consent_terms">terms</string>
+    <string name="list_f_consent_mid">and to Tolet contacting me about this home, as described in the</string>
+    <string name="list_f_consent_privacy">privacy policy</string>
+    <string name="list_f_consent_post">.</string>
+    <string name="list_f_submit">Send request</string>
+    <string name="list_sent_title">Request sent</string>
+    <string name="list_sent_body">Thanks, %1$s. We’ve received your listing details for %2$s and will reach out on %3$s within two working days.</string>
+    <string name="list_sent_again">List another home</string>
+    <string name="list_err_name">Enter your full name.</string>
+    <string name="list_err_phone">Enter a Bangladeshi mobile number, like 017XX-XXXXXX.</string>
+    <string name="list_err_email">Check the email address, or leave it blank.</string>
+    <string name="list_err_area">Choose where the home is.</string>
+    <string name="list_err_rent">Enter a monthly rent between ৳5,000 and ৳20,00,000.</string>
+    <string name="list_err_consent">You need to agree before we can contact you.</string>
+    <string name="list_area_other">Somewhere else in Dhaka</string>
+    <string name="list_yield_heading">What could it earn?</string>
+    <string name="list_yield_intro">Move the sliders to estimate yearly rental yield after running costs and empty months.</string>
+    <string name="yield_value">What the flat is worth</string>
+    <string name="yield_rent">Monthly rent</string>
+    <string name="yield_costs">Service charge, repairs and tax</string>
+    <string name="yield_vacancy">Time empty between tenants</string>
+    <string name="yield_net_label">Yearly yield after costs</string>
+    <string name="yield_gross_label">Before costs</string>
+    <string name="yield_monthly_label">In hand monthly</string>
+    <string-array name="neighborhood_gulshan_good">
+        <item>Working near Gulshan 1 or 2 offices</item>
+        <item>Lake walks and green space</item>
+        <item>Restaurants and cafés on foot</item>
+        <item>Newer buildings with full backup power</item>
+    </string-array>
+    <string-array name="neighborhood_dhanmondi_good">
+        <item>Families wanting space and schools nearby</item>
+        <item>Morning and evening walks by the lake</item>
+        <item>Quiet side-roads with mature trees</item>
+        <item>More square feet for the monthly rent</item>
+    </string-array>
+    <string-array name="neighborhood_baridhara_good">
+        <item>Quiet, low-traffic residential streets</item>
+        <item>Full houses and large multi-bedroom floors</item>
+        <item>Proximity to Gulshan 2 and diplomatic missions</item>
+        <item>Private gardens and rooftop terraces</item>
+    </string-array>
+    <string-array name="neighborhood_uttara_good">
+        <item>Commuting on the Dhaka Metro</item>
+        <item>Frequent flyers needing quick airport access</item>
+        <item>Newer flats at lower rents than Gulshan</item>
+        <item>Wide sidewalks and sector parks</item>
+    </string-array>
+    <string-array name="neighborhood_banani_good">
+        <item>Walkable cafés and restaurants</item>
+        <item>Short commutes to Gulshan, Mohakhali or Tejgaon</item>
+        <item>Mid-sized modern apartments</item>
+        <item>Lively neighborhood feel without losing quiet streets</item>
+    </string-array>
+    <string-array name="how_step_titles">
+        <item>Browse and save</item>
+        <item>Book a tour</item>
+        <item>Tour with a Tolet host</item>
+        <item>Agree and move in</item>
+    </string-array>
+    <string-array name="how_step_bodies">
+        <item>Every home on Tolet has been visited in person. Save the ones you like and compare them side by side.</item>
+        <item>Pick a day and a time slot on the home\'s page. You\'ll get a confirmation straight away.</item>
+        <item>We meet you at the gate and walk through with you, so you can ask about bills, rules and the building.</item>
+        <item>Once you and the owner agree, sign the tenancy agreement and pay the advance and deposit to the owner.</item>
+    </string-array>
+    <string-array name="how_checks">
+        <item>Water pressure on every floor and a working pump</item>
+        <item>Gas line, or whether cooking needs cylinders</item>
+        <item>Generator or IPS backup, and what it covers</item>
+        <item>Lift, stairs and parking access</item>
+        <item>Natural light in the afternoon</item>
+        <item>Mobile signal and internet providers in the building</item>
+        <item>Damp, leaks and the state of the bathrooms</item>
+    </string-array>
+    <string-array name="how_cost_terms">
+        <item>Advance</item>
+        <item>Security deposit</item>
+        <item>Service charge</item>
+        <item>Utilities</item>
+    </string-array>
+    <string-array name="how_cost_defs">
+        <item>Usually one to three months\' rent, paid before you move in and adjusted against later rent.</item>
+        <item>Often one month\'s rent, returned when you leave if the home is in good condition.</item>
+        <item>Covers lifts, guards, cleaning and generator fuel in apartment buildings. Ask whether it\'s included in the rent.</item>
+        <item>Electricity is usually prepaid or metered per flat. Gas, water and internet vary by building.</item>
+    </string-array>
+    <string-array name="faq_group_titles">
+        <item>Renting</item>
+        <item>Tours</item>
+        <item>Listing a home</item>
+    </string-array>
+    <string-array name="faq_renting_q">
+        <item>How much advance and deposit will I pay?</item>
+        <item>Is the service charge included in the rent?</item>
+        <item>Are homes open to bachelors, or families only?</item>
+        <item>How much notice do I need to give before moving out?</item>
+    </string-array>
+    <string-array name="faq_renting_a">
+        <item>It depends on the owner, and each listing says what they ask for. In Dhaka, one to three months\' advance plus a one-month deposit is common. The advance is adjusted against later rent; the deposit comes back when you leave.</item>
+        <item>Sometimes. Apartment buildings charge for lifts, guards, cleaning and generator fuel. We note on each listing whether it\'s included, and you can ask during the tour.</item>
+        <item>Owners decide. If a home has a rule about who can rent it, we mention it before you book a tour so you don\'t waste a trip.</item>
+        <item>Usually one to two months, as written in your tenancy agreement. Read that clause before you sign.</item>
+    </string-array>
+    <string-array name="faq_tours_q">
+        <item>Does booking a tour cost anything?</item>
+        <item>Can I change or cancel my tour?</item>
+        <item>Can I bring someone with me?</item>
+    </string-array>
+    <string-array name="faq_tours_a">
+        <item>No. Tours are free. A Tolet host meets you at the home at the time you chose.</item>
+        <item>Yes. Open the home\'s page and choose Change tour, or send us a message. Your booked tours also appear under your list in the header.</item>
+        <item>Of course. Family members or a friend are welcome on any tour.</item>
+    </string-array>
+    <string-array name="faq_listing_q">
+        <item>Which areas do you cover?</item>
+        <item>Do you take the photos?</item>
+        <item>Do I approve the listing before it goes live?</item>
+    </string-array>
+    <string-array name="faq_listing_a">
+        <item>Gulshan, Dhanmondi, Baridhara and Uttara today. If your home is elsewhere in Dhaka, send it anyway and we\'ll tell you when we expand.</item>
+        <item>Yes. We visit, check the home and take the photos ourselves, so every listing looks consistent and honest.</item>
+        <item>Always. Nothing is published until you\'ve seen and approved the description, photos and rent.</item>
+    </string-array>
+    <string-array name="about_principle_terms">
+        <item>We go there first</item>
+        <item>Real photos, real rent</item>
+        <item>Fewer, better homes</item>
+    </string-array>
+    <string-array name="about_principle_defs">
+        <item>No listing goes live until someone from Tolet has walked through the home, tested the taps and checked the generator.</item>
+        <item>The photos are of the home you\'ll tour, and the rent shown is what the owner is asking.</item>
+        <item>We\'d rather list nine homes we can vouch for than nine hundred we\'ve never seen.</item>
+    </string-array>
+    <string-array name="terms_titles">
+        <item>What Tolet is</item>
+        <item>Listings</item>
+        <item>Tours</item>
+        <item>Payments</item>
+        <item>Owners</item>
+        <item>Acceptable use</item>
+        <item>Liability</item>
+        <item>Changes</item>
+    </string-array>
+    <string-array name="terms_bodies">
+        <item>Tolet lists homes for rent in Dhaka and arranges tours. We are not a party to any tenancy agreement: the agreement is between you and the owner.</item>
+        <item>We visit every home before listing it and describe it as accurately as we can. Rent, availability and terms are set by the owner and can change. Always confirm the details with the owner before paying anything.</item>
+        <item>Tours are free. Please arrive on time and treat the home and its occupants with respect. We may cancel a tour if the home becomes unavailable, and we\'ll tell you as soon as we know.</item>
+        <item>Tolet never asks renters to pay advance, deposit or rent through the site. Pay the owner directly and get a written receipt. If anyone asks you to send money to Tolet for a home, contact us before paying.</item>
+        <item>If you list a home, you confirm that you own it or are authorised to let it, and that the information you give us is true. You approve the listing before it goes live and can ask us to remove it at any time.</item>
+        <item>Don\'t copy listings or photos for use elsewhere, scrape the site, or use it to send spam or harass anyone.</item>
+        <item>We take care over every listing, but we can\'t guarantee that a home will stay as described after our visit. To the extent the law allows, Tolet isn\'t liable for losses arising from agreements between renters and owners.</item>
+        <item>We may update these terms. The date at the top shows when they last changed.</item>
+    </string-array>
+    <string-array name="privacy_titles">
+        <item>What we keep</item>
+        <item>Where it\'s stored</item>
+        <item>How we use it</item>
+        <item>How to delete it</item>
+        <item>If this changes</item>
+        <item>Contact</item>
+    </string-array>
+    <string-array name="privacy_bodies">
+        <item>Your saved homes, booked tours, yield calculator settings, and any listing requests or messages you send through the forms.</item>
+        <item>Saved homes and yield calculator settings stay on this device. Your account, tour requests, applications and messages are stored on Tolet\'s servers.</item>
+        <item>Only to show you your saved homes and tours, and to remember the forms you\'ve sent. We don\'t sell or share it, and we don\'t use advertising trackers.</item>
+        <item>Remove saved homes from your list at any time. To delete everything stored on this device, clear the app\'s data in Android settings.</item>
+        <item>If we change what we store or how long we keep it, we\'ll update this page before that happens and explain what\'s stored and for how long.</item>
+        <item>Questions about privacy? Use the contact page and choose \"Something else\".</item>
+    </string-array>
+    <string-array name="contact_topics">
+        <item>Renting a home</item>
+        <item>A tour I’ve booked</item>
+        <item>Listing my home</item>
+        <item>Something else</item>
+    </string-array>
+    <string-array name="list_step_titles">
+        <item>Send us the basics</item>
+        <item>We visit and photograph</item>
+        <item>Your listing goes live</item>
+        <item>Tenants tour, you choose</item>
+    </string-array>
+    <string-array name="list_step_bodies">
+        <item>Tell us where the home is, its size and the rent you have in mind. It takes two minutes.</item>
+        <item>Someone from Tolet walks through the home, checks water, power and the generator, and takes the photos.</item>
+        <item>You approve the listing before it\'s published.</item>
+        <item>We book tours, answer questions and send you the people who are serious.</item>
+    </string-array>
+</resources>

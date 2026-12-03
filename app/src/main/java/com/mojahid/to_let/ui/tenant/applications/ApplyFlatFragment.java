@@ -22,6 +22,7 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentApplyFlatBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
@@ -95,9 +96,12 @@ public class ApplyFlatFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(ApplyFlatViewModel.class);
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                this,
+                getString(R.string.apply_title),
+                property != null ? property.getTitle() : null
+        );
 
         if (property != null && initialFlat != null) {
             selectedFlatIds.add(initialFlat.getId());
@@ -196,7 +200,7 @@ public class ApplyFlatFragment extends Fragment {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                selected ? R.color.white : R.color.text_primary
+                selected ? R.color.navy_primary : R.color.text_primary
         ));
     }
 
@@ -244,8 +248,7 @@ public class ApplyFlatFragment extends Fragment {
                         "The landlord will review your application."
                 );
                 if (navigator != null) {
-                    navigator.navigateBack();
-                    navigator.switchShellTab(2);
+                    navigator.openApplications();
                 }
             }
         });

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Building detail flats section: website "Flats in this building" copy. -->
+<resources>
+    <string name="building_flats_heading">Flats in this building (%1$d)</string>
+    <string name="building_flats_hint">Select any flat to inspect its full details and photos.</string>
+    <string name="building_filter_all">All (%1$d)</string>
+    <string name="building_filter_available">Available (%1$d)</string>
+    <string name="building_flats_filter_empty">No flats match the current filter.</string>
+    <string name="building_available_count">%1$d available</string>
+    <string name="building_fully_rented">Fully rented</string>
+    <string name="building_apply_flats">Apply for flats</string>
+    <string name="building_apply_note">Request a tour first. After your confirmed tour time has passed, you can apply for 1 to 10 available flats in this building.</string>
+    <string name="visit_requested_title">Tour requested</string>
+    <string name="visit_requested_body">Your tour request has been sent to the landlord. Track confirmation status any time in your dashboard under Tour requests.</string>
+</resources>

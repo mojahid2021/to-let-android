@@ -3,7 +3,7 @@
     android:color="@color/ripple_on_brand">
     <item>
         <shape android:shape="oval">
-            <solid android:color="@color/brand_primary" />
+            <solid android:color="@color/cta_mint" />
         </shape>
     </item>
 </ripple>

@@ -22,6 +22,7 @@ public class ApiClient {
     private final TourApiService tourApiService;
     private final BookingApiService bookingApiService;
     private final InquiryApiService inquiryApiService;
+    private final BillApiService billApiService;
 
     public ApiClient(@NonNull SessionManager sessionManager, @NonNull Gson gson) {
         OkHttpClient.Builder okHttpBuilder = new OkHttpClient.Builder()
@@ -54,6 +55,7 @@ public class ApiClient {
         this.tourApiService = retrofit.create(TourApiService.class);
         this.bookingApiService = retrofit.create(BookingApiService.class);
         this.inquiryApiService = retrofit.create(InquiryApiService.class);
+        this.billApiService = retrofit.create(BillApiService.class);
     }
 
     @NonNull
@@ -87,6 +89,10 @@ public class ApiClient {
     }
 
     @NonNull
+    public BillApiService getBillApiService() {
+        return billApiService;
+    }
+
     public InquiryApiService getInquiryApiService() {
         return inquiryApiService;
     }

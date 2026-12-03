@@ -1,73 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!-- Crisp Dark Real-Estate Neutrals -->
-    <color name="bg_canvas">#FF111214</color>
-    <color name="bg_surface">#FF1B1C20</color>
-    <color name="bg_surface_subtle">#FF24262B</color>
-    <color name="bg_soft_card">#FF202227</color>
-    <color name="bg_toggle_pill">#FF2B2D33</color>
-    <color name="bg_segmented_track">#FF24262B</color>
-    <color name="bg_tabbar">#FF16171B</color>
-    <color name="nav_scrim_end">#D9111214</color>
+    <color name="bg_canvas">#FF00232C</color>
+    <color name="bg_surface">#FF00303C</color>
+    <color name="bg_surface_subtle">#FF00384A</color>
+    <color name="bg_soft_card">#FF00303C</color>
+    <color name="bg_toggle_pill">#FF00404F</color>
+    <color name="bg_segmented_track">#FF00384A</color>
+    <color name="bg_tabbar">#FF001B22</color>
+    <color name="nav_scrim_end">#D900232C</color>
 
     <!-- Brand Accent: Flame Orange (Dark) -->
-    <color name="brand_primary">#FFFF6B35</color>
-    <color name="brand_primary_pressed">#FFE65622</color>
-    <color name="brand_primary_disabled">#FF5A3326</color>
-    <color name="brand_primary_soft">#FF2E1B14</color>
-    <color name="brand_primary_tint">#FF241610</color>
-    <color name="brand_on_primary">#FFFFFFFF</color>
+    <color name="brand_primary">#FF00AFB9</color>
+    <color name="brand_primary_pressed">#FF008C94</color>
+    <color name="brand_primary_disabled">#FF005B64</color>
+    <color name="brand_primary_soft">#FF00384A</color>
+    <color name="brand_primary_tint">#FF00303C</color>
+    <color name="brand_on_primary">#FF002D3A</color>
 
     <!-- Elevated Charcoal Surfaces -->
-    <color name="navy_primary">#FF2C2E35</color>
-    <color name="navy_secondary">#FF383B44</color>
+    <color name="navy_primary">#FF00384A</color>
+    <color name="navy_secondary">#FF00404F</color>
 
-    <color name="hero_card_bg">#FF1E2025</color>
-    <color name="hero_sun">#FFFBBF24</color>
+    <color name="hero_card_bg">#FF00303C</color>
+    <color name="hero_sun">#FFFED9B7</color>
     <color name="hero_chip_bg">#26FFFFFF</color>
-    <color name="hero_building_body">#FFE5E7EB</color>
-    <color name="hero_window_tint">#FFFF6B35</color>
-    <color name="hero_building_door">#FF141414</color>
+    <color name="hero_building_body">#FFFDFCDC</color>
+    <color name="hero_window_tint">#FF00AFB9</color>
+    <color name="hero_building_door">#FF00232C</color>
 
     <!-- Typography Hierarchy -->
-    <color name="text_primary">#FFF5F6F8</color>
-    <color name="text_secondary">#FFA0A5B0</color>
-    <color name="text_muted">#FF6E737D</color>
+    <color name="text_primary">#FFFDFCDC</color>
+    <color name="text_secondary">#FFFED9B7</color>
+    <color name="text_muted">#FF99CDDC</color>
 
     <!-- Hairline Borders -->
-    <color name="border_default">#FF31343C</color>
-    <color name="border_subtle">#FF26282F</color>
-    <color name="border_focused">#FFFF6B35</color>
-    <color name="border_otp_active">#FFE5E7EB</color>
-    <color name="border_danger">#FF6E2420</color>
+    <color name="border_default">#FF1F4A56</color>
+    <color name="border_subtle">#FF163E49</color>
+    <color name="border_focused">#FFFDFCDC</color>
+    <color name="border_otp_active">#FFFDFCDC</color>
+    <color name="border_danger">#FF784A4A</color>
 
     <!-- Semantic Status Tokens -->
-    <color name="favorite_heart">#FFFF5252</color>
+    <color name="favorite_heart">#FF00AFB9</color>
 
-    <color name="status_error">#FFF87171</color>
-    <color name="status_error_dark">#FFFCA5A5</color>
-    <color name="status_error_stroke">#FFEF4444</color>
-    <color name="status_error_bg">#FF2B1517</color>
-    <color name="status_error_border">#FF5E2325</color>
+    <color name="status_error">#FFF07167</color>
+    <color name="status_error_dark">#FFF07167</color>
+    <color name="status_error_stroke">#FFF07167</color>
+    <color name="status_error_bg">#FF242F35</color>
+    <color name="status_error_border">#FF604244</color>
 
-    <color name="status_info">#FFFF9E7A</color>
-    <color name="status_info_bg">#FF2B1912</color>
-    <color name="status_info_border">#FF593121</color>
+    <color name="status_info">#FFFDFCDC</color>
+    <color name="status_info_bg">#FF264446</color>
+    <color name="status_info_border">#FF657A72</color>
 
-    <color name="status_success">#FF4ADE80</color>
-    <color name="status_success_dark">#FF86EFAC</color>
-    <color name="status_success_bg">#FF112A1B</color>
-    <color name="status_success_border">#FF1E4D31</color>
+    <color name="status_success">#FF00AFB9</color>
+    <color name="status_success_dark">#FF00AFB9</color>
+    <color name="status_success_bg">#FF003841</color>
+    <color name="status_success_border">#FF005B64</color>
 
-    <color name="status_warning">#FFFBBF24</color>
-    <color name="status_warning_dark">#FFFDE68A</color>
-    <color name="status_warning_bg">#FF2B2111</color>
-    <color name="status_warning_border">#FF59411A</color>
+    <color name="status_warning">#FFFED9B7</color>
+    <color name="status_warning_dark">#FFFED9B7</color>
+    <color name="status_warning_bg">#FF263E41</color>
+    <color name="status_warning_border">#FF666C64</color>
 
-    <color name="pill_grey_bg">#FF26282F</color>
-    <color name="avatar_warm_start">#FFFF6B35</color>
-    <color name="avatar_warm_end">#FFE65622</color>
+    <color name="pill_grey_bg">#FF00384A</color>
+    <color name="avatar_warm_start">#FFFED9B7</color>
+    <color name="avatar_warm_end">#FFF07167</color>
 
-    <color name="ripple_light">#24FF6B35</color>
-    <color name="ripple_on_brand">#26FFFFFF</color>
+    <color name="ripple_light">#1800AFB9</color>
+    <color name="ripple_on_brand">#29002D3A</color>
+
+    <!-- Modern Homepage Tokens (Dark) -->
+    <color name="home_chip_selected_fg">#FF00232C</color>
+    <color name="home_heart_saved">#FFF07167</color>
 </resources>

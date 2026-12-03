@@ -90,7 +90,9 @@ public class BecomeLandlordViewModel extends AndroidViewModel {
 
     private void refreshPermissionsAfterApproval() {
         authRepository.fetchMe(meResult -> {
-            if (sessionManager.isLandlordCapable()) {
+            if (sessionManager.hasAnyPermission(
+                    com.mojahid.to_let.data.local.PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
+                    com.mojahid.to_let.data.local.PermissionConstants.PROPERTY_CREATE)) {
                 landlordPermissionsUnlocked.setValue(new Event<>(true));
             }
         });

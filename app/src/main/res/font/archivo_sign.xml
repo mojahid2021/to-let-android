@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Painted-sign lettering: extra-condensed black Archivo (web .type-sign: wdth 62, wght 900). -->
+<font-family xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <font
+        android:font="@font/archivo_variable"
+        android:fontStyle="normal"
+        android:fontWeight="900"
+        android:fontVariationSettings="'wght' 900, 'wdth' 62"
+        tools:targetApi="o" />
+</font-family>

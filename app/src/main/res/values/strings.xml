@@ -175,7 +175,7 @@
     <string name="apply_filters">Show results</string>
     <string name="no_results_title">No buildings match those filters</string>
     <string name="no_results_subtitle">Try clearing a filter or searching another city.</string>
-    <string name="book_visit_cta">Book a visit to this building</string>
+    <string name="book_visit_cta">Book a tour</string>
     <string name="message_landlord">Message landlord</string>
     <string name="search_map_view">Map view</string>
     <string name="search_list_view">List view</string>
@@ -186,8 +186,8 @@
 
     <!-- Visits & Applications -->
     <string name="visits_title">Your visits</string>
-    <string name="book_visit_title">Book a visit</string>
-    <string name="book_visit_confirm">Request visit</string>
+    <string name="book_visit_title">Book a tour</string>
+    <string name="book_visit_confirm">Request tour</string>
     <string name="applications_title">Your applications</string>
     <string name="apply_title">Apply to rent</string>
     <string name="submit_application">Send application</string>

@@ -39,7 +39,7 @@
                     android:id="@+id/tv_visit_time"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:textColor="@color/text_primary"
                     android:textSize="17sp" />
 
@@ -48,7 +48,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:textColor="@color/text_primary"
                     android:textSize="14sp" />
             </LinearLayout>
@@ -65,7 +65,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="6dp"
-            android:fontFamily="sans-serif"
+            android:fontFamily="@font/archivo"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />
 
@@ -86,7 +86,7 @@
                 android:background="@drawable/bg_button_primary"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/archivo_bold"
                 android:gravity="center"
                 android:text="Confirm"
                 android:textColor="@color/brand_on_primary"
@@ -100,7 +100,7 @@
                 android:background="@drawable/bg_button_danger"
                 android:clickable="true"
                 android:focusable="true"
-                android:fontFamily="sans-serif-medium"
+                android:fontFamily="@font/archivo_bold"
                 android:gravity="center"
                 android:text="Decline"
                 android:textColor="@color/status_error"

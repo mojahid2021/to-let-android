@@ -272,7 +272,7 @@ public class FlatDetailFragment extends Fragment {
                 navigator.openBookVisit(property);
                 break;
             case VIEW_VISIT:
-                navigator.switchShellTab(1);
+                navigator.openTourRequests();
                 break;
             case APPLY_NOW:
                 navigator.openApplyFlat(property, flat);
@@ -281,7 +281,7 @@ public class FlatDetailFragment extends Fragment {
                 if (state.relevantBooking != null) {
                     navigator.openApplicationDetail(Collections.singletonList(state.relevantBooking));
                 } else {
-                    navigator.switchShellTab(2);
+                    navigator.openApplications();
                 }
                 break;
             default:

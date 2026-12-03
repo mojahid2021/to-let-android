@@ -40,9 +40,10 @@
                     <ImageView
                         android:id="@+id/btn_back"
                         style="@style/ToLetCircularButton"
+                        android:background="@drawable/bg_header_circle_btn"
                         android:contentDescription="@string/back"
                         android:elevation="4dp"
-                        android:src="@drawable/ic_back"
+                        android:src="@drawable/ic_chevron_back"
                         app:tint="@color/text_primary" />
 
                     <View
@@ -56,7 +57,7 @@
                         android:layout_height="wrap_content"
                         android:background="@drawable/bg_pill_available_solid"
                         android:elevation="3dp"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:paddingStart="14dp"
                         android:paddingTop="6dp"
                         android:paddingEnd="14dp"
@@ -93,7 +94,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:ellipsize="end"
-                    android:fontFamily="sans-serif-medium"
+                    android:fontFamily="@font/archivo_bold"
                     android:maxLines="1"
                     android:textColor="@color/brand_primary"
                     android:textSize="13sp" />
@@ -112,7 +113,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:ellipsize="end"
-                        android:fontFamily="sans-serif-medium"
+                        android:fontFamily="@font/archivo_bold"
                         android:letterSpacing="-0.02"
                         android:maxLines="1"
                         android:textColor="@color/text_primary"
@@ -129,7 +130,7 @@
                             android:id="@+id/tv_header_rent"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:letterSpacing="-0.02"
                             android:textColor="@color/text_primary"
                             android:textSize="17sp" />
@@ -138,7 +139,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="2dp"
-                            android:fontFamily="sans-serif"
+                            android:fontFamily="@font/archivo"
                             android:text="@string/home_per_month"
                             android:textColor="@color/text_secondary"
                             android:textSize="11.5sp" />
@@ -195,7 +196,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -222,7 +223,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -250,7 +251,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -276,7 +277,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/text_primary"
                                 android:textSize="12.5sp" />
                         </LinearLayout>
@@ -317,7 +318,7 @@
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:background="@drawable/bg_circle_primary"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="1"
                             android:textColor="@color/white"
@@ -334,7 +335,7 @@
                                 android:id="@+id/tv_step1_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:text="Book a visit"
                                 android:textColor="@color/text_primary"
                                 android:textSize="14sp" />
@@ -344,7 +345,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:textColor="@color/brand_primary"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -369,7 +370,7 @@
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:background="@drawable/bg_pill_grey"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="2"
                             android:textColor="@color/text_secondary"
@@ -386,7 +387,7 @@
                                 android:id="@+id/tv_step2_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:text="Apply"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="14sp" />
@@ -396,7 +397,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
-                                android:fontFamily="sans-serif"
+                                android:fontFamily="@font/archivo"
                                 android:text="Opens after a confirmed visit"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
@@ -422,7 +423,7 @@
                             android:layout_width="28dp"
                             android:layout_height="28dp"
                             android:background="@drawable/bg_pill_grey"
-                            android:fontFamily="sans-serif-medium"
+                            android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="3"
                             android:textColor="@color/text_secondary"
@@ -439,7 +440,7 @@
                                 android:id="@+id/tv_step3_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:text="Move in"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="14sp" />
@@ -449,7 +450,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
-                                android:fontFamily="sans-serif"
+                                android:fontFamily="@font/archivo"
                                 android:text="Once the landlord approves"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="12sp" />
@@ -504,7 +505,7 @@
                                 android:id="@+id/tv_map_price_pill"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:fontFamily="sans-serif-medium"
+                                android:fontFamily="@font/archivo_bold"
                                 android:letterSpacing="-0.015"
                                 android:textColor="@color/text_primary"
                                 android:textSize="15sp" />
@@ -513,7 +514,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="3dp"
-                                android:fontFamily="sans-serif"
+                                android:fontFamily="@font/archivo"
                                 android:text="@string/home_per_month"
                                 android:textColor="@color/text_secondary"
                                 android:textSize="11.5sp" />
@@ -544,7 +545,7 @@
             android:layout_marginEnd="12dp"
             android:background="@drawable/bg_spec_pill"
             android:ellipsize="end"
-            android:fontFamily="sans-serif-medium"
+            android:fontFamily="@font/archivo_bold"
             android:gravity="center"
             android:maxLines="1"
             android:paddingStart="16dp"

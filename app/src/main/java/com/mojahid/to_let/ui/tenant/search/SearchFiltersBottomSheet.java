@@ -186,7 +186,7 @@ public class SearchFiltersBottomSheet extends DialogFragment {
         view.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         view.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                selected ? R.color.white : R.color.text_primary
+                selected ? R.color.navy_primary : R.color.text_primary
         ));
     }
 

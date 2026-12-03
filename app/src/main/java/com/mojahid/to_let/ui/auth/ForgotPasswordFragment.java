@@ -22,6 +22,7 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.databinding.FragmentForgotPasswordBinding;
 import com.mojahid.to_let.ui.AuthNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class ForgotPasswordFragment extends Fragment {
@@ -78,13 +79,18 @@ public class ForgotPasswordFragment extends Fragment {
             return false;
         });
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (Boolean.TRUE.equals(viewModel.getCodeSentStep().getValue())) {
-                viewModel.backToPhoneStep();
-            } else if (navigator != null) {
-                navigator.navigateBack();
-            }
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                getString(R.string.app_name),
+                "Account recovery",
+                v -> {
+                    if (Boolean.TRUE.equals(viewModel.getCodeSentStep().getValue())) {
+                        viewModel.backToPhoneStep();
+                    } else if (navigator != null) {
+                        navigator.navigateBack();
+                    }
+                }
+        );
         binding.btnSendCode.setOnClickListener(v -> attemptSendCode());
         binding.btnResetPassword.setOnClickListener(v -> attemptResetPassword());
         binding.tvResendResetCode.setOnClickListener(v -> viewModel.resendResetCode());

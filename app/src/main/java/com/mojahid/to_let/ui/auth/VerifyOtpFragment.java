@@ -21,6 +21,7 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.databinding.FragmentVerifyOtpBinding;
 import com.mojahid.to_let.ui.AuthNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.InputValidator;
 
 public class VerifyOtpFragment extends Fragment {
@@ -85,9 +86,14 @@ public class VerifyOtpFragment extends Fragment {
 
         setupSubtitleWithBoldPhone();
 
-        binding.btnBack.setOnClickListener(v -> {
-            if (navigator != null) navigator.navigateBack();
-        });
+        PageHeaderView.bindBack(
+                binding.pageHeader,
+                getString(R.string.app_name),
+                "Step 2 of 2",
+                v -> {
+                    if (navigator != null) navigator.navigateBack();
+                }
+        );
         binding.layoutChangeNumber.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });
