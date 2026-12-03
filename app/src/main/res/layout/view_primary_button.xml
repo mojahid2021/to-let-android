@@ -6,16 +6,17 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.01"
         android:text="Continue"
         android:textColor="@color/brand_on_primary"
-        android:textSize="15sp"
-        android:textStyle="bold" />
+        android:textSize="14sp" />
 
     <ProgressBar
         android:id="@+id/pb_button_loading"
         style="?android:attr/progressBarStyleSmall"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        android:layout_width="20dp"
+        android:layout_height="20dp"
         android:layout_gravity="center"
         android:indeterminate="true"
         android:indeterminateTint="@color/brand_on_primary"

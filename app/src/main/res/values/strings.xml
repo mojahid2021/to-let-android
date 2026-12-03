@@ -7,6 +7,9 @@
     <string name="show_password">Show</string>
     <string name="hide_password">Hide</string>
     <string name="session_expired_message">Your session has expired. Please sign in again.</string>
+    <string name="retry">Retry</string>
+    <string name="cancel">Cancel</string>
+    <string name="save_changes">Save changes</string>
 
     <!-- Custom Toast Feedback -->
     <string name="toast_welcome_back_title">Welcome back</string>
@@ -94,6 +97,16 @@
     <string name="reset_password_button">Reset password</string>
     <string name="change_phone_number">Change number</string>
 
+    <!-- Tabs -->
+    <string name="tab_find">Find</string>
+    <string name="tab_visits">Visits</string>
+    <string name="tab_applied">Applied</string>
+    <string name="tab_messages">Messages</string>
+    <string name="tab_profile">Profile</string>
+    <string name="tab_home">Home</string>
+    <string name="tab_buildings">Buildings</string>
+    <string name="tab_apps">Apps</string>
+
     <!-- Profile / Account -->
     <string name="profile_header_title">Account</string>
     <string name="verified_badge">Verified</string>
@@ -105,12 +118,96 @@
     <string name="change_password_button">Change password</string>
     <string name="logout_button">Sign out</string>
     <string name="refresh_profile">Refresh</string>
+    <string name="profile_section_account">Your account</string>
+    <string name="profile_personal_details">Personal details</string>
+    <string name="profile_personal_details_sub">Name, phone and email</string>
+    <string name="profile_change_password_sub">Update your sign-in password</string>
+    <string name="profile_section_landlords">Landlords</string>
+    <string name="profile_switch_landlord">Switch to Landlord mode</string>
+    <string name="profile_switch_tenant">Switch to Tenant mode</string>
+    <string name="profile_switch_landlord_sub">Manage buildings, visits &amp; applications</string>
+    <string name="profile_switch_tenant_sub">Browse flats, book visits &amp; apply</string>
+    <string name="profile_rent_out_flat">Rent out a flat</string>
+    <string name="profile_rent_out_flat_sub">List your building on To-Let</string>
+    <string name="profile_section_help">Help</string>
+    <string name="profile_help_center">Help &amp; support</string>
+    <string name="profile_help_center_sub">How visits, applications and KYC work</string>
 
-    <!-- Change Password Dialog -->
+    <!-- Edit Profile -->
+    <string name="edit_profile_title">Personal details</string>
+    <string name="edit_profile_subtitle">Keep your name accurate so landlords recognise you.</string>
+    <string name="edit_profile_readonly_hint">Verified phone and email cannot be changed here.</string>
+
+    <!-- Change Password -->
     <string name="change_password_title">Change password</string>
     <string name="change_password_subtitle">Changing your password signs you out on every device.</string>
     <string name="current_password_label">Current password</string>
     <string name="current_password_hint">Enter current password</string>
     <string name="save_password_button">Update password</string>
-    <string name="cancel">Cancel</string>
+
+    <!-- Become a Landlord -->
+    <string name="become_landlord_title">Rent out a flat</string>
+    <string name="become_landlord_subtitle">Upload your National ID (front and back) so our team can verify your landlord account.</string>
+    <string name="nid_front_label">NID Front</string>
+    <string name="nid_back_label">NID Back</string>
+    <string name="reason_label">About your property (optional)</string>
+    <string name="reason_hint">e.g. I manage two rental flats in Dhanmondi</string>
+    <string name="submit_upgrade_request">Send for review</string>
+
+    <!-- Tenant Discovery & Detail -->
+    <string name="home_search_hint">City, area, property name</string>
+    <string name="home_location_label">Location</string>
+    <string name="home_location_all">All Locations</string>
+    <string name="home_location_city_format">%1$s, BD</string>
+    <string name="home_featured_listings">Featured Listings</string>
+    <string name="home_featured_badge">Featured</string>
+    <string name="home_per_month">/Month</string>
+    <string name="home_save_property">Save property</string>
+    <string name="home_empty_listings">No properties match this filter right now. Try switching category or pull down to refresh.</string>
+    <string name="category_all">All</string>
+    <string name="category_house">House</string>
+    <string name="category_apartment">Apartment</string>
+    <string name="category_villa">Villa</string>
+    <string name="newly_listed">Newly listed</string>
+    <string name="see_all">See all</string>
+    <string name="filters_title">Filters</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="apply_filters">Show results</string>
+    <string name="no_results_title">No buildings match those filters</string>
+    <string name="no_results_subtitle">Try clearing a filter or searching another city.</string>
+    <string name="book_visit_cta">Book a visit to this building</string>
+    <string name="message_landlord">Message landlord</string>
+    <string name="search_map_view">Map view</string>
+    <string name="search_list_view">List view</string>
+    <string name="detail_section_details">Details</string>
+    <string name="detail_section_location">Location Address</string>
+    <string name="status_available">Available</string>
+    <string name="status_unavailable">Unavailable</string>
+
+    <!-- Visits & Applications -->
+    <string name="visits_title">Your visits</string>
+    <string name="book_visit_title">Book a visit</string>
+    <string name="book_visit_confirm">Request visit</string>
+    <string name="applications_title">Your applications</string>
+    <string name="apply_title">Apply to rent</string>
+    <string name="submit_application">Send application</string>
+    <string name="application_detail_title">Application status</string>
+
+    <!-- Messages -->
+    <string name="messages_title">Messages</string>
+    <string name="search_messages_hint">Search conversations…</string>
+    <string name="chat_input_hint">Write a message…</string>
+
+    <!-- Landlord -->
+    <string name="landlord_workspace_label">Landlord workspace</string>
+    <string name="landlord_home_title">Landlord home</string>
+    <string name="landlord_buildings_title">Your buildings</string>
+    <string name="add_building">Add a building</string>
+    <string name="add_building_title">Add building</string>
+    <string name="edit_building_title">Edit building</string>
+    <string name="add_flat_title">Add flat</string>
+    <string name="edit_flat_title">Edit flat</string>
+    <string name="landlord_applications_title">Applications</string>
+    <string name="application_review_title">Review application</string>
+    <string name="landlord_visits_title">Visit requests</string>
 </resources>

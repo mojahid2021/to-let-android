@@ -26,9 +26,8 @@ import com.mojahid.to_let.R;
 import java.util.WeakHashMap;
 
 /**
- * Custom-designed floating toast notification matching the To-Let design system.
- * Uses solid surface/semantic colors (zero gradients, zero Material 3), supports Light & Dark mode,
- * survives Fragment transitions via the Activity overlay container, and works reliably across API 24-37.
+ * Overlay toast notification anchored to the Activity window overlay container.
+ * Supports Light and Dark themes and survives Fragment transitions.
  */
 public final class CustomToast {
 

@@ -16,12 +16,18 @@ import retrofit2.converter.gson.GsonConverterFactory;
 public class ApiClient {
 
     private final AuthApiService authApiService;
+    private final UserApiService userApiService;
+    private final MediaApiService mediaApiService;
+    private final PropertyApiService propertyApiService;
+    private final TourApiService tourApiService;
+    private final BookingApiService bookingApiService;
+    private final InquiryApiService inquiryApiService;
 
     public ApiClient(@NonNull SessionManager sessionManager, @NonNull Gson gson) {
         OkHttpClient.Builder okHttpBuilder = new OkHttpClient.Builder()
                 .connectTimeout(20, TimeUnit.SECONDS)
-                .readTimeout(25, TimeUnit.SECONDS)
-                .writeTimeout(25, TimeUnit.SECONDS)
+                .readTimeout(30, TimeUnit.SECONDS)
+                .writeTimeout(45, TimeUnit.SECONDS)
                 .addInterceptor(new AuthInterceptor(sessionManager));
 
         if (BuildConfig.DEBUG) {
@@ -42,10 +48,46 @@ public class ApiClient {
                 .build();
 
         this.authApiService = retrofit.create(AuthApiService.class);
+        this.userApiService = retrofit.create(UserApiService.class);
+        this.mediaApiService = retrofit.create(MediaApiService.class);
+        this.propertyApiService = retrofit.create(PropertyApiService.class);
+        this.tourApiService = retrofit.create(TourApiService.class);
+        this.bookingApiService = retrofit.create(BookingApiService.class);
+        this.inquiryApiService = retrofit.create(InquiryApiService.class);
     }
 
     @NonNull
     public AuthApiService getAuthApiService() {
         return authApiService;
+    }
+
+    @NonNull
+    public UserApiService getUserApiService() {
+        return userApiService;
+    }
+
+    @NonNull
+    public MediaApiService getMediaApiService() {
+        return mediaApiService;
+    }
+
+    @NonNull
+    public PropertyApiService getPropertyApiService() {
+        return propertyApiService;
+    }
+
+    @NonNull
+    public TourApiService getTourApiService() {
+        return tourApiService;
+    }
+
+    @NonNull
+    public BookingApiService getBookingApiService() {
+        return bookingApiService;
+    }
+
+    @NonNull
+    public InquiryApiService getInquiryApiService() {
+        return inquiryApiService;
     }
 }

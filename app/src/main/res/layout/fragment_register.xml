@@ -25,11 +25,8 @@
 
             <ImageButton
                 android:id="@+id/btn_back"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:background="@drawable/bg_back_circle"
+                style="@style/ToLetCircularButton"
                 android:contentDescription="@string/back"
-                android:padding="10dp"
                 android:src="@drawable/ic_chevron_back" />
 
             <Space
@@ -37,39 +34,18 @@
                 android:layout_height="1dp"
                 android:layout_weight="1" />
 
-            <LinearLayout
+            <TextView
+                style="@style/ToLetTextOverline"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:background="@drawable/bg_hero_badge"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="10dp"
-                android:paddingTop="5dp"
-                android:paddingEnd="12dp"
-                android:paddingBottom="5dp">
-
-                <ImageView
-                    android:layout_width="14dp"
-                    android:layout_height="14dp"
-                    android:layout_marginEnd="5dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_shield_check" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="SMS verified"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+                android:text="Step 1 of 2" />
         </LinearLayout>
 
         <TextView
             style="@style/ToLetTextHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="24dp"
             android:text="@string/register_title" />
 
         <TextView
@@ -142,7 +118,7 @@
             style="@style/ToLetTextCaption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="5dp"
             android:text="@string/phone_helper" />
 
         <com.mojahid.to_let.ui.common.CustomTextField
@@ -160,7 +136,7 @@
             style="@style/ToLetTextCaption"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="5dp"
             android:text="@string/password_min_helper" />
 
         <Space
@@ -180,7 +156,7 @@
         <com.mojahid.to_let.ui.common.PrimaryButton
             android:id="@+id/btn_register"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="48dp"
             app:buttonText="@string/send_code_button" />
     </LinearLayout>
 </ScrollView>

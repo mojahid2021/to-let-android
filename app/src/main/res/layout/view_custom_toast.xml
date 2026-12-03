@@ -5,25 +5,25 @@
     android:layout_height="wrap_content"
     android:background="@drawable/bg_toast_info"
     android:clickable="true"
-    android:elevation="8dp"
+    android:elevation="4dp"
     android:focusable="true"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingStart="14dp"
-    android:paddingTop="12dp"
+    android:paddingStart="12dp"
+    android:paddingTop="10dp"
     android:paddingEnd="10dp"
-    android:paddingBottom="12dp">
+    android:paddingBottom="10dp">
 
     <FrameLayout
         android:id="@+id/fl_toast_icon_badge"
-        android:layout_width="34dp"
-        android:layout_height="34dp"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
         android:background="@drawable/bg_toast_icon_info">
 
         <ImageView
             android:id="@+id/iv_toast_icon"
-            android:layout_width="18dp"
-            android:layout_height="18dp"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
             android:layout_gravity="center"
             android:contentDescription="@null"
             android:src="@drawable/ic_info_circle" />
@@ -42,10 +42,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
             android:maxLines="1"
             android:textColor="@color/text_primary"
             android:textSize="13sp"
-            android:textStyle="bold"
             android:visibility="gone" />
 
         <TextView
@@ -54,7 +54,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="1dp"
             android:ellipsize="end"
-            android:lineSpacingMultiplier="1.25"
+            android:fontFamily="sans-serif"
+            android:lineSpacingMultiplier="1.28"
             android:maxLines="3"
             android:textColor="@color/text_secondary"
             android:textSize="13sp" />

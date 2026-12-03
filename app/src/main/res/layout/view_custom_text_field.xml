@@ -6,17 +6,17 @@
         style="@style/ToLetTextSectionLabel"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="7dp"
+        android:layout_marginBottom="6dp"
         android:text="Label" />
 
     <LinearLayout
         android:id="@+id/ll_input_container"
         android:layout_width="match_parent"
-        android:layout_height="52dp"
+        android:layout_height="48dp"
         android:background="@drawable/bg_input_normal"
         android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:paddingStart="16dp"
+        android:paddingStart="14dp"
         android:paddingEnd="10dp">
 
         <ImageView
@@ -34,28 +34,29 @@
             android:layout_weight="1"
             android:background="@null"
             android:ellipsize="end"
+            android:fontFamily="sans-serif"
             android:importantForAutofill="yes"
             android:singleLine="true"
             android:textColor="@color/text_primary"
-            android:textColorHint="@color/text_secondary"
-            android:textSize="15sp" />
+            android:textColorHint="@color/text_muted"
+            android:textSize="14sp" />
 
         <TextView
             android:id="@+id/btn_toggle_password"
             android:layout_width="wrap_content"
-            android:layout_height="32dp"
+            android:layout_height="28dp"
             android:layout_marginStart="8dp"
             android:background="@drawable/bg_password_toggle_pill"
             android:clickable="true"
             android:focusable="true"
+            android:fontFamily="sans-serif-medium"
             android:gravity="center"
-            android:minWidth="56dp"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
+            android:minWidth="48dp"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
             android:text="@string/show_password"
             android:textColor="@color/brand_primary"
-            android:textSize="13sp"
-            android:textStyle="bold"
+            android:textSize="12sp"
             android:visibility="gone" />
     </LinearLayout>
 
@@ -63,7 +64,8 @@
         android:id="@+id/tv_field_error"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="5dp"
+        android:layout_marginTop="4dp"
+        android:fontFamily="sans-serif"
         android:textColor="@color/status_error_stroke"
         android:textSize="12sp"
         android:visibility="gone" />

@@ -38,8 +38,9 @@ public class AuthInterceptor implements Interceptor {
     public Response intercept(@NonNull Chain chain) throws IOException {
         Request original = chain.request();
         String path = original.url().encodedPath();
+        String method = original.method();
 
-        if (PUBLIC_PATHS.contains(path)) {
+        if (isPublicRequest(method, path)) {
             return chain.proceed(original);
         }
 
@@ -52,5 +53,25 @@ public class AuthInterceptor implements Interceptor {
                 .header("Authorization", "Bearer " + token)
                 .build();
         return chain.proceed(authenticated);
+    }
+
+    private static boolean isPublicRequest(@NonNull String method, @NonNull String path) {
+        if (PUBLIC_PATHS.contains(path)) {
+            return true;
+        }
+        if ("GET".equalsIgnoreCase(method)) {
+            if (path.startsWith("/api/v1/media/view/")) {
+                return true;
+            }
+            if ("/api/v1/properties".equals(path)) {
+                return true;
+            }
+            // Public GET /api/v1/properties/:id (exclude /my-properties)
+            if (path.startsWith("/api/v1/properties/")
+                    && !"/api/v1/properties/my-properties".equals(path)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

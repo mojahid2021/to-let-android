@@ -62,4 +62,51 @@ public class InputValidatorTest {
         assertNotNull(InputValidator.validateOtp("12345a"));
         assertNull(InputValidator.validateOtp("384912"));
     }
+
+    @Test
+    public void validatePropertyAndFlatFields_enforceBounds() {
+        assertNotNull(InputValidator.validateLengthRange("ab", "Title", 3, 200));
+        assertNull(InputValidator.validateLengthRange("Lakeview", "Title", 3, 200));
+
+        assertNotNull(InputValidator.validateCoordinates(null, 90.37));
+        assertNotNull(InputValidator.validateCoordinates(91.0, 90.37));
+        assertNotNull(InputValidator.validateCoordinates(23.74, -181.0));
+        assertNull(InputValidator.validateCoordinates(23.7465, 90.3760));
+
+        assertNotNull(InputValidator.validateTotalFloors(0));
+        assertNotNull(InputValidator.validateTotalFloors(51));
+        assertNull(InputValidator.validateTotalFloors(6));
+
+        assertNotNull(InputValidator.validateFloorNumber(0, 5));
+        assertNotNull(InputValidator.validateFloorNumber(6, 5));
+        assertNull(InputValidator.validateFloorNumber(3, 5));
+
+        assertNotNull(InputValidator.validateBedrooms(-1));
+        assertNotNull(InputValidator.validateBedrooms(11));
+        assertNull(InputValidator.validateBedrooms(0));
+        assertNull(InputValidator.validateBedrooms(3));
+
+        assertNotNull(InputValidator.validateBathrooms(0));
+        assertNotNull(InputValidator.validateBathrooms(11));
+        assertNull(InputValidator.validateBathrooms(2));
+
+        assertNotNull(InputValidator.validateRentAmount(0));
+        assertNull(InputValidator.validateRentAmount(25000));
+
+        assertNull(InputValidator.validateSizeSqFt(null));
+        assertNotNull(InputValidator.validateSizeSqFt(0));
+        assertNotNull(InputValidator.validateSizeSqFt(100001));
+        assertNull(InputValidator.validateSizeSqFt(1250));
+    }
+
+    @Test
+    public void validateNoteAndChatMessage_checkLength() {
+        assertNull(InputValidator.validateNote(null));
+        assertNull(InputValidator.validateNote("Quiet floor"));
+        assertNotNull(InputValidator.validateNote("n".repeat(501)));
+
+        assertNotNull(InputValidator.validateChatMessage("   "));
+        assertNotNull(InputValidator.validateChatMessage("m".repeat(2001)));
+        assertNull(InputValidator.validateChatMessage("Is parking available?"));
+    }
 }

@@ -1,5 +1,6 @@
 package com.mojahid.to_let.data.remote.dto;
 
+import com.google.gson.JsonElement;
 import com.google.gson.annotations.SerializedName;
 
 public class ApiError {
@@ -18,6 +19,9 @@ public class ApiError {
     @SerializedName("phone")
     private String phone;
 
+    @SerializedName("details")
+    private JsonElement details;
+
     public ApiError() {
     }
 
@@ -27,6 +31,22 @@ public class ApiError {
         this.message = message;
         this.requiresVerification = requiresVerification;
         this.phone = phone;
+    }
+
+    public ApiError(
+            int statusCode,
+            String error,
+            String message,
+            boolean requiresVerification,
+            String phone,
+            JsonElement details
+    ) {
+        this.statusCode = statusCode;
+        this.error = error;
+        this.message = message;
+        this.requiresVerification = requiresVerification;
+        this.phone = phone;
+        this.details = details;
     }
 
     public int getStatusCode() {
@@ -47,5 +67,9 @@ public class ApiError {
 
     public String getPhone() {
         return phone;
+    }
+
+    public JsonElement getDetails() {
+        return details;
     }
 }

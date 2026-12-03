@@ -95,4 +95,90 @@ public final class InputValidator {
         }
         return null;
     }
+
+    public static String validateLengthRange(String value, String fieldName, int min, int max) {
+        String trimmed = value != null ? value.trim() : "";
+        if (trimmed.length() < min) {
+            return min == 1
+                    ? fieldName + " is required"
+                    : fieldName + " must be at least " + min + " characters";
+        }
+        if (max > 0 && trimmed.length() > max) {
+            return fieldName + " must be " + max + " characters or fewer";
+        }
+        return null;
+    }
+
+    public static String validateCoordinates(Double lat, Double lng) {
+        if (lat == null || lng == null || Double.isNaN(lat) || Double.isNaN(lng)) {
+            return "Pin the building location on the map";
+        }
+        if (lat < -90.0 || lat > 90.0 || lng < -180.0 || lng > 180.0) {
+            return "Invalid map coordinates";
+        }
+        return null;
+    }
+
+    public static String validateTotalFloors(int totalFloors) {
+        if (totalFloors < 1 || totalFloors > 50) {
+            return "Total floors must be between 1 and 50";
+        }
+        return null;
+    }
+
+    public static String validateFloorNumber(int floorNumber, int totalFloors) {
+        if (floorNumber < 1 || floorNumber > totalFloors) {
+            return "Floor must be between 1 and " + totalFloors;
+        }
+        return null;
+    }
+
+    public static String validateBedrooms(int bedrooms) {
+        if (bedrooms < 0 || bedrooms > 10) {
+            return "Bedrooms must be between 0 (studio) and 10";
+        }
+        return null;
+    }
+
+    public static String validateBathrooms(int bathrooms) {
+        if (bathrooms < 1 || bathrooms > 10) {
+            return "Bathrooms must be between 1 and 10";
+        }
+        return null;
+    }
+
+    public static String validateRentAmount(double rent) {
+        if (Double.isNaN(rent) || rent < 1.0) {
+            return "Monthly rent must be at least 1";
+        }
+        return null;
+    }
+
+    public static String validateSizeSqFt(Integer sizeSqFt) {
+        if (sizeSqFt == null) {
+            return null;
+        }
+        if (sizeSqFt < 1 || sizeSqFt > 100000) {
+            return "Size must be between 1 and 100,000 sq ft";
+        }
+        return null;
+    }
+
+    public static String validateNote(String note) {
+        if (note != null && note.length() > 500) {
+            return "Note must be 500 characters or fewer";
+        }
+        return null;
+    }
+
+    public static String validateChatMessage(String message) {
+        String trimmed = message != null ? message.trim() : "";
+        if (trimmed.isEmpty()) {
+            return "Enter a message";
+        }
+        if (trimmed.length() > 2000) {
+            return "Message must be 2000 characters or fewer";
+        }
+        return null;
+    }
 }
