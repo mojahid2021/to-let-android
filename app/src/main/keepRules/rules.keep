@@ -1,0 +1,7 @@
+# Keep DTOs used by Retrofit & Gson
+-keepclassmembers class com.mojahid.to_let.data.remote.dto.** {
+    *;
+}
+-keep class com.mojahid.to_let.data.remote.dto.** {
+    *;
+}

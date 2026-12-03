@@ -1,0 +1,79 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java class files
+*.class
+
+# Generated files
+bin/
+gen/
+out/
+release/
+build/
+**/build/
+
+# Gradle files
+.gradle/
+**/.gradle/
+.kotlin/
+**/.kotlin/
+gradle-app.setting
+!gradle/wrapper/gradle-wrapper.jar
+
+# Local configuration & signing secrets
+local.properties
+/local.properties
+*.jks
+*.keystore
+*.p12
+.env
+.env.*
+
+# Native / NDK / CMake
+.externalNativeBuild/
+.cxx/
+obj/
+
+# Android Studio / IntelliJ
+*.iml
+*.ipr
+*.iws
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/appInsightsSettings.xml
+/.idea/shelf/
+/.idea/tasks.xml
+/.idea/httpRequests/
+/.idea/dictionaries/
+/.idea/datasources/
+/.idea/RenderSettings.xml
+/.idea/kotlinc.xml
+/captures/
+
+# Test & coverage outputs
+*.ec
+jacoco.exec
+
+# Logs, crash dumps & OS files
+*.log
+hs_err_pid*
+replay_pid*
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+*.bak
+*.orig

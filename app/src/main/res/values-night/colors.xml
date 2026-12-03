@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Solid To-Let Palette (Dark) -->
+    <color name="bg_canvas">#FF0B1120</color>
+    <color name="bg_surface">#FF131C31</color>
+    <color name="bg_surface_subtle">#FF1B2740</color>
+    <color name="bg_soft_card">#FF172238</color>
+    <color name="bg_toggle_pill">#FF253556</color>
+
+    <color name="brand_primary">#FF4C76FF</color>
+    <color name="brand_primary_pressed">#FF3861EA</color>
+    <color name="brand_primary_disabled">#FF263B7A</color>
+    <color name="brand_primary_soft">#FF1E2F5C</color>
+    <color name="brand_primary_tint">#FF152242</color>
+    <color name="brand_on_primary">#FFFFFFFF</color>
+
+    <color name="hero_card_bg">#FF162C74</color>
+    <color name="hero_sun">#FFF59E0B</color>
+    <color name="hero_chip_bg">#33FFFFFF</color>
+    <color name="hero_building_body">#FFE2E8F0</color>
+    <color name="hero_window_tint">#FF7D9BF7</color>
+    <color name="hero_building_door">#FF0B1C54</color>
+
+    <color name="text_primary">#FFF1F5F9</color>
+    <color name="text_secondary">#FF94A3B8</color>
+    <color name="text_muted">#FF64748B</color>
+
+    <color name="border_default">#FF26334D</color>
+    <color name="border_subtle">#FF1F2B42</color>
+    <color name="border_focused">#FF4C76FF</color>
+    <color name="border_otp_active">#FFCBD5E1</color>
+
+    <color name="status_error">#FFFCA5A5</color>
+    <color name="status_error_stroke">#FFF87171</color>
+    <color name="status_error_bg">#FF2D161A</color>
+    <color name="status_error_border">#FF7F1D1D</color>
+
+    <color name="status_info">#FFBFDBFE</color>
+    <color name="status_info_bg">#FF162447</color>
+    <color name="status_info_border">#FF1E3A8A</color>
+
+    <color name="status_success">#FF6EE7B7</color>
+    <color name="status_success_bg">#FF0F2922</color>
+    <color name="status_success_border">#FF065F46</color>
+
+    <color name="status_warning">#FFFCD34D</color>
+    <color name="status_warning_bg">#FF2E200B</color>
+    <color name="status_warning_border">#FF92400E</color>
+
+    <color name="ripple_light">#294C76FF</color>
+    <color name="ripple_on_brand">#33FFFFFF</color>
+</resources>

@@ -1,0 +1,17 @@
+# Default ignored files
+/shelf/
+/workspace.xml
+/caches/
+/libraries/
+/modules.xml
+/navEditor.xml
+/assetWizardSettings.xml
+/deploymentTargetSelector.xml
+/deviceManager.xml
+/appInsightsSettings.xml
+/tasks.xml
+/httpRequests/
+/dictionaries/
+/datasources/
+/RenderSettings.xml
+/kotlinc.xml

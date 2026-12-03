@@ -1,0 +1,116 @@
+<resources>
+    <string name="app_name">To-Let</string>
+
+    <!-- Brand / Shared -->
+    <string name="back">Back</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="show_password">Show</string>
+    <string name="hide_password">Hide</string>
+    <string name="session_expired_message">Your session has expired. Please sign in again.</string>
+
+    <!-- Custom Toast Feedback -->
+    <string name="toast_welcome_back_title">Welcome back</string>
+    <string name="toast_welcome_back_message">Signed in to your To-Let account.</string>
+    <string name="toast_verification_needed_title">Verification needed</string>
+    <string name="toast_code_sent_title">Code sent</string>
+    <string name="toast_phone_verified_title">Phone verified</string>
+    <string name="toast_phone_verified_message">Your account is now active.</string>
+    <string name="toast_reset_code_sent_title">Reset code sent</string>
+    <string name="toast_password_updated_title">Password updated</string>
+    <string name="toast_password_changed_title">Password changed</string>
+    <string name="toast_profile_updated_title">Profile updated</string>
+    <string name="toast_profile_updated_message">Your account details are up to date.</string>
+    <string name="toast_signed_out_title">Signed out</string>
+    <string name="toast_session_expired_title">Session expired</string>
+    <string name="toast_terms_info_title">Terms of Service</string>
+    <string name="toast_terms_info_message">By creating an account, you agree to To-Let terms and rental guidelines.</string>
+    <string name="toast_privacy_info_title">Privacy Policy</string>
+    <string name="toast_privacy_info_message">Your phone and email are only used for verification and flat visit updates.</string>
+
+    <!-- Welcome -->
+    <string name="welcome_location_chip">Dhanmondi, Dhaka</string>
+    <string name="welcome_headline">Rent a flat you have seen first.</string>
+    <string name="welcome_step1_title">Book a visit</string>
+    <string name="welcome_step1_desc">Pick a time to see the flat.</string>
+    <string name="welcome_step2_title">Apply after your visit</string>
+    <string name="welcome_step2_desc">Apply for the flat you saw.</string>
+    <string name="welcome_step3_title">Move in once approved</string>
+    <string name="welcome_step3_desc">The landlord approves, and the flat is yours.</string>
+    <string name="welcome_create_account">Create account</string>
+    <string name="welcome_sign_in">Sign in</string>
+
+    <!-- Sign In -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in with the email you used to register.</string>
+    <string name="email_label">Email</string>
+    <string name="email_hint">farhana.akter@example.com</string>
+    <string name="password_label">Password</string>
+    <string name="password_hint">Enter your password</string>
+    <string name="forgot_password_link">Forgot password?</string>
+    <string name="login_button">Sign in</string>
+    <string name="no_account_prompt">New to To-Let?</string>
+    <string name="create_account_link">Create an account</string>
+
+    <!-- Create Account -->
+    <string name="register_title">Create your account</string>
+    <string name="register_subtitle">It takes about a minute. We will text a code to your phone.</string>
+    <string name="first_name_label">First name</string>
+    <string name="first_name_hint">Sarah</string>
+    <string name="last_name_label">Last name</string>
+    <string name="last_name_hint">Connor</string>
+    <string name="phone_label">Mobile number</string>
+    <string name="phone_hint">+880 1XXX XXXXXX</string>
+    <string name="phone_helper">Your landlord and our team use this number to reach you.</string>
+    <string name="create_password_label">Create a password</string>
+    <string name="password_min_helper">Use at least 6 characters.</string>
+    <string name="terms_prefix">By continuing you agree to our </string>
+    <string name="terms_link">Terms</string>
+    <string name="terms_and"> and </string>
+    <string name="privacy_link">Privacy</string>
+    <string name="terms_suffix">.</string>
+    <string name="send_code_button">Send code</string>
+
+    <!-- Verify Phone -->
+    <string name="verify_otp_title">Enter your code</string>
+    <string name="verify_otp_subtitle">We sent a 6-digit code by text to %1$s.</string>
+    <string name="otp_label">6-digit code</string>
+    <string name="verify_otp_button">Verify phone</string>
+    <string name="resend_waiting_info">Did not get a code? You can ask for a new one in %1$d seconds.</string>
+    <string name="resend_ready_info">Did not get a code? You can request a new verification code now.</string>
+    <string name="resend_code_button">Send a new code</string>
+    <string name="resend_code_sending">Sending code…</string>
+    <string name="change_number_button">Change number</string>
+
+    <!-- Reset / Forgot Password -->
+    <string name="forgot_step1_title">Forgot password?</string>
+    <string name="forgot_step1_subtitle">Enter your registered mobile number and we will text a 6-digit code.</string>
+    <string name="send_reset_code_button">Send code</string>
+    <string name="reset_step2_title">Choose a new password</string>
+    <string name="reset_step2_subtitle">Enter the code we texted to %1$s, then pick a new password.</string>
+    <string name="otp_code_hint">Enter 6-digit code</string>
+    <string name="new_password_label">New password</string>
+    <string name="type_it_again_label">Type it again</string>
+    <string name="reset_info_banner">Changing your password signs you out on every device. You will need to sign in again.</string>
+    <string name="reset_password_button">Reset password</string>
+    <string name="change_phone_number">Change number</string>
+
+    <!-- Profile / Account -->
+    <string name="profile_header_title">Account</string>
+    <string name="verified_badge">Verified</string>
+    <string name="unverified_badge">Unverified</string>
+    <string name="email_field_title">Email</string>
+    <string name="phone_field_title">Mobile number</string>
+    <string name="member_since_title">Member since</string>
+    <string name="permissions_title">Effective permissions</string>
+    <string name="change_password_button">Change password</string>
+    <string name="logout_button">Sign out</string>
+    <string name="refresh_profile">Refresh</string>
+
+    <!-- Change Password Dialog -->
+    <string name="change_password_title">Change password</string>
+    <string name="change_password_subtitle">Changing your password signs you out on every device.</string>
+    <string name="current_password_label">Current password</string>
+    <string name="current_password_hint">Enter current password</string>
+    <string name="save_password_button">Update password</string>
+    <string name="cancel">Cancel</string>
+</resources>

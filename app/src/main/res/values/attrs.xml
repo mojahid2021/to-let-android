@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="CustomTextField">
+        <attr name="fieldLabel" format="string" />
+        <attr name="fieldHint" format="string" />
+        <attr name="fieldIcon" format="reference" />
+        <attr name="isPassword" format="boolean" />
+        <attr name="fieldInputType" format="integer" />
+        <attr name="fieldMaxLength" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="PrimaryButton">
+        <attr name="buttonText" format="string" />
+    </declare-styleable>
+</resources>

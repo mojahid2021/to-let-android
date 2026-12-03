@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <EditText
+            android:id="@+id/et_otp_1"
+            style="@style/ToLetOtpDigitBox"
+            android:layout_marginEnd="8dp"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_otp_2"
+            style="@style/ToLetOtpDigitBox"
+            android:layout_marginEnd="8dp"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_otp_3"
+            style="@style/ToLetOtpDigitBox"
+            android:layout_marginEnd="8dp"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_otp_4"
+            style="@style/ToLetOtpDigitBox"
+            android:layout_marginEnd="8dp"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_otp_5"
+            style="@style/ToLetOtpDigitBox"
+            android:layout_marginEnd="8dp"
+            android:imeOptions="actionNext" />
+
+        <EditText
+            android:id="@+id/et_otp_6"
+            style="@style/ToLetOtpDigitBox"
+            android:imeOptions="actionDone" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tv_otp_error"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/status_error"
+        android:textSize="12sp"
+        android:visibility="gone" />
+</merge>

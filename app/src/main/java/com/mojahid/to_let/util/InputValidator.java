@@ -1,0 +1,98 @@
+package com.mojahid.to_let.util;
+
+import java.util.regex.Pattern;
+
+public final class InputValidator {
+
+    private static final Pattern EMAIL_PATTERN = Pattern.compile(
+            "^[A-Z0-9._%+-]+@[A-Z0-9.-]+\\.[A-Z]{2,}$",
+            Pattern.CASE_INSENSITIVE
+    );
+
+    // E.164 phone number with country code, e.g. +15551234567 or +8801712345678
+    private static final Pattern PHONE_PATTERN = Pattern.compile("^\\+[1-9]\\d{6,14}$");
+    private static final Pattern OTP_PATTERN = Pattern.compile("^\\d{6}$");
+
+    private InputValidator() {
+    }
+
+    public static String normalizePhone(String value) {
+        if (value == null) return "";
+        return value.trim().replaceAll("[\\s()-]", "");
+    }
+
+    public static String maskPhone(String value) {
+        String normalized = normalizePhone(value);
+        if (normalized.length() <= 6) {
+            return normalized;
+        }
+        String prefix = normalized.substring(0, Math.min(5, normalized.length() - 3));
+        String suffix = normalized.substring(normalized.length() - 3);
+        return prefix + " XXX XXX" + suffix;
+    }
+
+    public static String validateName(String value, String fieldName) {
+        String trimmed = value != null ? value.trim() : "";
+        if (trimmed.isEmpty()) {
+            return fieldName + " is required";
+        }
+        if (trimmed.length() > 50) {
+            return fieldName + " must be 50 characters or fewer";
+        }
+        return null;
+    }
+
+    public static String validateEmail(String value) {
+        String trimmed = value != null ? value.trim() : "";
+        if (trimmed.isEmpty()) {
+            return "Email address is required";
+        }
+        if (!EMAIL_PATTERN.matcher(trimmed).matches()) {
+            return "Enter a valid email address";
+        }
+        return null;
+    }
+
+    public static String validatePhone(String value) {
+        String normalized = normalizePhone(value);
+        if (normalized.isEmpty()) {
+            return "Mobile number is required";
+        }
+        if (!PHONE_PATTERN.matcher(normalized).matches()) {
+            return "Include country code, e.g. +880 1712 345678";
+        }
+        return null;
+    }
+
+    public static String validatePassword(String value, int maxLength) {
+        String raw = value != null ? value : "";
+        if (raw.isEmpty()) {
+            return "Password is required";
+        }
+        if (raw.length() < 6) {
+            return "Password must be at least 6 characters";
+        }
+        if (maxLength > 0 && raw.length() > maxLength) {
+            return "Password must be " + maxLength + " characters or fewer";
+        }
+        return null;
+    }
+
+    public static String validateConfirmPassword(String password, String confirmPassword) {
+        if (confirmPassword == null || confirmPassword.isEmpty()) {
+            return "Please re-enter your password";
+        }
+        if (!confirmPassword.equals(password)) {
+            return "Passwords do not match";
+        }
+        return null;
+    }
+
+    public static String validateOtp(String otp) {
+        String trimmed = otp != null ? otp.trim() : "";
+        if (!OTP_PATTERN.matcher(trimmed).matches()) {
+            return "Enter the 6-digit verification code";
+        }
+        return null;
+    }
+}

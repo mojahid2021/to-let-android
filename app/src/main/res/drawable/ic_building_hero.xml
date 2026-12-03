@@ -1,0 +1,35 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="92dp"
+    android:height="104dp"
+    android:viewportWidth="92"
+    android:viewportHeight="104">
+    <!-- Building Body -->
+    <path
+        android:fillColor="@color/hero_building_body"
+        android:pathData="M12,0 L80,0 A10,10 0 0,1 90,10 L90,104 L2,104 L2,10 A10,10 0 0,1 12,0 Z" />
+    <!-- Top Row Windows -->
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M18,16 L36,16 A3,3 0 0,1 39,19 L39,31 A3,3 0 0,1 36,34 L18,34 A3,3 0 0,1 15,31 L15,19 A3,3 0 0,1 18,16 Z" />
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M56,16 L74,16 A3,3 0 0,1 77,19 L77,31 A3,3 0 0,1 74,34 L56,34 A3,3 0 0,1 53,31 L53,19 A3,3 0 0,1 56,16 Z" />
+    <!-- Second Row Windows -->
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M18,44 L36,44 A3,3 0 0,1 39,47 L39,59 A3,3 0 0,1 36,62 L18,62 A3,3 0 0,1 15,59 L15,47 A3,3 0 0,1 18,44 Z" />
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M56,44 L74,44 A3,3 0 0,1 77,47 L77,59 A3,3 0 0,1 74,62 L56,62 A3,3 0 0,1 53,59 L53,47 A3,3 0 0,1 56,44 Z" />
+    <!-- Third Row Windows -->
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M18,72 L36,72 A3,3 0 0,1 39,75 L39,87 A3,3 0 0,1 36,90 L18,90 A3,3 0 0,1 15,87 L15,75 A3,3 0 0,1 18,72 Z" />
+    <path
+        android:fillColor="@color/hero_window_tint"
+        android:pathData="M56,72 L74,72 A3,3 0 0,1 77,75 L77,87 A3,3 0 0,1 74,90 L56,90 A3,3 0 0,1 53,87 L53,75 A3,3 0 0,1 56,72 Z" />
+    <!-- Center Entrance Door -->
+    <path
+        android:fillColor="@color/hero_building_door"
+        android:pathData="M43,80 L49,80 A3,3 0 0,1 52,83 L52,104 L40,104 L40,83 A3,3 0 0,1 43,80 Z" />
+</vector>

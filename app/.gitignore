@@ -1,0 +1,11 @@
+/build
+/release
+/debug
+*.apk
+*.aab
+*.ap_
+*.dex
+*.jks
+*.keystore
+.cxx/
+.externalNativeBuild/
