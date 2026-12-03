@@ -55,6 +55,7 @@ public class SearchResultsFragment extends Fragment {
     private static final String ARG_MIN_RENT = "arg_min_rent";
     private static final String ARG_MAX_RENT = "arg_max_rent";
     private static final String ARG_BEDROOMS = "arg_bedrooms";
+    private static final String ARG_FOCUS_SEARCH = "arg_focus_search";
     private static final long SEARCH_DEBOUNCE_MS = 350L;
 
     private FragmentSearchResultsBinding binding;
@@ -79,6 +80,17 @@ public class SearchResultsFragment extends Fragment {
             @Nullable Double maxRent,
             @Nullable Integer bedrooms
     ) {
+        return newInstance(city, propertyType, minRent, maxRent, bedrooms, false);
+    }
+
+    public static SearchResultsFragment newInstance(
+            @Nullable String city,
+            @Nullable String propertyType,
+            @Nullable Double minRent,
+            @Nullable Double maxRent,
+            @Nullable Integer bedrooms,
+            boolean focusSearch
+    ) {
         SearchResultsFragment fragment = new SearchResultsFragment();
         Bundle args = new Bundle();
         if (city != null) args.putString(ARG_CITY, city);
@@ -86,6 +98,7 @@ public class SearchResultsFragment extends Fragment {
         if (minRent != null) args.putDouble(ARG_MIN_RENT, minRent);
         if (maxRent != null) args.putDouble(ARG_MAX_RENT, maxRent);
         if (bedrooms != null) args.putInt(ARG_BEDROOMS, bedrooms);
+        if (focusSearch) args.putBoolean(ARG_FOCUS_SEARCH, true);
         fragment.setArguments(args);
         return fragment;
     }
@@ -135,6 +148,24 @@ public class SearchResultsFragment extends Fragment {
         renderActiveFilterChips();
         renderResultSummary();
         viewModel.searchFirstPage();
+
+        if (args != null && args.getBoolean(ARG_FOCUS_SEARCH, false)) {
+            args.remove(ARG_FOCUS_SEARCH);
+            binding.etSearch.postDelayed(this::focusSearchBox, 120L);
+        }
+    }
+
+    private void focusSearchBox() {
+        if (!isAdded() || binding == null) return;
+        binding.etSearch.requestFocus();
+        binding.etSearch.performClick();
+        Context ctx = getContext();
+        if (ctx != null) {
+            InputMethodManager imm = (InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.showSoftInput(binding.etSearch, InputMethodManager.SHOW_IMPLICIT);
+            }
+        }
     }
 
     private void setupMap() {

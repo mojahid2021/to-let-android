@@ -182,7 +182,7 @@ public final class UiKit {
             button.setTextColor(ContextCompat.getColor(context, R.color.white));
         } else {
             button.setBackgroundResource(R.drawable.bg_button_outline);
-            button.setTextColor(ContextCompat.getColor(context, R.color.navy_primary));
+            button.setTextColor(ContextCompat.getColor(context, R.color.text_primary));
         }
         button.setOnClickListener(onClick);
         attachPressScale(button);

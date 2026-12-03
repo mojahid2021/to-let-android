@@ -38,106 +38,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
-                    android:paddingBottom="28dp">
-
-            <!-- Active Search / Filter Pills (only shown when query or filters are active) -->
-            <HorizontalScrollView
-                android:id="@+id/scroll_active_filters"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:clipToPadding="false"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp"
-                android:scrollbars="none"
-                android:visibility="gone">
-
-                <LinearLayout
-                    android:id="@+id/container_active_filters"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
-            <!-- 4. Listings Section Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="20dp"
-                android:paddingEnd="16dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/archivo_bold"
-                    android:letterSpacing="-0.015"
-                    android:text="@string/home_listings_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/tv_listings_count"
-                    android:layout_width="wrap_content"
-                    android:layout_height="22dp"
-                    android:layout_marginStart="8dp"
-                    android:background="@drawable/bg_home_count_pill"
-                    android:fontFamily="@font/archivo_bold"
-                    android:gravity="center"
-                    android:paddingStart="9dp"
-                    android:paddingEnd="9dp"
-                    android:textColor="@color/brand_primary"
-                    android:textSize="11.5sp"
-                    android:visibility="gone" />
-
-                <View
-                    android:layout_width="0dp"
-                    android:layout_height="0dp"
-                    android:layout_weight="1" />
-
-                <LinearLayout
-                    android:id="@+id/btn_see_all"
-                    android:layout_width="wrap_content"
-                    android:layout_height="36dp"
-                    android:background="@drawable/bg_link_ripple"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="4dp">
-
-                    <TextView
-                        android:id="@+id/tv_see_all"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/archivo_bold"
-                        android:text="@string/home_see_all_plain"
-                        android:textColor="@color/brand_primary"
-                        android:textSize="13sp" />
-
-                    <ImageView
-                        android:layout_width="16dp"
-                        android:layout_height="16dp"
-                        android:layout_marginStart="2dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_chevron_right"
-                        app:tint="@color/brand_primary" />
-                </LinearLayout>
-            </LinearLayout>
+                    android:paddingBottom="20dp">
 
             <!-- 2-Column Loading Skeleton Grid -->
             <LinearLayout
                 android:id="@+id/layout_home_skeleton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="14dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="14dp"
-                android:layout_marginBottom="16dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_marginBottom="12dp"
                 android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:visibility="gone">
@@ -145,7 +56,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
+                    android:layout_margin="5dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_search_property_card"
                     android:orientation="vertical"
@@ -172,7 +83,7 @@
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_margin="6dp"
+                    android:layout_margin="5dp"
                     android:layout_weight="1"
                     android:background="@drawable/bg_search_property_card"
                     android:orientation="vertical"
@@ -202,9 +113,9 @@
                 android:id="@+id/layout_home_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="12dp"
                 android:background="@drawable/bg_banner_error"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
@@ -253,13 +164,13 @@
                 android:id="@+id/layout_home_empty"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="12dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="12dp"
                 android:background="@drawable/bg_home_property_card"
                 android:gravity="center_horizontal"
                 android:orientation="vertical"
-                android:padding="24dp"
+                android:padding="20dp"
                 android:visibility="gone">
 
                 <FrameLayout
@@ -310,205 +221,11 @@
                 android:id="@+id/rv_featured_properties"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
+                android:layout_marginTop="4dp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
-                android:paddingStart="14dp"
-                android:paddingEnd="14dp" />
-
-            <!-- 5. Visual Neighborhoods Carousel -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="20dp"
-                android:paddingEnd="16dp">
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:fontFamily="@font/archivo_bold"
-                    android:letterSpacing="-0.015"
-                    android:text="@string/home_neighborhoods_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="18sp" />
-
-                <TextView
-                    android:id="@+id/btn_all_neighborhoods"
-                    style="@style/ToLetTextLink"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:paddingStart="8dp"
-                    android:paddingEnd="8dp"
-                    android:text="@string/home_neighborhoods_all" />
-            </LinearLayout>
-
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:clipToPadding="false"
-                android:paddingStart="20dp"
-                android:paddingEnd="8dp"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:id="@+id/container_neighborhoods"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
-            <!-- 6. Compact Modern "How It Works" Process Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="28dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_home_property_card"
-                android:elevation="1dp"
-                android:orientation="vertical"
-                android:padding="20dp">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <FrameLayout
-                        android:layout_width="38dp"
-                        android:layout_height="38dp"
-                        android:background="@drawable/bg_home_step_badge">
-
-                        <ImageView
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_gravity="center"
-                            android:contentDescription="@null"
-                            android:src="@drawable/ic_shield_check"
-                            app:tint="@color/brand_primary" />
-                    </FrameLayout>
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="12dp"
-                        android:layout_weight="1"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:fontFamily="@font/archivo_bold"
-                            android:letterSpacing="-0.015"
-                            android:text="@string/home_how_title"
-                            android:textColor="@color/text_primary"
-                            android:textSize="16.5sp" />
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="1dp"
-                            android:fontFamily="@font/archivo"
-                            android:text="@string/home_how_subtitle"
-                            android:textColor="@color/text_secondary"
-                            android:textSize="12.5sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1dp"
-                    android:layout_marginTop="16dp"
-                    android:background="@color/border_subtle" />
-
-                <LinearLayout
-                    android:id="@+id/container_steps"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <!-- 7. Landlord Spotlight CTA Banner -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="20dp"
-                android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_home_landlord_banner"
-                android:elevation="2dp"
-                android:orientation="vertical"
-                android:padding="22dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_home_landlord_tag"
-                    android:fontFamily="@font/archivo_bold"
-                    android:letterSpacing="0.08"
-                    android:paddingStart="10dp"
-                    android:paddingTop="4dp"
-                    android:paddingEnd="10dp"
-                    android:paddingBottom="4dp"
-                    android:text="@string/home_landlord_tag"
-                    android:textAllCaps="true"
-                    android:textColor="#FF7CE8EE"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:fontFamily="@font/archivo_bold"
-                    android:letterSpacing="-0.02"
-                    android:text="@string/home_landlord_title"
-                    android:textColor="@color/white"
-                    android:textSize="20sp" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:fontFamily="@font/archivo"
-                    android:lineSpacingMultiplier="1.4"
-                    android:text="@string/home_landlord_body"
-                    android:textColor="#CCFDFCDC"
-                    android:textSize="13sp" />
-
-                <LinearLayout
-                    android:id="@+id/btn_landlord_cta"
-                    android:layout_width="match_parent"
-                    android:layout_height="48dp"
-                    android:layout_marginTop="18dp"
-                    android:background="@drawable/bg_home_cta_teal"
-                    android:clickable="true"
-                    android:focusable="true"
-                    android:gravity="center"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/archivo_bold"
-                        android:text="@string/home_list_your_home"
-                        android:textColor="@color/brand_on_primary"
-                        android:textSize="14.5sp" />
-
-                    <ImageView
-                        android:layout_width="17dp"
-                        android:layout_height="17dp"
-                        android:layout_marginStart="8dp"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_arrow_right"
-                        app:tint="@color/brand_on_primary" />
-                </LinearLayout>
-            </LinearLayout>
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp" />
                 </LinearLayout>
             </androidx.core.widget.NestedScrollView>
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

@@ -89,7 +89,14 @@ public class MainShellFragment extends Fragment {
 
         currentTab = tab;
         markNav(tab);
-        showTab(tab);
+        showTab(tab, false);
+    }
+
+    public void openExploreWithSearchFocus() {
+        if (binding == null) return;
+        currentTab = TAB_EXPLORE;
+        markNav(TAB_EXPLORE);
+        showTab(TAB_EXPLORE, true);
     }
 
     /** Highlights the active tab. */
@@ -110,9 +117,13 @@ public class MainShellFragment extends Fragment {
     }
 
     private void showTab(int tab) {
+        showTab(tab, false);
+    }
+
+    private void showTab(int tab, boolean focusExploreSearch) {
         Fragment fragment;
         if (tab == TAB_EXPLORE) {
-            fragment = SearchResultsFragment.newInstance(null, null, null, null, null);
+            fragment = SearchResultsFragment.newInstance(null, null, null, null, null, focusExploreSearch);
         } else if (tab == TAB_SAVED) {
             fragment = SavedHomesFragment.newInstance();
         } else if (tab == TAB_DASHBOARD) {

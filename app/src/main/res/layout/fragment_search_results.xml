@@ -37,9 +37,9 @@
                     android:clipToPadding="false"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="20dp"
-                    android:paddingTop="16dp"
-                    android:paddingEnd="20dp"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="12dp"
                     android:paddingBottom="4dp">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
@@ -141,9 +141,9 @@
                     android:layout_height="wrap_content"
                     android:clipToPadding="false"
                     android:overScrollMode="never"
-                    android:paddingStart="20dp"
-                    android:paddingTop="10dp"
-                    android:paddingEnd="20dp"
+                    android:paddingStart="12dp"
+                    android:paddingTop="8dp"
+                    android:paddingEnd="12dp"
                     android:paddingBottom="2dp"
                     android:scrollbars="none"
                     android:visibility="gone">
@@ -161,10 +161,10 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
                     android:orientation="horizontal"
-                    android:paddingStart="20dp"
-                    android:paddingTop="14dp"
-                    android:paddingEnd="16dp"
-                    android:paddingBottom="8dp">
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="8dp"
+                    android:paddingBottom="6dp">
 
                     <TextView
                         android:id="@+id/tv_result_summary"
@@ -226,10 +226,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
                             android:clipToPadding="false"
-                            android:paddingStart="14dp"
-                            android:paddingTop="4dp"
-                            android:paddingEnd="14dp"
-                            android:paddingBottom="28dp" />
+                            android:paddingStart="7dp"
+                            android:paddingTop="2dp"
+                            android:paddingEnd="7dp"
+                            android:paddingBottom="18dp" />
                     </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
                     <!-- No Results State -->

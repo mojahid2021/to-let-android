@@ -2,15 +2,9 @@ package com.mojahid.to_let.ui.common;
 
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.FrameLayout;
 
 import androidx.annotation.DrawableRes;
@@ -37,22 +31,12 @@ import java.util.Locale;
 import java.util.Objects;
 
 /**
- * Unified 3-slot page header with optional integrated search & filter bar:
+ * Unified 3-slot page header with optional clickable search launcher & category filter chips:
  * - Root tabs: minimal menu circle on left, centered title + subtitle, profile circle on right.
  * - Pushed screens: back circle on left, centered title + subtitle, balanced or custom action on right.
- * - Home / Explore: optional search bar below the top row.
+ * - Home: clickable search pill below the top row that routes to Explore.
  */
 public class PageHeaderView extends FrameLayout {
-
-    private static final long SEARCH_DEBOUNCE_MS = 350L;
-
-    public interface OnSearchListener {
-        void onSearchQueryChanged(@NonNull String query);
-
-        void onSearchSubmitted(@NonNull String query);
-
-        void onFilterClicked();
-    }
 
     public static final class FilterChipItem {
         @Nullable
@@ -84,13 +68,7 @@ public class PageHeaderView extends FrameLayout {
     }
 
     private final ViewPageHeaderBinding binding;
-    private final Handler searchHandler = new Handler(Looper.getMainLooper());
     private final List<BoundChip> headerChips = new ArrayList<>();
-    @Nullable
-    private Runnable pendingSearchRunnable;
-    @Nullable
-    private OnSearchListener searchListener;
-    private boolean suppressSearchWatcher = false;
 
     public PageHeaderView(@NonNull Context context) {
         this(context, null);
@@ -107,109 +85,15 @@ public class PageHeaderView extends FrameLayout {
         UiKit.attachPressScale(binding.headerBackBtn);
         UiKit.attachPressScale(binding.headerAvatarBtn);
         UiKit.attachPressScale(binding.headerRightBtn);
-        UiKit.attachPressScale(binding.btnHeaderSearchFilter);
-        initSearchControls();
+        UiKit.attachPressScale(binding.headerSearchBar);
     }
 
-    private void initSearchControls() {
-        binding.etHeaderSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (suppressSearchWatcher) return;
-                String text = s != null ? s.toString() : "";
-                binding.btnHeaderClearSearch.setVisibility(text.trim().isEmpty() ? View.GONE : View.VISIBLE);
-                cancelPendingSearch();
-                if (searchListener != null) {
-                    pendingSearchRunnable = () -> {
-                        if (searchListener != null) {
-                            searchListener.onSearchQueryChanged(text);
-                        }
-                    };
-                    searchHandler.postDelayed(pendingSearchRunnable, SEARCH_DEBOUNCE_MS);
-                }
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-
-        binding.etHeaderSearch.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                cancelPendingSearch();
-                String text = v.getText() != null ? v.getText().toString() : "";
-                clearSearchFocus();
-                if (searchListener != null) {
-                    searchListener.onSearchSubmitted(text);
-                }
-                return true;
-            }
-            return false;
-        });
-
-        binding.btnHeaderClearSearch.setOnClickListener(v -> {
-            cancelPendingSearch();
-            suppressSearchWatcher = true;
-            binding.etHeaderSearch.setText("");
-            suppressSearchWatcher = false;
-            binding.btnHeaderClearSearch.setVisibility(View.GONE);
-            clearSearchFocus();
-            if (searchListener != null) {
-                searchListener.onSearchSubmitted("");
-            }
-        });
-
-        binding.btnHeaderSearchFilter.setOnClickListener(v -> {
-            clearSearchFocus();
-            if (searchListener != null) {
-                searchListener.onFilterClicked();
-            }
-        });
-    }
-
-    public void enableSearch(@Nullable CharSequence hint, @NonNull OnSearchListener listener) {
-        this.searchListener = listener;
+    public void enableSearchLauncher(@Nullable CharSequence hint, @NonNull OnClickListener onSearchClick) {
         binding.headerSearchBar.setVisibility(View.VISIBLE);
         if (hint != null) {
-            binding.etHeaderSearch.setHint(hint);
+            binding.tvHeaderSearchHint.setText(hint);
         }
-    }
-
-    public void setSearchQuery(@Nullable CharSequence query) {
-        cancelPendingSearch();
-        String text = query != null ? query.toString() : "";
-        suppressSearchWatcher = true;
-        binding.etHeaderSearch.setText(text);
-        if (!text.isEmpty()) {
-            binding.etHeaderSearch.setSelection(text.length());
-        }
-        suppressSearchWatcher = false;
-        binding.btnHeaderClearSearch.setVisibility(text.trim().isEmpty() ? View.GONE : View.VISIBLE);
-    }
-
-    @NonNull
-    public String getSearchQuery() {
-        Editable editable = binding.etHeaderSearch.getText();
-        return editable != null ? editable.toString() : "";
-    }
-
-    public void setFilterActive(boolean active) {
-        binding.viewHeaderFilterActiveDot.setVisibility(active ? View.VISIBLE : View.GONE);
-    }
-
-    public void clearSearchFocus() {
-        Context ctx = getContext();
-        if (ctx != null) {
-            InputMethodManager imm = (InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
-            if (imm != null) {
-                imm.hideSoftInputFromWindow(binding.etHeaderSearch.getWindowToken(), 0);
-            }
-        }
-        binding.etHeaderSearch.clearFocus();
+        binding.headerSearchBar.setOnClickListener(onSearchClick);
     }
 
     public void setFilterChips(
@@ -248,19 +132,6 @@ public class PageHeaderView extends FrameLayout {
             bound.binding.tvCatLabel.setTextColor(isSelected ? fgSelected : fgNormalText);
             bound.binding.ivCatIcon.setImageTintList(ColorStateList.valueOf(isSelected ? fgSelected : fgNormalIcon));
         }
-    }
-
-    private void cancelPendingSearch() {
-        if (pendingSearchRunnable != null) {
-            searchHandler.removeCallbacks(pendingSearchRunnable);
-            pendingSearchRunnable = null;
-        }
-    }
-
-    @Override
-    protected void onDetachedFromWindow() {
-        cancelPendingSearch();
-        super.onDetachedFromWindow();
     }
 
     public void setTitle(@StringRes int titleRes) {

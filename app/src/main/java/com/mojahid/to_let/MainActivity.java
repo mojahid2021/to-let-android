@@ -29,6 +29,7 @@ import com.mojahid.to_let.ui.auth.LoginFragment;
 import com.mojahid.to_let.ui.auth.RegisterFragment;
 import com.mojahid.to_let.ui.auth.VerifyOtpFragment;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.NavDrawerView;
 import com.mojahid.to_let.ui.dashboard.SectionFragment;
 import com.mojahid.to_let.ui.info.ContactFragment;
@@ -60,6 +61,7 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
     private DrawerLayout drawerLayout;
     private NavDrawerView navDrawerView;
+    private View fragmentContainer;
     private OnBackPressedCallback drawerBackCallback;
 
     @Override
@@ -71,7 +73,7 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
         drawerLayout = findViewById(R.id.drawer_layout);
         navDrawerView = findViewById(R.id.nav_drawer_view);
-        View fragmentContainer = findViewById(R.id.fragment_container);
+        fragmentContainer = findViewById(R.id.fragment_container);
         View toastOverlayContainer = findViewById(R.id.toast_overlay_container);
 
         drawerLayout.setScrimColor(0x66002D3A);
@@ -82,7 +84,8 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
         ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (v, insets) -> {
             Insets contentInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            fragmentContainer.setPadding(contentInsets.left, contentInsets.top, contentInsets.right, contentInsets.bottom);
+            int topPadding = isCurrentFragmentFullBleed() ? 0 : contentInsets.top;
+            fragmentContainer.setPadding(contentInsets.left, topPadding, contentInsets.right, contentInsets.bottom);
 
             Insets barInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             toastOverlayContainer.setPadding(barInsets.left, barInsets.top, barInsets.right, barInsets.bottom);
@@ -94,6 +97,18 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
             );
             return insets;
         });
+
+        getSupportFragmentManager().registerFragmentLifecycleCallbacks(
+                new FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentStarted(@NonNull FragmentManager fm, @NonNull Fragment f) {
+                        if (f.getId() == R.id.fragment_container) {
+                            syncSystemBarsForCurrentFragment();
+                        }
+                    }
+                },
+                false
+        );
 
         drawerBackCallback = new OnBackPressedCallback(false) {
             @Override
@@ -125,7 +140,10 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
             }
         });
 
-        getSupportFragmentManager().addOnBackStackChangedListener(this::syncDrawerLockMode);
+        getSupportFragmentManager().addOnBackStackChangedListener(() -> {
+            syncDrawerLockMode();
+            syncSystemBarsForCurrentFragment();
+        });
 
         ToLetApplication app = (ToLetApplication) getApplication();
         app.getSessionEventBus().getSessionExpired().observe(this, event -> {
@@ -259,6 +277,15 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         clearBackStack();
         MainShellFragment shell = findOrAttachMainShell();
         shell.selectTab(tabIndex);
+        syncDrawerLockMode();
+    }
+
+    @Override
+    public void openExploreSearch() {
+        closeDrawerIfOpen();
+        clearBackStack();
+        MainShellFragment shell = findOrAttachMainShell();
+        shell.openExploreWithSearchFocus();
         syncDrawerLockMode();
     }
 
@@ -471,12 +498,37 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         }
     }
 
+    private boolean isCurrentFragmentFullBleed() {
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        return current instanceof FullBleedStatusBar;
+    }
+
+    private void syncSystemBarsForCurrentFragment() {
+        configureSystemBarsAppearance();
+        if (drawerLayout == null || fragmentContainer == null) return;
+        WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(drawerLayout);
+        if (rootInsets != null) {
+            Insets contentInsets = rootInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime()
+            );
+            int topPadding = isCurrentFragmentFullBleed() ? 0 : contentInsets.top;
+            fragmentContainer.setPadding(
+                    contentInsets.left,
+                    topPadding,
+                    contentInsets.right,
+                    contentInsets.bottom
+            );
+        }
+        ViewCompat.requestApplyInsets(drawerLayout);
+    }
+
     private void configureSystemBarsAppearance() {
         int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         boolean isLightMode = nightModeFlags != Configuration.UI_MODE_NIGHT_YES;
+        boolean fullBleed = isCurrentFragmentFullBleed();
         WindowInsetsControllerCompat insetsController =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        insetsController.setAppearanceLightStatusBars(isLightMode);
+        insetsController.setAppearanceLightStatusBars(!fullBleed && isLightMode);
         insetsController.setAppearanceLightNavigationBars(isLightMode);
     }
 }

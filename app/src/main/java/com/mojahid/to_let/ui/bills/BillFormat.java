@@ -102,8 +102,7 @@ final class BillFormat {
             pill.setColor(ContextCompat.getColor(ctx, R.color.bg_surface_subtle));
             text = R.color.text_muted;
         } else {
-            pill.setColor(ContextCompat.getColor(ctx, R.color.bg_surface));
-            pill.setStroke(UiKit.dp(ctx, 1), ContextCompat.getColor(ctx, R.color.border_default));
+            pill.setColor(ContextCompat.getColor(ctx, R.color.brand_primary_soft));
         }
         badge.setBackground(pill);
         badge.setTextColor(ContextCompat.getColor(ctx, text));

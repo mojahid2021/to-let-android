@@ -17,6 +17,8 @@ public interface AppNavigator extends AuthNavigator {
 
     void switchShellTab(int tabIndex);
 
+    void openExploreSearch();
+
     void openDrawerMenu();
 
     // Public discovery (website: Explore, Neighborhoods, static pages)
