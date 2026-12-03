@@ -34,6 +34,12 @@ public class FlatDto implements Serializable {
     @SerializedName("status")
     private String status;
 
+    @SerializedName("availableFrom")
+    private String availableFrom;
+
+    @SerializedName("currency")
+    private String currency;
+
     @SerializedName("images")
     private List<String> images;
 
@@ -81,6 +87,14 @@ public class FlatDto implements Serializable {
 
     public boolean isAvailable() {
         return "AVAILABLE".equalsIgnoreCase(status);
+    }
+
+    public String getAvailableFrom() {
+        return availableFrom;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 
     public List<String> getImages() {

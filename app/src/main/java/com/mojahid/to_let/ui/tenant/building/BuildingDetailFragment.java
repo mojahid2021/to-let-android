@@ -2,14 +2,21 @@ package com.mojahid.to_let.ui.tenant.building;
 
 import android.content.Context;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
+import android.util.TypedValue;
+import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
+import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -244,21 +251,74 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         if (prop == null) return;
 
         photoAdapter.setImageKeys(prop.getImages());
+        flatAdapter.setFallbackImages(prop.getImages());
         updatePhotoCounter(binding.pagerPhotos.getCurrentItem());
 
         binding.tvBuildingTitle.setText(prop.getTitle());
-        String addr = prop.getAddress() != null ? prop.getAddress() : "";
-        String city = prop.getCity() != null ? prop.getCity() : "";
-        String fullAddress = city.isEmpty() ? addr : (addr.isEmpty() ? city : addr + ", " + city);
+        String addr = prop.getAddress() != null ? prop.getAddress().trim() : "";
+        String area = prop.getArea() != null ? prop.getArea().trim() : "";
+        String city = prop.getCity() != null ? prop.getCity().trim() : "";
+        String district = prop.getDistrict() != null ? prop.getDistrict().trim() : "";
+        String division = prop.getDivision() != null ? prop.getDivision().trim() : "";
+        String postal = prop.getPostalCode() != null ? prop.getPostalCode().trim() : "";
+        String fullAddress = joinNonEmpty(", ", addr, area, city);
         binding.tvBuildingAddress.setText(fullAddress);
 
+        if (prop.getMinRent() != null && prop.getMinRent() > 0 && binding.layoutStartingPrice.getVisibility() != View.VISIBLE) {
+            String formattedRent = DateTimeUtils.formatCurrencyBdt(prop.getMinRent());
+            binding.layoutStartingPrice.setVisibility(View.VISIBLE);
+            binding.tvStartingPrice.setText(formattedRent);
+        }
+
+        // Specs chips
+        binding.tvTypePill.setText(formatPropertyType(prop.getPropertyType()));
+        binding.tvFloorsPill.setText(String.format(
+                Locale.getDefault(),
+                "%d %s",
+                prop.getTotalFloors(),
+                prop.getTotalFloors() == 1 ? "Floor" : "Floors"
+        ));
+
+        String furnishingLabel = formatEnumLabel(prop.getFurnishing());
+        if (!furnishingLabel.isEmpty()) {
+            binding.tvFurnishingPill.setVisibility(View.VISIBLE);
+            binding.tvFurnishingPill.setText(furnishingLabel);
+        } else {
+            binding.tvFurnishingPill.setVisibility(View.GONE);
+        }
+
+        String occupancyLabel = formatEnumLabel(prop.getOccupancyPreference());
+        if (!occupancyLabel.isEmpty()) {
+            binding.tvOccupancyPill.setVisibility(View.VISIBLE);
+            binding.tvOccupancyPill.setText(occupancyLabel);
+        } else {
+            binding.tvOccupancyPill.setVisibility(View.GONE);
+        }
+
+        // Landlord / Host Card
         String landlordName = prop.getLandlord() != null && !prop.getLandlord().getFullName().isEmpty()
                 ? prop.getLandlord().getFullName()
                 : "Verified host";
-        binding.tvLandlordPill.setText(landlordName);
-        binding.tvFloorsPill.setText(String.format(Locale.getDefault(), "%d Floors", prop.getTotalFloors()));
-        binding.tvTypePill.setText("HOUSE".equalsIgnoreCase(prop.getPropertyType()) ? "House" : "Apartment");
+        String initials = prop.getLandlord() != null
+                ? prop.getLandlord().getInitials()
+                : "V";
+        binding.tvLandlordInitials.setText(initials);
+        binding.tvLandlordName.setText(getString(R.string.detail_hosted_by, landlordName));
+        if (prop.isRequireVerifiedTenant()) {
+            binding.tvLandlordSubtitle.setText(String.format(
+                    Locale.getDefault(),
+                    "%s · %s",
+                    getString(R.string.detail_host_role),
+                    getString(R.string.detail_verified_tenant_note)
+            ));
+        } else {
+            binding.tvLandlordSubtitle.setText(R.string.detail_host_role);
+        }
 
+        boolean own = viewModel.isOwnBuilding(prop);
+        binding.btnMessageLandlord.setVisibility(own ? View.GONE : View.VISIBLE);
+
+        // About / Description + optional media links
         if (prop.getDescription() != null && !prop.getDescription().trim().isEmpty()) {
             binding.tvDetailsHeading.setVisibility(View.VISIBLE);
             binding.tvDescription.setVisibility(View.VISIBLE);
@@ -268,29 +328,257 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
             binding.tvDescription.setVisibility(View.GONE);
         }
 
-        if (prop.hasCoordinates()) {
-            binding.layoutLocationSection.setVisibility(View.VISIBLE);
-            GeoPoint point = new GeoPoint(prop.getLatitude(), prop.getLongitude());
-            binding.detailMapView.getOverlays().clear();
-            Marker marker = new Marker(binding.detailMapView);
-            marker.setPosition(point);
-            marker.setTitle(prop.getTitle());
-            marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
-            binding.detailMapView.getOverlays().add(marker);
-            binding.detailMapView.getController().setCenter(point);
-            binding.detailMapView.invalidate();
+        boolean hasVideo = prop.getVideoUrl() != null && !prop.getVideoUrl().trim().isEmpty();
+        boolean hasTour = prop.getVirtualTourUrl() != null && !prop.getVirtualTourUrl().trim().isEmpty();
+        binding.layoutMediaLinks.setVisibility(hasVideo || hasTour ? View.VISIBLE : View.GONE);
+        binding.btnWatchVideo.setVisibility(hasVideo ? View.VISIBLE : View.GONE);
+        binding.btnVirtualTour.setVisibility(hasTour ? View.VISIBLE : View.GONE);
+        if (hasVideo) {
+            binding.btnWatchVideo.setOnClickListener(v -> openExternalUrl(prop.getVideoUrl()));
+        }
+        if (hasTour) {
+            binding.btnVirtualTour.setOnClickListener(v -> openExternalUrl(prop.getVirtualTourUrl()));
+        }
 
-            if (binding.tvMapPricePill.getText().length() == 0) {
-                binding.tvMapPricePill.setText(fullAddress);
-                binding.tvMapPriceSuffix.setVisibility(View.GONE);
+        // Amenities
+        List<String> amenities = prop.getAmenities();
+        if (!amenities.isEmpty()) {
+            binding.layoutAmenitiesSection.setVisibility(View.VISIBLE);
+            populateWrappedChips(binding.slotAmenities, amenities, R.drawable.bg_detail_spec_chip, R.color.text_primary);
+        } else {
+            binding.layoutAmenitiesSection.setVisibility(View.GONE);
+        }
+
+        // Utilities included
+        List<String> utilities = prop.getUtilitiesIncluded();
+        if (!utilities.isEmpty()) {
+            binding.layoutUtilitiesSection.setVisibility(View.VISIBLE);
+            populateWrappedChips(binding.slotUtilities, utilities, R.drawable.bg_pill_mint, R.color.status_success_dark);
+        } else {
+            binding.layoutUtilitiesSection.setVisibility(View.GONE);
+        }
+
+        // Policies & rental terms
+        bindPoliciesSection(prop, furnishingLabel, occupancyLabel);
+
+        // Location section (address card + optional map)
+        String regionLine = joinNonEmpty(" · ", area, city, district, division, postal);
+        boolean hasAddress = !addr.isEmpty() || !regionLine.isEmpty();
+        if (hasAddress || prop.hasCoordinates()) {
+            binding.layoutLocationSection.setVisibility(View.VISIBLE);
+            if (hasAddress) {
+                binding.cardAddressSummary.setVisibility(View.VISIBLE);
+                binding.tvLocationStreet.setText(!addr.isEmpty() ? addr : regionLine);
+                if (!addr.isEmpty() && !regionLine.isEmpty()) {
+                    binding.tvLocationRegion.setVisibility(View.VISIBLE);
+                    binding.tvLocationRegion.setText(regionLine);
+                } else {
+                    binding.tvLocationRegion.setVisibility(View.GONE);
+                }
+            } else {
+                binding.cardAddressSummary.setVisibility(View.GONE);
+            }
+
+            if (prop.hasCoordinates()) {
+                binding.cardDetailMap.setVisibility(View.VISIBLE);
+                GeoPoint point = new GeoPoint(prop.getLatitude(), prop.getLongitude());
+                binding.detailMapView.getOverlays().clear();
+                Marker marker = new Marker(binding.detailMapView);
+                marker.setPosition(point);
+                marker.setTitle(prop.getTitle());
+                marker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+                binding.detailMapView.getOverlays().add(marker);
+                binding.detailMapView.getController().setCenter(point);
+                binding.detailMapView.invalidate();
+
+                if (binding.tvMapPricePill.getText().length() == 0) {
+                    binding.tvMapPricePill.setText(fullAddress);
+                    binding.tvMapPriceSuffix.setVisibility(View.GONE);
+                }
+            } else {
+                binding.cardDetailMap.setVisibility(View.GONE);
             }
         } else {
             binding.layoutLocationSection.setVisibility(View.GONE);
         }
 
-        boolean own = viewModel.isOwnBuilding(prop);
-        binding.btnMessageLandlord.setVisibility(own ? View.GONE : View.VISIBLE);
         refreshPrimaryCta();
+    }
+
+    private void bindPoliciesSection(
+            @NonNull PropertyDto prop,
+            @NonNull String furnishingLabel,
+            @NonNull String occupancyLabel
+    ) {
+        binding.slotPolicies.removeAllViews();
+        List<String[]> rows = new ArrayList<>();
+        if (!furnishingLabel.isEmpty()) {
+            rows.add(new String[]{"Furnishing", furnishingLabel});
+        }
+        if (prop.getPetsAllowed() != null) {
+            rows.add(new String[]{"Pets", Boolean.TRUE.equals(prop.getPetsAllowed()) ? "Allowed" : "Not allowed"});
+        }
+        if (!occupancyLabel.isEmpty()) {
+            rows.add(new String[]{"Occupancy preference", occupancyLabel});
+        }
+        if (prop.getRentDueDay() != null && prop.getRentDueDay() > 0) {
+            rows.add(new String[]{"Rent due day", String.format(Locale.getDefault(), "Day %d of month", prop.getRentDueDay())});
+        }
+        if (prop.getGraceDays() != null && prop.getGraceDays() > 0) {
+            rows.add(new String[]{"Grace period", String.format(Locale.getDefault(), "%d days", prop.getGraceDays())});
+        }
+        if (prop.getLateFeeAmount() != null && prop.getLateFeeAmount() > 0) {
+            rows.add(new String[]{"Late fee", DateTimeUtils.formatCurrencyBdt(prop.getLateFeeAmount())});
+        }
+        if (prop.isRequireVerifiedTenant()) {
+            rows.add(new String[]{"Verification", "Verified tenant ID required"});
+        }
+
+        if (rows.isEmpty()) {
+            binding.layoutPoliciesSection.setVisibility(View.GONE);
+            return;
+        }
+        binding.layoutPoliciesSection.setVisibility(View.VISIBLE);
+        Context ctx = requireContext();
+        for (int i = 0; i < rows.size(); i++) {
+            String[] pair = rows.get(i);
+            LinearLayout row = new LinearLayout(ctx);
+            row.setOrientation(LinearLayout.HORIZONTAL);
+            row.setGravity(Gravity.CENTER_VERTICAL);
+            int padV = dp(11);
+            row.setPadding(0, padV, 0, padV);
+
+            TextView tvKey = new TextView(ctx);
+            LinearLayout.LayoutParams keyLp = new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f);
+            tvKey.setLayoutParams(keyLp);
+            tvKey.setText(pair[0]);
+            tvKey.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            tvKey.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary));
+            tvKey.setTypeface(ResourcesCompat.getFont(ctx, R.font.archivo));
+
+            TextView tvVal = new TextView(ctx);
+            tvVal.setText(pair[1]);
+            tvVal.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+            tvVal.setTextColor(ContextCompat.getColor(ctx, R.color.text_primary));
+            tvVal.setTypeface(ResourcesCompat.getFont(ctx, R.font.archivo_bold));
+
+            row.addView(tvKey);
+            row.addView(tvVal);
+            binding.slotPolicies.addView(row);
+
+            if (i < rows.size() - 1) {
+                View divider = new View(ctx);
+                divider.setLayoutParams(new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(1)));
+                divider.setBackgroundColor(ContextCompat.getColor(ctx, R.color.border_subtle));
+                binding.slotPolicies.addView(divider);
+            }
+        }
+    }
+
+    private void populateWrappedChips(
+            @NonNull LinearLayout container,
+            @NonNull List<String> rawItems,
+            int bgRes,
+            int textColorRes
+    ) {
+        container.removeAllViews();
+        Context ctx = requireContext();
+        int maxWidth = Math.max(dp(240), getResources().getDisplayMetrics().widthPixels - dp(40));
+        int gap = dp(8);
+        LinearLayout currentRow = new LinearLayout(ctx);
+        currentRow.setOrientation(LinearLayout.HORIZONTAL);
+        container.addView(currentRow);
+        int currentWidth = 0;
+
+        for (String raw : rawItems) {
+            String label = formatEnumLabel(raw);
+            if (label.isEmpty()) continue;
+
+            TextView chip = new TextView(ctx);
+            chip.setText(label);
+            chip.setBackgroundResource(bgRes);
+            chip.setTextColor(ContextCompat.getColor(ctx, textColorRes));
+            chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+            chip.setTypeface(ResourcesCompat.getFont(ctx, R.font.archivo_bold));
+            chip.setPadding(dp(12), dp(7), dp(12), dp(7));
+            chip.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED);
+            int chipWidth = chip.getMeasuredWidth();
+
+            if (currentWidth > 0 && currentWidth + gap + chipWidth > maxWidth) {
+                currentRow = new LinearLayout(ctx);
+                currentRow.setOrientation(LinearLayout.HORIZONTAL);
+                LinearLayout.LayoutParams rowLp = new LinearLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.WRAP_CONTENT
+                );
+                rowLp.topMargin = gap;
+                currentRow.setLayoutParams(rowLp);
+                container.addView(currentRow);
+                currentWidth = 0;
+            }
+
+            LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT,
+                    ViewGroup.LayoutParams.WRAP_CONTENT
+            );
+            if (currentWidth > 0) {
+                lp.leftMargin = gap;
+                currentWidth += gap;
+            }
+            chip.setLayoutParams(lp);
+            currentRow.addView(chip);
+            currentWidth += chipWidth;
+        }
+    }
+
+    private void openExternalUrl(@Nullable String url) {
+        if (url == null || url.trim().isEmpty()) return;
+        try {
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url.trim()));
+            startActivity(intent);
+        } catch (Exception ignored) {
+        }
+    }
+
+    @NonNull
+    private static String formatPropertyType(@Nullable String type) {
+        if (type == null || type.trim().isEmpty()) return "Apartment";
+        if ("HOUSE".equalsIgnoreCase(type)) return "House";
+        if ("APARTMENT".equalsIgnoreCase(type)) return "Apartment";
+        if ("PENTHOUSE".equalsIgnoreCase(type)) return "Penthouse";
+        if ("STUDIO".equalsIgnoreCase(type)) return "Studio";
+        return formatEnumLabel(type);
+    }
+
+    @NonNull
+    private static String formatEnumLabel(@Nullable String value) {
+        if (value == null || value.trim().isEmpty()) return "";
+        String[] parts = value.trim().replace('-', '_').split("_");
+        StringBuilder sb = new StringBuilder();
+        for (String part : parts) {
+            if (part.isEmpty()) continue;
+            if (sb.length() > 0) sb.append(' ');
+            sb.append(Character.toUpperCase(part.charAt(0)));
+            if (part.length() > 1) {
+                sb.append(part.substring(1).toLowerCase(Locale.getDefault()));
+            }
+        }
+        return sb.toString();
+    }
+
+    @NonNull
+    private static String joinNonEmpty(@NonNull String separator, @NonNull String... values) {
+        List<String> nonEmpty = new ArrayList<>();
+        for (String v : values) {
+            if (v != null && !v.trim().isEmpty()) {
+                nonEmpty.add(v.trim());
+            }
+        }
+        return TextUtils.join(separator, nonEmpty);
+    }
+
+    private int dp(int dp) {
+        return Math.round(dp * getResources().getDisplayMetrics().density);
     }
 
     private void bindFlats(@NonNull List<FlatDto> flats) {
@@ -306,6 +594,10 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         }
         if (representative == null && !flats.isEmpty()) {
             representative = flats.get(0);
+        }
+        PropertyDto prop = viewModel.getProperty().getValue();
+        if (minRent == Double.MAX_VALUE && prop != null && prop.getMinRent() != null && prop.getMinRent() > 0) {
+            minRent = prop.getMinRent();
         }
 
         if (minRent < Double.MAX_VALUE) {
@@ -358,6 +650,13 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
                 ? getString(R.string.building_available_count, available)
                 : getString(R.string.building_fully_rented);
         binding.tvAvailableCount.setText(availLabel);
+        binding.tvAvailableCount.setBackgroundResource(
+                available > 0 ? R.drawable.bg_pill_mint : R.drawable.bg_pill_grey
+        );
+        binding.tvAvailableCount.setTextColor(ContextCompat.getColor(
+                requireContext(),
+                available > 0 ? R.color.status_success_dark : R.color.text_secondary
+        ));
         if (total > 0) {
             binding.tvHeaderAvailPill.setVisibility(View.VISIBLE);
             binding.tvHeaderAvailPill.setText(availLabel);

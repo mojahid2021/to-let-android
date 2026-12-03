@@ -12,8 +12,8 @@ android {
         applicationId = "com.mojahid.to_let"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 2
+        versionName = "1.1"
 
         buildConfigField("String", "BASE_URL", "\"http://192.168.0.249:3000/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

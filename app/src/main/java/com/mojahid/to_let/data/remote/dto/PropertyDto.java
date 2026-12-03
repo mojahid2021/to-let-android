@@ -28,6 +28,18 @@ public class PropertyDto implements Serializable {
     @SerializedName("city")
     private String city;
 
+    @SerializedName("division")
+    private String division;
+
+    @SerializedName("district")
+    private String district;
+
+    @SerializedName("area")
+    private String area;
+
+    @SerializedName("postalCode")
+    private String postalCode;
+
     @SerializedName("latitude")
     private Double latitude;
 
@@ -45,6 +57,45 @@ public class PropertyDto implements Serializable {
 
     @SerializedName("status")
     private String status;
+
+    @SerializedName("amenities")
+    private List<String> amenities;
+
+    @SerializedName("furnishing")
+    private String furnishing;
+
+    @SerializedName("petsAllowed")
+    private Boolean petsAllowed;
+
+    @SerializedName("occupancyPreference")
+    private String occupancyPreference;
+
+    @SerializedName("utilitiesIncluded")
+    private List<String> utilitiesIncluded;
+
+    @SerializedName("videoUrl")
+    private String videoUrl;
+
+    @SerializedName("virtualTourUrl")
+    private String virtualTourUrl;
+
+    @SerializedName("minRent")
+    private Double minRent;
+
+    @SerializedName("rentDueDay")
+    private Integer rentDueDay;
+
+    @SerializedName("graceDays")
+    private Integer graceDays;
+
+    @SerializedName("lateFeeAmount")
+    private Double lateFeeAmount;
+
+    @SerializedName("requireVerifiedTenant")
+    private boolean requireVerifiedTenant;
+
+    @SerializedName("currency")
+    private String currency;
 
     @SerializedName("createdAt")
     private String createdAt;
@@ -89,6 +140,22 @@ public class PropertyDto implements Serializable {
         return city;
     }
 
+    public String getDivision() {
+        return division;
+    }
+
+    public String getDistrict() {
+        return district;
+    }
+
+    public String getArea() {
+        return area;
+    }
+
+    public String getPostalCode() {
+        return postalCode;
+    }
+
     public Double getLatitude() {
         return latitude;
     }
@@ -115,6 +182,58 @@ public class PropertyDto implements Serializable {
 
     public String getStatus() {
         return status;
+    }
+
+    public List<String> getAmenities() {
+        return amenities != null ? amenities : Collections.emptyList();
+    }
+
+    public String getFurnishing() {
+        return furnishing;
+    }
+
+    public Boolean getPetsAllowed() {
+        return petsAllowed;
+    }
+
+    public String getOccupancyPreference() {
+        return occupancyPreference;
+    }
+
+    public List<String> getUtilitiesIncluded() {
+        return utilitiesIncluded != null ? utilitiesIncluded : Collections.emptyList();
+    }
+
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    public String getVirtualTourUrl() {
+        return virtualTourUrl;
+    }
+
+    public Double getMinRent() {
+        return minRent;
+    }
+
+    public Integer getRentDueDay() {
+        return rentDueDay;
+    }
+
+    public Integer getGraceDays() {
+        return graceDays;
+    }
+
+    public Double getLateFeeAmount() {
+        return lateFeeAmount;
+    }
+
+    public boolean isRequireVerifiedTenant() {
+        return requireVerifiedTenant;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 
     public String getCreatedAt() {

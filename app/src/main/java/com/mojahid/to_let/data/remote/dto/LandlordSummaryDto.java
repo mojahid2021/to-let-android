@@ -33,4 +33,13 @@ public class LandlordSummaryDto implements Serializable {
         if (last.isEmpty()) return first;
         return first + " " + last;
     }
+
+    public String getInitials() {
+        String first = firstName != null ? firstName.trim() : "";
+        String last = lastName != null ? lastName.trim() : "";
+        StringBuilder sb = new StringBuilder();
+        if (!first.isEmpty()) sb.append(Character.toUpperCase(first.charAt(0)));
+        if (!last.isEmpty()) sb.append(Character.toUpperCase(last.charAt(0)));
+        return sb.length() > 0 ? sb.toString() : "L";
+    }
 }

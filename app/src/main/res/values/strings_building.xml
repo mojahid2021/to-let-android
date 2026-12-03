@@ -16,4 +16,15 @@
     <string name="detail_starting_from">Starting from</string>
     <string name="detail_share_cd">Share property</string>
     <string name="detail_share_chooser">Share via</string>
+    <string name="detail_hosted_by">Hosted by %1$s</string>
+    <string name="detail_host_role">Property owner</string>
+    <string name="detail_message_short">Message</string>
+    <string name="detail_about_building">About this property</string>
+    <string name="detail_section_amenities">Amenities</string>
+    <string name="detail_section_utilities">Utilities included</string>
+    <string name="detail_section_policies">Policies &amp; rental terms</string>
+    <string name="detail_verified_tenant_note">Verified tenant ID required</string>
+    <string name="detail_watch_video">Watch video tour</string>
+    <string name="detail_virtual_tour">Open virtual tour</string>
+    <string name="detail_open_in_maps">View address</string>
 </resources>
