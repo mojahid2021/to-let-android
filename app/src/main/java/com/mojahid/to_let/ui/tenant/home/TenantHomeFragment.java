@@ -3,18 +3,11 @@ package com.mojahid.to_let.ui.tenant.home;
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.content.res.ColorStateList;
 import android.os.Bundle;
-import android.os.Handler;
-import android.os.Looper;
-import android.text.Editable;
-import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.inputmethod.EditorInfo;
-import android.view.inputmethod.InputMethodManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.TextView;
@@ -26,7 +19,7 @@ import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.LifecycleOwner;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions;
@@ -34,7 +27,6 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.UserDto;
 import com.mojahid.to_let.databinding.FragmentTenantHomeBinding;
-import com.mojahid.to_let.databinding.ItemHomeCategoryChipBinding;
 import com.mojahid.to_let.databinding.ItemHomeNeighborhoodBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.PageHeaderView;
@@ -43,14 +35,13 @@ import com.mojahid.to_let.ui.neighborhoods.NeighborhoodData;
 import com.mojahid.to_let.ui.tenant.search.SearchFiltersBottomSheet;
 import com.mojahid.to_let.util.DateTimeUtils;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 
-/** Modern public home: minimal header, live search & filter sheet, category pills, listings, neighborhoods, and landlord CTA. */
+/** Modern public home: minimal header with live search & filter sheet, category pills, listings, neighborhoods, and landlord CTA. */
 public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdapter.Listener {
-
-    private static final long SEARCH_DEBOUNCE_MS = 350L;
 
     private static final String[] CATEGORIES = {
             TenantHomeViewModel.CATEGORY_ALL,
@@ -92,11 +83,6 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     private TenantHomeViewModel viewModel;
     private FeaturedPropertyAdapter adapter;
     private AppNavigator navigator;
-    private final ItemHomeCategoryChipBinding[] categoryChips = new ItemHomeCategoryChipBinding[CATEGORIES.length];
-    private final Handler searchHandler = new Handler(Looper.getMainLooper());
-    @Nullable
-    private Runnable pendingSearchRunnable;
-    private boolean suppressSearchWatcher = false;
     @Nullable
     private ObjectAnimator skeletonPulse;
 
@@ -118,7 +104,7 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
         viewModel = new ViewModelProvider(this).get(TenantHomeViewModel.class);
 
         adapter = new FeaturedPropertyAdapter(this);
-        binding.rvFeaturedProperties.setLayoutManager(new LinearLayoutManager(requireContext()));
+        binding.rvFeaturedProperties.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         binding.rvFeaturedProperties.setAdapter(adapter);
 
         binding.swipeRefresh.setColorSchemeResources(R.color.brand_primary, R.color.cta_mint);
@@ -158,63 +144,34 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     }
 
     private void setupSearchAndFilters() {
+        binding.pageHeader.enableSearch(getString(R.string.home_search_pill), new PageHeaderView.OnSearchListener() {
+            @Override
+            public void onSearchQueryChanged(@NonNull String query) {
+                if (!isAdded() || binding == null) return;
+                viewModel.setSearchQuery(query);
+            }
+
+            @Override
+            public void onSearchSubmitted(@NonNull String query) {
+                if (!isAdded() || binding == null) return;
+                viewModel.setSearchQuery(query);
+            }
+
+            @Override
+            public void onFilterClicked() {
+                if (!isAdded() || binding == null) return;
+                openFilterSheet();
+            }
+        });
+
         String existingQuery = viewModel.getSearchQuery();
         if (existingQuery != null && !existingQuery.isEmpty()) {
-            suppressSearchWatcher = true;
-            binding.etHomeSearch.setText(existingQuery);
-            binding.etHomeSearch.setSelection(existingQuery.length());
-            suppressSearchWatcher = false;
-            binding.btnClearSearch.setVisibility(View.VISIBLE);
+            binding.pageHeader.setSearchQuery(existingQuery);
         }
-
-        binding.etHomeSearch.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
-
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (suppressSearchWatcher || binding == null) return;
-                String text = s != null ? s.toString() : "";
-                binding.btnClearSearch.setVisibility(text.trim().isEmpty() ? View.GONE : View.VISIBLE);
-                cancelPendingSearch();
-                pendingSearchRunnable = () -> viewModel.setSearchQuery(text);
-                searchHandler.postDelayed(pendingSearchRunnable, SEARCH_DEBOUNCE_MS);
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
-        });
-
-        binding.etHomeSearch.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                cancelPendingSearch();
-                viewModel.setSearchQuery(v.getText() != null ? v.getText().toString() : null);
-                hideKeyboard(v);
-                v.clearFocus();
-                return true;
-            }
-            return false;
-        });
-
-        binding.btnClearSearch.setOnClickListener(v -> {
-            cancelPendingSearch();
-            suppressSearchWatcher = true;
-            binding.etHomeSearch.setText("");
-            suppressSearchWatcher = false;
-            binding.btnClearSearch.setVisibility(View.GONE);
-            viewModel.setSearchQuery(null);
-            hideKeyboard(binding.etHomeSearch);
-            binding.etHomeSearch.clearFocus();
-        });
-
-        UiKit.attachPressScale(binding.btnSearchFilter);
-        binding.btnSearchFilter.setOnClickListener(v -> openFilterSheet());
     }
 
     private void openFilterSheet() {
-        hideKeyboard(binding.etHomeSearch);
+        binding.pageHeader.clearSearchFocus();
         SearchFiltersBottomSheet sheet = SearchFiltersBottomSheet.newInstance(
                 selectedPropertyType(),
                 viewModel.getMaxRent(),
@@ -223,22 +180,6 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
         sheet.setOnApplyListener((propertyType, maxRent, bedrooms) ->
                 viewModel.applyFilters(propertyType, maxRent, bedrooms));
         sheet.show(getChildFragmentManager(), "home_search_filters");
-    }
-
-    private void cancelPendingSearch() {
-        if (pendingSearchRunnable != null) {
-            searchHandler.removeCallbacks(pendingSearchRunnable);
-            pendingSearchRunnable = null;
-        }
-    }
-
-    private void hideKeyboard(@NonNull View view) {
-        Context ctx = getContext();
-        if (ctx == null) return;
-        InputMethodManager imm = (InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
-        if (imm != null) {
-            imm.hideSoftInputFromWindow(view.getWindowToken(), 0);
-        }
     }
 
     private void bindHeader() {
@@ -253,42 +194,20 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     }
 
     private void bindCategories() {
-        LayoutInflater inflater = LayoutInflater.from(requireContext());
-        binding.chipGroupCategories.removeAllViews();
+        List<PageHeaderView.FilterChipItem> items = new ArrayList<>(CATEGORIES.length);
         for (int i = 0; i < CATEGORIES.length; i++) {
-            final String category = CATEGORIES[i];
-            ItemHomeCategoryChipBinding chipBinding = ItemHomeCategoryChipBinding.inflate(
-                    inflater, binding.chipGroupCategories, false);
-            chipBinding.ivCatIcon.setImageResource(CATEGORY_ICONS[i]);
-            chipBinding.tvCatLabel.setText(CATEGORY_LABELS[i]);
-            UiKit.attachPressScale(chipBinding.chipRoot);
-            chipBinding.chipRoot.setOnClickListener(v -> viewModel.selectCategory(category));
-            binding.chipGroupCategories.addView(chipBinding.getRoot());
-            categoryChips[i] = chipBinding;
+            items.add(new PageHeaderView.FilterChipItem(CATEGORIES[i], CATEGORY_LABELS[i], CATEGORY_ICONS[i]));
         }
-    }
-
-    private void updateCategoryChips(@Nullable String selected) {
-        Context ctx = requireContext();
-        int fgSelected = ContextCompat.getColor(ctx, R.color.home_chip_selected_fg);
-        int fgNormalText = ContextCompat.getColor(ctx, R.color.text_primary);
-        int fgNormalIcon = ContextCompat.getColor(ctx, R.color.text_secondary);
-
-        for (int i = 0; i < CATEGORIES.length; i++) {
-            ItemHomeCategoryChipBinding chip = categoryChips[i];
-            if (chip == null) continue;
-            boolean isSelected = CATEGORIES[i].equals(selected);
-            chip.chipRoot.setBackgroundResource(isSelected
-                    ? R.drawable.bg_home_cat_pill_selected
-                    : R.drawable.bg_home_cat_pill_normal);
-            chip.tvCatLabel.setTextColor(isSelected ? fgSelected : fgNormalText);
-            chip.ivCatIcon.setImageTintList(ColorStateList.valueOf(isSelected ? fgSelected : fgNormalIcon));
-        }
+        binding.pageHeader.setFilterChips(items, viewModel.getSelectedCategory().getValue(), key -> {
+            if (key != null) {
+                viewModel.selectCategory(key);
+            }
+        });
     }
 
     private void renderActiveFilterPills() {
         if (binding == null) return;
-        binding.viewFilterActiveDot.setVisibility(viewModel.hasSheetFilters() ? View.VISIBLE : View.GONE);
+        binding.pageHeader.setFilterActive(viewModel.hasSheetFilters());
 
         boolean hasActive = viewModel.hasActiveSearchOrFilters();
         binding.scrollActiveFilters.setVisibility(hasActive ? View.VISIBLE : View.GONE);
@@ -299,11 +218,7 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
         String query = viewModel.getSearchQuery();
         if (query != null) {
             binding.containerActiveFilters.addView(createRemovableFilterPill(ctx, query, () -> {
-                cancelPendingSearch();
-                suppressSearchWatcher = true;
-                binding.etHomeSearch.setText("");
-                suppressSearchWatcher = false;
-                binding.btnClearSearch.setVisibility(View.GONE);
+                binding.pageHeader.setSearchQuery(null);
                 viewModel.setSearchQuery(null);
             }));
         }
@@ -357,13 +272,8 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     }
 
     private void resetAllSearchAndFilters() {
-        cancelPendingSearch();
-        suppressSearchWatcher = true;
-        binding.etHomeSearch.setText("");
-        suppressSearchWatcher = false;
-        binding.btnClearSearch.setVisibility(View.GONE);
-        hideKeyboard(binding.etHomeSearch);
-        binding.etHomeSearch.clearFocus();
+        binding.pageHeader.setSearchQuery(null);
+        binding.pageHeader.clearSearchFocus();
         viewModel.clearSearchAndFilters();
     }
 
@@ -442,7 +352,7 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     private void observeViewModel() {
         LifecycleOwner owner = getViewLifecycleOwner();
         viewModel.getSelectedCategory().observe(owner, category -> {
-            updateCategoryChips(category);
+            binding.pageHeader.setSelectedFilterChip(category);
             renderContentStates();
         });
         viewModel.getFiltersRevision().observe(owner, rev -> renderActiveFilterPills());
@@ -566,19 +476,7 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
     }
 
     @Override
-    public void onBookmarkToggled(@NonNull PropertyDto property, int position) {
-        viewModel.toggleSavedProperty(property.getId());
-        adapter.notifyItemChanged(position);
-    }
-
-    @Override
-    public boolean isSaved(@NonNull String propertyId) {
-        return viewModel.isPropertySaved(propertyId);
-    }
-
-    @Override
     public void onDestroyView() {
-        cancelPendingSearch();
         if (skeletonPulse != null) {
             skeletonPulse.cancel();
             skeletonPulse = null;

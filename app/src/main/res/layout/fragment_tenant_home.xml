@@ -27,6 +27,7 @@
                 android:id="@+id/home_scroll"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
+                android:background="@color/bg_canvas"
                 android:clipToPadding="false"
                 android:descendantFocusability="beforeDescendants"
                 android:fillViewport="true"
@@ -39,112 +40,12 @@
                     android:orientation="vertical"
                     android:paddingBottom="28dp">
 
-                    <!-- Interactive Search Bar with Live Input, Clear & Filter Sheet -->
-                    <LinearLayout
-                        android:id="@+id/search_bar_container"
-                        android:layout_width="match_parent"
-                        android:layout_height="54dp"
-                        android:layout_marginStart="20dp"
-                        android:layout_marginTop="20dp"
-                        android:layout_marginEnd="20dp"
-                android:background="@drawable/bg_home_search_elevated"
-                android:elevation="3dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:paddingStart="16dp"
-                android:paddingEnd="7dp">
-
-                <ImageView
-                    android:layout_width="19dp"
-                    android:layout_height="19dp"
-                    android:contentDescription="@null"
-                    android:src="@drawable/ic_search"
-                    app:tint="@color/brand_primary" />
-
-                <EditText
-                    android:id="@+id/et_home_search"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="4dp"
-                    android:layout_weight="1"
-                    android:background="@null"
-                    android:fontFamily="@font/archivo"
-                    android:hint="@string/home_search_pill"
-                    android:imeOptions="actionSearch"
-                    android:importantForAutofill="no"
-                    android:inputType="textCapWords"
-                    android:maxLines="1"
-                    android:singleLine="true"
-                    android:textColor="@color/text_primary"
-                    android:textColorHint="@color/text_muted"
-                    android:textSize="14sp" />
-
-                <ImageButton
-                    android:id="@+id/btn_clear_search"
-                    android:layout_width="34dp"
-                    android:layout_height="34dp"
-                    android:layout_marginEnd="4dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="@string/home_search_clear_cd"
-                    android:padding="7dp"
-                    android:scaleType="centerInside"
-                    android:src="@drawable/ic_close"
-                    android:visibility="gone"
-                    app:tint="@color/text_muted" />
-
-                <FrameLayout
-                    android:id="@+id/btn_search_filter"
-                    android:layout_width="40dp"
-                    android:layout_height="40dp"
-                    android:background="@drawable/bg_home_filter_circle"
-                    android:clickable="true"
-                    android:contentDescription="@string/home_search_filter_cd"
-                    android:focusable="true">
-
-                    <ImageView
-                        android:layout_width="17dp"
-                        android:layout_height="17dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@null"
-                        android:src="@drawable/ic_filter"
-                        app:tint="@color/home_chip_selected_fg" />
-
-                    <View
-                        android:id="@+id/view_filter_active_dot"
-                        android:layout_width="9dp"
-                        android:layout_height="9dp"
-                        android:layout_gravity="top|end"
-                        android:layout_marginTop="4dp"
-                        android:layout_marginEnd="4dp"
-                        android:background="@drawable/bg_home_live_dot"
-                        android:visibility="gone" />
-                </FrameLayout>
-            </LinearLayout>
-
-            <!-- 3. Edge-to-Edge Category Filter Bar -->
-            <HorizontalScrollView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:clipToPadding="false"
-                android:paddingStart="20dp"
-                android:paddingEnd="12dp"
-                android:scrollbars="none">
-
-                <LinearLayout
-                    android:id="@+id/chip_group_categories"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal" />
-            </HorizontalScrollView>
-
             <!-- Active Search / Filter Pills (only shown when query or filters are active) -->
             <HorizontalScrollView
                 android:id="@+id/scroll_active_filters"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="16dp"
                 android:clipToPadding="false"
                 android:paddingStart="20dp"
                 android:paddingEnd="20dp"
@@ -163,7 +64,7 @@
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="18dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
                 android:paddingStart="20dp"
@@ -228,42 +129,72 @@
                 </LinearLayout>
             </LinearLayout>
 
-            <!-- Loading Skeleton Card -->
+            <!-- 2-Column Loading Skeleton Grid -->
             <LinearLayout
                 android:id="@+id/layout_home_skeleton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="14dp"
-                android:layout_marginEnd="20dp"
+                android:layout_marginStart="14dp"
+                android:layout_marginTop="10dp"
+                android:layout_marginEnd="14dp"
                 android:layout_marginBottom="16dp"
-                android:background="@drawable/bg_home_property_card"
-                android:orientation="vertical"
-                android:padding="14dp"
+                android:baselineAligned="false"
+                android:orientation="horizontal"
                 android:visibility="gone">
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="180dp"
-                    android:background="@drawable/bg_home_skeleton_block" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_search_property_card"
+                    android:orientation="vertical"
+                    android:padding="7dp">
 
-                <View
-                    android:layout_width="200dp"
-                    android:layout_height="16dp"
-                    android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_home_skeleton_block" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="136dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
 
-                <View
-                    android:layout_width="140dp"
-                    android:layout_height="12dp"
-                    android:layout_marginTop="8dp"
-                    android:background="@drawable/bg_home_skeleton_block" />
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
 
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="26dp"
-                    android:layout_marginTop="14dp"
-                    android:background="@drawable/bg_home_skeleton_block" />
+                    <View
+                        android:layout_width="90dp"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_search_property_card"
+                    android:orientation="vertical"
+                    android:padding="7dp">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="136dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="10dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
+
+                    <View
+                        android:layout_width="90dp"
+                        android:layout_height="14dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_home_skeleton_block" />
+                </LinearLayout>
             </LinearLayout>
 
             <!-- Retryable Error Banner -->
@@ -379,11 +310,11 @@
                 android:id="@+id/rv_featured_properties"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="8dp"
                 android:clipToPadding="false"
                 android:nestedScrollingEnabled="false"
-                android:paddingStart="20dp"
-                android:paddingEnd="20dp" />
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp" />
 
             <!-- 5. Visual Neighborhoods Carousel -->
             <LinearLayout

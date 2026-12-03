@@ -1,14 +1,21 @@
 package com.mojahid.to_let.ui.tenant.search;
 
-import com.mojahid.to_let.ui.common.UiKit;
 import android.content.Context;
+import android.graphics.Typeface;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.text.Editable;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
 import android.text.TextWatcher;
+import android.text.style.ForegroundColorSpan;
+import android.text.style.StyleSpan;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
+import android.view.inputmethod.InputMethodManager;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -17,7 +24,7 @@ import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mojahid.to_let.R;
@@ -28,6 +35,7 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentSearchResultsBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.PageHeaderView;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.ui.shell.MainShellFragment;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
@@ -36,7 +44,6 @@ import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.util.GeoPoint;
 import org.osmdroid.views.overlay.Marker;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -48,14 +55,20 @@ public class SearchResultsFragment extends Fragment {
     private static final String ARG_MIN_RENT = "arg_min_rent";
     private static final String ARG_MAX_RENT = "arg_max_rent";
     private static final String ARG_BEDROOMS = "arg_bedrooms";
+    private static final long SEARCH_DEBOUNCE_MS = 350L;
 
     private FragmentSearchResultsBinding binding;
     private SearchResultsViewModel viewModel;
     private SessionManager sessionManager;
     private AppNavigator navigator;
     private SearchPropertyAdapter adapter;
+    private GridLayoutManager gridLayoutManager;
     private boolean isMapMode = false;
-    private boolean suppressCityWatcher = false;
+    private boolean isGridLayout = true;
+    private boolean suppressSearchWatcher = false;
+    private final Handler searchHandler = new Handler(Looper.getMainLooper());
+    @Nullable
+    private Runnable pendingSearchRunnable;
     @Nullable
     private PropertyDto selectedMapProperty;
 
@@ -118,14 +131,9 @@ public class SearchResultsFragment extends Fragment {
         setupListeners();
         observeViewModel();
 
-        suppressCityWatcher = true;
-        binding.etCityQuery.setText(viewModel.getCity() != null ? viewModel.getCity() : "");
-        suppressCityWatcher = false;
-        binding.btnClearCity.setVisibility(
-                binding.etCityQuery.getText().length() > 0 ? View.VISIBLE : View.GONE
-        );
-
+        setSearchQueryText(viewModel.getCity());
         renderActiveFilterChips();
+        renderResultSummary();
         viewModel.searchFirstPage();
     }
 
@@ -142,13 +150,13 @@ public class SearchResultsFragment extends Fragment {
                 navigator.openBuildingDetail(property.getId());
             }
         });
-        LinearLayoutManager lm = new LinearLayoutManager(requireContext());
-        binding.rvSearchResults.setLayoutManager(lm);
+        gridLayoutManager = new GridLayoutManager(requireContext(), isGridLayout ? 2 : 1);
+        binding.rvSearchResults.setLayoutManager(gridLayoutManager);
         binding.rvSearchResults.setAdapter(adapter);
         binding.rvSearchResults.addOnScrollListener(new RecyclerView.OnScrollListener() {
             @Override
             public void onScrolled(@NonNull RecyclerView recyclerView, int dx, int dy) {
-                if (dy > 0 && lm.findLastVisibleItemPosition() >= adapter.getItemCount() - 3) {
+                if (dy > 0 && gridLayoutManager.findLastVisibleItemPosition() >= adapter.getItemCount() - 3) {
                     viewModel.loadNextPageIfAvailable();
                 }
             }
@@ -157,6 +165,8 @@ public class SearchResultsFragment extends Fragment {
 
     private void setupListeners() {
         bindHeader();
+        UiKit.attachPressScale(binding.btnFilter);
+
         binding.btnMapBack.setOnClickListener(v -> {
             if (getParentFragment() instanceof MainShellFragment) {
                 setMapMode(false);
@@ -168,42 +178,15 @@ public class SearchResultsFragment extends Fragment {
 
         binding.swipeRefresh.setColorSchemeResources(R.color.brand_primary);
         binding.swipeRefresh.setOnRefreshListener(() -> viewModel.searchFirstPage());
-        bindCategoryChips();
 
-        binding.etCityQuery.addTextChangedListener(new TextWatcher() {
-            @Override
-            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
-            }
+        setupSearchInput();
 
-            @Override
-            public void onTextChanged(CharSequence s, int start, int before, int count) {
-                if (suppressCityWatcher) return;
-                binding.btnClearCity.setVisibility(s.length() > 0 ? View.VISIBLE : View.GONE);
-            }
-
-            @Override
-            public void afterTextChanged(Editable s) {
-            }
+        binding.btnFilter.setOnClickListener(v -> {
+            clearSearchFocus();
+            openFilterSheet();
         });
 
-        binding.etCityQuery.setOnEditorActionListener((v, actionId, event) -> {
-            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
-                viewModel.setCity(binding.etCityQuery.getText().toString());
-                viewModel.searchFirstPage();
-                return true;
-            }
-            return false;
-        });
-
-        binding.btnClearCity.setOnClickListener(v -> {
-            binding.etCityQuery.setText("");
-            viewModel.setCity(null);
-            viewModel.searchFirstPage();
-        });
-
-        binding.btnOpenFilters.setOnClickListener(v -> openFilterSheet());
-
-        binding.btnModeList.setOnClickListener(v -> setMapMode(false));
+        binding.btnToggleLayout.setOnClickListener(v -> toggleGridListLayout());
         binding.btnModeMap.setOnClickListener(v -> setMapMode(true));
         binding.btnOverlayList.setOnClickListener(v -> setMapMode(false));
         binding.btnOverlayMap.setOnClickListener(v -> setMapMode(true));
@@ -222,16 +205,116 @@ public class SearchResultsFragment extends Fragment {
 
         binding.btnClearFilters.setOnClickListener(v -> {
             viewModel.clearAllFilters();
-            suppressCityWatcher = true;
-            binding.etCityQuery.setText("");
-            suppressCityWatcher = false;
-            binding.btnClearCity.setVisibility(View.GONE);
+            setSearchQueryText(null);
+            if (!(getParentFragment() instanceof MainShellFragment)) {
+                bindHeader();
+            }
             renderActiveFilterChips();
+            renderResultSummary();
             viewModel.searchFirstPage();
         });
 
         binding.btnTryDhaka.setOnClickListener(v -> retryWithCity("Dhaka"));
         binding.btnTryChattogram.setOnClickListener(v -> retryWithCity("Chattogram"));
+    }
+
+    private void setupSearchInput() {
+        binding.etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (suppressSearchWatcher || binding == null) return;
+                String text = s != null ? s.toString() : "";
+                binding.btnClearSearch.setVisibility(text.trim().isEmpty() ? View.GONE : View.VISIBLE);
+                cancelPendingSearch();
+                pendingSearchRunnable = () -> applySearchQuery(text);
+                searchHandler.postDelayed(pendingSearchRunnable, SEARCH_DEBOUNCE_MS);
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        binding.etSearch.setOnEditorActionListener((v, actionId, event) -> {
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                submitCurrentSearch();
+                return true;
+            }
+            return false;
+        });
+
+        binding.btnSearchSubmit.setOnClickListener(v -> submitCurrentSearch());
+
+        binding.btnClearSearch.setOnClickListener(v -> {
+            setSearchQueryText(null);
+            clearSearchFocus();
+            applySearchQuery("");
+        });
+    }
+
+    private void submitCurrentSearch() {
+        if (!isAdded() || binding == null) return;
+        cancelPendingSearch();
+        String text = binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : "";
+        clearSearchFocus();
+        applySearchQuery(text);
+    }
+
+    private void applySearchQuery(@NonNull String query) {
+        if (!isAdded() || binding == null) return;
+        String normalized = query.trim().isEmpty() ? null : query.trim();
+        if (!Objects.equals(normalized, viewModel.getCity())) {
+            viewModel.setCity(normalized);
+            if (!(getParentFragment() instanceof MainShellFragment)) {
+                bindHeader();
+            }
+            renderResultSummary();
+            viewModel.searchFirstPage();
+        }
+    }
+
+    private void setSearchQueryText(@Nullable String query) {
+        cancelPendingSearch();
+        if (binding == null) return;
+        String text = query != null ? query : "";
+        suppressSearchWatcher = true;
+        binding.etSearch.setText(text);
+        if (!text.isEmpty()) {
+            binding.etSearch.setSelection(text.length());
+        }
+        suppressSearchWatcher = false;
+        binding.btnClearSearch.setVisibility(text.trim().isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private void clearSearchFocus() {
+        if (binding == null) return;
+        Context ctx = getContext();
+        if (ctx != null) {
+            InputMethodManager imm = (InputMethodManager) ctx.getSystemService(Context.INPUT_METHOD_SERVICE);
+            if (imm != null) {
+                imm.hideSoftInputFromWindow(binding.etSearch.getWindowToken(), 0);
+            }
+        }
+        binding.etSearch.clearFocus();
+    }
+
+    private void cancelPendingSearch() {
+        if (pendingSearchRunnable != null) {
+            searchHandler.removeCallbacks(pendingSearchRunnable);
+            pendingSearchRunnable = null;
+        }
+    }
+
+    private void toggleGridListLayout() {
+        isGridLayout = !isGridLayout;
+        gridLayoutManager.setSpanCount(isGridLayout ? 2 : 1);
+        binding.btnToggleLayout.setImageResource(
+                isGridLayout ? R.drawable.ic_dashboard_outline : R.drawable.ic_list_view
+        );
     }
 
     private void bindHeader() {
@@ -259,78 +342,69 @@ public class SearchResultsFragment extends Fragment {
     private void retryWithCity(@NonNull String city) {
         viewModel.clearAllFilters();
         viewModel.setCity(city);
-        suppressCityWatcher = true;
-        binding.etCityQuery.setText(city);
-        suppressCityWatcher = false;
-        binding.btnClearCity.setVisibility(View.VISIBLE);
+        setSearchQueryText(city);
+        if (!(getParentFragment() instanceof MainShellFragment)) {
+            bindHeader();
+        }
         renderActiveFilterChips();
+        renderResultSummary();
         viewModel.searchFirstPage();
     }
 
     private void openFilterSheet() {
+        clearSearchFocus();
         SearchFiltersBottomSheet sheet = SearchFiltersBottomSheet.newInstance(
                 viewModel.getPropertyType(),
                 viewModel.getMaxRent(),
                 viewModel.getBedrooms()
         );
         sheet.setOnApplyListener((propertyType, maxRent, bedrooms) -> {
-            viewModel.setCity(binding.etCityQuery.getText().toString());
+            String queryText = binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : null;
+            viewModel.setCity(queryText);
             viewModel.setFilters(propertyType, maxRent, bedrooms);
+            if (!(getParentFragment() instanceof MainShellFragment)) {
+                bindHeader();
+            }
             renderActiveFilterChips();
+            renderResultSummary();
             viewModel.searchFirstPage();
         });
         sheet.show(getChildFragmentManager(), "search_filters");
     }
 
-    private static final String[] CATEGORY_TYPES = {null, "APARTMENT", "HOUSE", "PENTHOUSE", "STUDIO"};
-    private static final int[] CATEGORY_LABELS = {
-            R.string.home_cat_all, R.string.home_cat_apartment, R.string.home_cat_house,
-            R.string.home_cat_penthouse, R.string.home_cat_studio};
-    private final List<TextView> categoryChips = new ArrayList<>();
-
-    private void bindCategoryChips() {
-        for (int i = 0; i < CATEGORY_TYPES.length; i++) {
-            String type = CATEGORY_TYPES[i];
-            TextView chip = UiKit.createChip(requireContext(), getString(CATEGORY_LABELS[i]),
-                    v -> onCategoryPicked(type));
-            binding.chipGroupCategories.addView(chip);
-            categoryChips.add(chip);
-        }
-        syncCategoryChips();
-    }
-
-    private void onCategoryPicked(@Nullable String type) {
-        if (Objects.equals(type, viewModel.getPropertyType())) return;
-        viewModel.setFilters(type, viewModel.getMaxRent(), viewModel.getBedrooms());
-        renderActiveFilterChips();
-        viewModel.searchFirstPage();
-    }
-
-    /** Shows the category that matches the current type; the filter sheet and chips can change it too. */
-    private void syncCategoryChips() {
-        String current = viewModel.getPropertyType();
-        for (int i = 0; i < categoryChips.size(); i++) {
-            UiKit.setChipSelected(categoryChips.get(i), Objects.equals(CATEGORY_TYPES[i], current));
-        }
-    }
-
     private void setMapMode(boolean mapMode) {
         isMapMode = mapMode;
-        binding.btnModeList.setBackgroundResource(mapMode ? 0 : R.drawable.bg_chip_selected);
-        binding.btnModeList.setTextColor(ContextCompat.getColor(
-                requireContext(),
-                mapMode ? R.color.text_secondary : R.color.navy_primary
-        ));
-        binding.btnModeMap.setBackgroundResource(mapMode ? R.drawable.bg_chip_selected : 0);
-        binding.btnModeMap.setTextColor(ContextCompat.getColor(
-                requireContext(),
-                mapMode ? R.color.navy_primary : R.color.text_secondary
-        ));
         updateVisibilityForResults(viewModel.getResults().getValue());
     }
 
+    private void renderResultSummary() {
+        if (binding == null) return;
+        String target = viewModel.getCity();
+        if (target == null || target.isEmpty()) {
+            if (viewModel.getPropertyType() != null) {
+                target = formatType(viewModel.getPropertyType());
+            } else {
+                target = getString(R.string.search_results_all);
+            }
+        }
+        String full = getString(R.string.search_results_for, target);
+        int start = full.indexOf(target);
+        if (start >= 0) {
+            SpannableStringBuilder sb = new SpannableStringBuilder(full);
+            int highlightColor = ContextCompat.getColor(requireContext(), R.color.brand_primary);
+            sb.setSpan(new ForegroundColorSpan(highlightColor), start, start + target.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            sb.setSpan(new StyleSpan(Typeface.BOLD), start, start + target.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            binding.tvResultSummary.setText(sb);
+        } else {
+            binding.tvResultSummary.setText(full);
+        }
+    }
+
     private void renderActiveFilterChips() {
-        syncCategoryChips();
+        boolean hasFilter = viewModel.getMaxRent() != null
+                || viewModel.getBedrooms() != null
+                || viewModel.getPropertyType() != null;
+        binding.viewFilterActiveDot.setVisibility(hasFilter ? View.VISIBLE : View.GONE);
         binding.layoutActiveChips.removeAllViews();
         boolean hasAny = false;
 
@@ -341,6 +415,7 @@ public class SearchResultsFragment extends Fragment {
                     v -> {
                         viewModel.setFilters(viewModel.getPropertyType(), null, viewModel.getBedrooms());
                         renderActiveFilterChips();
+                        renderResultSummary();
                         viewModel.searchFirstPage();
                     }
             );
@@ -353,6 +428,7 @@ public class SearchResultsFragment extends Fragment {
                     v -> {
                         viewModel.setFilters(viewModel.getPropertyType(), viewModel.getMaxRent(), null);
                         renderActiveFilterChips();
+                        renderResultSummary();
                         viewModel.searchFirstPage();
                     }
             );
@@ -360,10 +436,11 @@ public class SearchResultsFragment extends Fragment {
         if (viewModel.getPropertyType() != null) {
             hasAny = true;
             addRemovableChip(
-                    ("HOUSE".equalsIgnoreCase(viewModel.getPropertyType()) ? "House" : "Apartment") + " ×",
+                    formatType(viewModel.getPropertyType()) + " ×",
                     v -> {
                         viewModel.setFilters(null, viewModel.getMaxRent(), viewModel.getBedrooms());
                         renderActiveFilterChips();
+                        renderResultSummary();
                         viewModel.searchFirstPage();
                     }
             );
@@ -375,12 +452,12 @@ public class SearchResultsFragment extends Fragment {
     private void addRemovableChip(@NonNull String label, @NonNull View.OnClickListener onClick) {
         TextView chip = new TextView(requireContext());
         chip.setText(label);
-        chip.setTextSize(13f);
-        chip.setTypeface(chip.getTypeface(), android.graphics.Typeface.BOLD);
+        chip.setTextSize(12.5f);
+        chip.setTypeface(chip.getTypeface(), Typeface.BOLD);
         chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
         chip.setBackgroundResource(R.drawable.bg_chip_selected);
-        int hPad = dp(14);
-        int vPad = dp(8);
+        int hPad = dp(13);
+        int vPad = dp(7);
         chip.setPadding(hPad, vPad, hPad, vPad);
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -409,16 +486,6 @@ public class SearchResultsFragment extends Fragment {
             } else {
                 binding.alertBanner.hide();
             }
-        });
-
-        viewModel.getTotalCount().observe(getViewLifecycleOwner(), total -> {
-            int count = total != null ? total : 0;
-            binding.tvResultCount.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s match your search",
-                    count,
-                    count == 1 ? "building" : "buildings"
-            ));
         });
 
         viewModel.getResults().observe(getViewLifecycleOwner(), list -> {
@@ -569,6 +636,10 @@ public class SearchResultsFragment extends Fragment {
                 return "House";
             case "VILLA":
                 return "Villa";
+            case "PENTHOUSE":
+                return "Penthouse";
+            case "STUDIO":
+                return "Studio";
             case "APARTMENT":
                 return "Apartment";
             default:
@@ -600,6 +671,7 @@ public class SearchResultsFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
+        cancelPendingSearch();
         super.onDestroyView();
         if (binding != null) {
             binding.mapView.onDetach();

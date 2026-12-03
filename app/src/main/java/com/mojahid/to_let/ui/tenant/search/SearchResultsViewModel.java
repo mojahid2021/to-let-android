@@ -42,6 +42,7 @@ public class SearchResultsViewModel extends AndroidViewModel {
 
     private int currentPage = 1;
     private int totalPages = 1;
+    private int requestSeq = 0;
     private final List<PropertyDto> accumulated = new ArrayList<>();
 
     public SearchResultsViewModel(@NonNull Application application) {
@@ -136,6 +137,7 @@ public class SearchResultsViewModel extends AndroidViewModel {
     }
 
     private void fetchPage(int page) {
+        final int token = ++requestSeq;
         loading.setValue(true);
         errorMessage.setValue(null);
 
@@ -148,6 +150,9 @@ public class SearchResultsViewModel extends AndroidViewModel {
                 page,
                 PAGE_SIZE,
                 result -> {
+                    if (token != requestSeq) {
+                        return;
+                    }
                     loading.postValue(false);
                     if (result.isSuccess() && result.getData() != null) {
                         PagedResponse<PropertyDto> resp = result.getData();

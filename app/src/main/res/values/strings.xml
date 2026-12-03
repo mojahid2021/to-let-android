@@ -179,6 +179,13 @@
     <string name="message_landlord">Message landlord</string>
     <string name="search_map_view">Map view</string>
     <string name="search_list_view">List view</string>
+    <string name="search_place_hint">Search city, area, property…</string>
+    <string name="search_results_for">Search results for: %1$s</string>
+    <string name="search_results_all">All properties</string>
+    <string name="search_per_month_inline">| per month</string>
+    <string name="search_contact_for_rent">Contact for rent</string>
+    <string name="search_toggle_layout_cd">Switch grid or list layout</string>
+    <string name="search_toggle_map_cd">Open map view</string>
     <string name="detail_section_details">Details</string>
     <string name="detail_section_location">Location Address</string>
     <string name="status_available">Available</string>

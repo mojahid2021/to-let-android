@@ -18,7 +18,6 @@ import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
-import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -27,10 +26,6 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
 
     public interface Listener {
         void onPropertyClicked(@NonNull PropertyDto property);
-
-        void onBookmarkToggled(@NonNull PropertyDto property, int position);
-
-        boolean isSaved(@NonNull String propertyId);
     }
 
     private final List<PropertyDto> items = new ArrayList<>();
@@ -55,6 +50,7 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
                 false
         );
         binding.getRoot().setClipToOutline(true);
+        binding.ivCover.setClipToOutline(true);
         UiKit.attachPressScale(binding.getRoot());
         return new PropertyViewHolder(binding);
     }
@@ -70,99 +66,52 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
 
         b.tvTitle.setText(item.getTitle());
 
-        String address = item.getAddress() != null ? item.getAddress().trim() : "";
-        String city = item.getCity() != null ? item.getCity().trim() : "";
-        b.tvAddress.setText(city.isEmpty() ? address : (address.isEmpty() ? city : address + ", " + city));
-
-        b.tvTypeChip.setText(formatPropertyType(item.getPropertyType()));
-
-        // Availability overlay pill
-        int availableFlats = item.getAvailableFlatCount();
-        if (availableFlats > 0) {
-            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
-            b.viewAvailDot.setVisibility(View.VISIBLE);
-            b.tvAvailabilityBadge.setText(ctx.getResources().getQuantityString(
-                    R.plurals.home_flats_available, availableFlats, availableFlats));
-        } else if (item.isAvailable()) {
-            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
-            b.viewAvailDot.setVisibility(View.VISIBLE);
-            b.tvAvailabilityBadge.setText(R.string.status_available);
-        } else {
-            b.layoutAvailabilityBadge.setVisibility(View.VISIBLE);
-            b.viewAvailDot.setVisibility(View.GONE);
-            b.tvAvailabilityBadge.setText(R.string.status_unavailable);
-        }
-
-        // Representative flat specs & rent
         FlatDto representativeFlat = pickRepresentativeFlat(item.getFlats());
-        if (representativeFlat != null) {
-            if (representativeFlat.getRentAmount() > 0) {
-                b.layoutPrice.setVisibility(View.VISIBLE);
-                b.tvPrice.setText(DateTimeUtils.formatCurrencyBdt(representativeFlat.getRentAmount()));
-            } else {
-                b.layoutPrice.setVisibility(View.GONE);
-            }
+        if (representativeFlat != null && representativeFlat.getRentAmount() > 0) {
+            b.tvPrice.setText(DateTimeUtils.formatCurrencyBdt(representativeFlat.getRentAmount()));
+            b.tvPrice.setTextSize(15f);
+            b.tvPrice.setTextColor(ContextCompat.getColor(ctx, R.color.text_primary));
 
-            b.ivBedsIcon.setImageResource(R.drawable.ic_bed);
             int beds = representativeFlat.getBedrooms();
-            String bedsLabel = beds <= 0
+            b.tvSpecMetric.setText(beds <= 0
                     ? "Studio"
-                    : String.format(Locale.getDefault(), "%d %s", beds, beds == 1 ? "Bed" : "Beds");
-            b.tvBedsChip.setText(bedsLabel);
-
-            b.layoutBathsPill.setVisibility(View.VISIBLE);
-            b.ivBathsIcon.setImageResource(R.drawable.ic_bath);
-            int baths = representativeFlat.getBathrooms();
-            b.tvBathsChip.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s",
-                    baths,
-                    baths == 1 ? "Bath" : "Baths"
-            ));
-
-            Integer sqft = representativeFlat.getSizeSqFt();
-            if (sqft != null && sqft > 0) {
-                b.layoutAreaPill.setVisibility(View.VISIBLE);
-                b.tvAreaChip.setText(String.format(
-                        Locale.getDefault(),
-                        "%s sqft",
-                        NumberFormat.getIntegerInstance(Locale.getDefault()).format(sqft)
-                ));
-            } else {
-                b.layoutAreaPill.setVisibility(View.GONE);
-            }
+                    : String.format(Locale.getDefault(), "%d %s", beds, beds == 1 ? "Bed" : "Beds"));
+            b.ivSpecIcon.setVisibility(View.VISIBLE);
+            b.ivSpecIcon.setImageResource(R.drawable.ic_bed);
+            b.tvPeriod.setVisibility(View.VISIBLE);
+            b.tvPeriod.setText(R.string.search_per_month_inline);
         } else {
-            b.layoutPrice.setVisibility(View.GONE);
-            b.ivBedsIcon.setImageResource(R.drawable.ic_cat_apartment);
+            b.tvPrice.setText(R.string.search_contact_for_rent);
+            b.tvPrice.setTextSize(13f);
+            b.tvPrice.setTextColor(ContextCompat.getColor(ctx, R.color.brand_primary));
+
             int floors = item.getTotalFloors();
-            b.tvBedsChip.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s",
-                    floors,
-                    floors == 1 ? "Floor" : "Floors"
-            ));
+            if (floors > 0) {
+                b.tvSpecMetric.setText(String.format(
+                        Locale.getDefault(),
+                        "%d %s",
+                        floors,
+                        floors == 1 ? "Floor" : "Floors"
+                ));
+                b.ivSpecIcon.setVisibility(View.VISIBLE);
+                b.ivSpecIcon.setImageResource(R.drawable.ic_cat_apartment);
+            } else {
+                b.tvSpecMetric.setText(item.isAvailable()
+                        ? ctx.getString(R.string.status_available)
+                        : ctx.getString(R.string.status_unavailable));
+                b.ivSpecIcon.setVisibility(View.GONE);
+            }
 
-            b.layoutBathsPill.setVisibility(View.GONE);
-            b.layoutAreaPill.setVisibility(View.GONE);
+            String city = item.getCity() != null ? item.getCity().trim() : "";
+            if (!city.isEmpty()) {
+                b.tvPeriod.setVisibility(View.VISIBLE);
+                b.tvPeriod.setText(String.format(Locale.getDefault(), "| %s", city));
+            } else {
+                b.tvPeriod.setVisibility(View.GONE);
+            }
         }
-
-        boolean saved = item.getId() != null && listener.isSaved(item.getId());
-        b.btnBookmark.setImageResource(saved ? R.drawable.ic_heart_filled : R.drawable.ic_heart_outline);
-        b.btnBookmark.setColorFilter(ContextCompat.getColor(
-                ctx,
-                saved ? R.color.home_heart_saved : R.color.white
-        ));
 
         b.getRoot().setOnClickListener(v -> listener.onPropertyClicked(item));
-        b.btnFavoriteContainer.setOnClickListener(v -> {
-            v.animate().scaleX(0.86f).scaleY(0.86f).setDuration(90)
-                    .withEndAction(() -> v.animate().scaleX(1f).scaleY(1f).setDuration(140).start())
-                    .start();
-            int pos = holder.getBindingAdapterPosition();
-            if (pos != RecyclerView.NO_POSITION) {
-                listener.onBookmarkToggled(item, pos);
-            }
-        });
     }
 
     @Nullable
@@ -181,21 +130,6 @@ public class FeaturedPropertyAdapter extends RecyclerView.Adapter<FeaturedProper
             }
         }
         return bestAvailable != null ? bestAvailable : bestAny;
-    }
-
-    @NonNull
-    private static String formatPropertyType(@Nullable String raw) {
-        if (raw == null || raw.trim().isEmpty()) {
-            return "Apartment";
-        }
-        String upper = raw.trim().toUpperCase(Locale.US);
-        if ("HOUSE".equals(upper)) return "House";
-        if ("VILLA".equals(upper)) return "Villa";
-        if ("PENTHOUSE".equals(upper)) return "Penthouse";
-        if ("STUDIO".equals(upper)) return "Studio";
-        if ("APARTMENT".equals(upper)) return "Apartment";
-        String lower = upper.toLowerCase(Locale.US);
-        return Character.toUpperCase(lower.charAt(0)) + lower.substring(1);
     }
 
     @Override

@@ -2,6 +2,7 @@ package com.mojahid.to_let.ui.tenant.search;
 
 import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -13,6 +14,8 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.ItemSearchPropertyBinding;
+import com.mojahid.to_let.ui.common.UiKit;
+import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.ImageLoader;
 
 import java.util.ArrayList;
@@ -46,6 +49,9 @@ public class SearchPropertyAdapter extends RecyclerView.Adapter<SearchPropertyAd
                 parent,
                 false
         );
+        binding.getRoot().setClipToOutline(true);
+        binding.ivThumb.setClipToOutline(true);
+        UiKit.attachPressScale(binding.getRoot());
         return new ViewHolder(binding);
     }
 
@@ -60,95 +66,70 @@ public class SearchPropertyAdapter extends RecyclerView.Adapter<SearchPropertyAd
 
         b.tvTitle.setText(item.getTitle());
 
-        String type = formatType(item.getPropertyType());
-        String city = item.getCity() != null && !item.getCity().trim().isEmpty()
-                ? item.getCity().trim()
-                : (item.getAddress() != null ? item.getAddress().trim() : "");
+        FlatDto flat = pickRepresentativeFlat(item.getFlats());
+        if (flat != null && flat.getRentAmount() > 0) {
+            b.tvPrice.setText(DateTimeUtils.formatCurrencyBdt(flat.getRentAmount()));
+            b.tvPrice.setTextSize(15f);
+            b.tvPrice.setTextColor(ContextCompat.getColor(ctx, R.color.text_primary));
 
-        FlatDto flat = pickFirstFlat(item.getFlats());
-        if (flat != null) {
-            b.ivSpecTopLeft.setImageResource(R.drawable.ic_bed);
             int beds = flat.getBedrooms();
-            b.tvSpecTopLeft.setText(beds <= 0
+            b.tvSpecMetric.setText(beds <= 0
                     ? "Studio"
-                    : String.format(Locale.getDefault(), "%d %s", beds, beds == 1 ? "Bedroom" : "Bedrooms"));
-
-            b.ivSpecTopRight.setImageResource(R.drawable.ic_bath);
-            int baths = flat.getBathrooms();
-            b.tvSpecTopRight.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s",
-                    baths,
-                    baths == 1 ? "Bathroom" : "Bathrooms"
-            ));
-
-            b.ivSpecBottomLeft.setImageResource(R.drawable.ic_location_pin_outline);
-            b.tvSpecBottomLeft.setText(city);
-
-            b.ivSpecBottomRight.setImageResource(R.drawable.ic_area_sqft);
-            if (flat.getSizeSqFt() != null && flat.getSizeSqFt() > 0) {
-                b.tvSpecBottomRight.setText(String.format(Locale.US, "%,d Sqft", flat.getSizeSqFt()));
-            } else {
-                b.tvSpecBottomRight.setText(type);
-            }
+                    : String.format(Locale.getDefault(), "%d %s", beds, beds == 1 ? "Bed" : "Beds"));
+            b.ivSpecIcon.setVisibility(View.VISIBLE);
+            b.ivSpecIcon.setImageResource(R.drawable.ic_bed);
+            b.tvPeriod.setVisibility(View.VISIBLE);
+            b.tvPeriod.setText(R.string.search_per_month_inline);
         } else {
-            b.ivSpecTopLeft.setImageResource(R.drawable.ic_cat_apartment);
+            b.tvPrice.setText(R.string.search_contact_for_rent);
+            b.tvPrice.setTextSize(13f);
+            b.tvPrice.setTextColor(ContextCompat.getColor(ctx, R.color.brand_primary));
+
             int floors = item.getTotalFloors();
-            b.tvSpecTopLeft.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s",
-                    floors,
-                    floors == 1 ? "Floor" : "Floors"
-            ));
+            if (floors > 0) {
+                b.tvSpecMetric.setText(String.format(
+                        Locale.getDefault(),
+                        "%d %s",
+                        floors,
+                        floors == 1 ? "Floor" : "Floors"
+                ));
+                b.ivSpecIcon.setVisibility(View.VISIBLE);
+                b.ivSpecIcon.setImageResource(R.drawable.ic_cat_apartment);
+            } else {
+                b.tvSpecMetric.setText(item.isAvailable()
+                        ? ctx.getString(R.string.status_available)
+                        : ctx.getString(R.string.status_unavailable));
+                b.ivSpecIcon.setVisibility(View.GONE);
+            }
 
-            b.ivSpecTopRight.setImageResource(R.drawable.ic_cat_house);
-            b.tvSpecTopRight.setText(type);
-
-            b.ivSpecBottomLeft.setImageResource(R.drawable.ic_location_pin_outline);
-            b.tvSpecBottomLeft.setText(city);
-
-            b.ivSpecBottomRight.setImageResource(R.drawable.ic_area_sqft);
-            String addr = item.getAddress() != null ? item.getAddress().trim() : "";
-            b.tvSpecBottomRight.setText(addr.isEmpty() ? "Verified" : addr);
+            String city = item.getCity() != null ? item.getCity().trim() : "";
+            if (!city.isEmpty()) {
+                b.tvPeriod.setVisibility(View.VISIBLE);
+                b.tvPeriod.setText(String.format(Locale.getDefault(), "| %s", city));
+            } else {
+                b.tvPeriod.setVisibility(View.GONE);
+            }
         }
-
-        boolean available = item.isAvailable();
-        b.tvStatusPill.setText(available ? R.string.status_available : R.string.status_unavailable);
-        b.tvStatusPill.setBackgroundResource(
-                available ? R.drawable.bg_pill_available_solid : R.drawable.bg_pill_grey
-        );
-        b.tvStatusPill.setTextColor(ContextCompat.getColor(
-                ctx,
-                available ? R.color.white : R.color.text_secondary
-        ));
 
         b.getRoot().setOnClickListener(v -> listener.onPropertyClick(item));
     }
 
     @Nullable
-    private static FlatDto pickFirstFlat(@NonNull List<FlatDto> flats) {
+    private static FlatDto pickRepresentativeFlat(@NonNull List<FlatDto> flats) {
         if (flats.isEmpty()) return null;
+        FlatDto bestAvailable = null;
+        FlatDto bestAny = null;
         for (FlatDto flat : flats) {
-            if (flat.isAvailable()) return flat;
+            if (bestAny == null || (flat.getRentAmount() > 0 && flat.getRentAmount() < bestAny.getRentAmount())) {
+                bestAny = flat;
+            }
+            if (flat.isAvailable()) {
+                if (bestAvailable == null || (flat.getRentAmount() > 0 && flat.getRentAmount() < bestAvailable.getRentAmount())) {
+                    bestAvailable = flat;
+                }
+            }
         }
-        return flats.get(0);
-    }
-
-    @NonNull
-    private static String formatType(@Nullable String raw) {
-        if (raw == null || raw.trim().isEmpty()) return "Apartment";
-        String upper = raw.trim().toUpperCase(Locale.US);
-        switch (upper) {
-            case "HOUSE":
-                return "House";
-            case "VILLA":
-                return "Villa";
-            case "APARTMENT":
-                return "Apartment";
-            default:
-                String lower = upper.toLowerCase(Locale.US);
-                return Character.toUpperCase(lower.charAt(0)) + lower.substring(1);
-        }
+        return bestAvailable != null ? bestAvailable : bestAny;
     }
 
     @Override
