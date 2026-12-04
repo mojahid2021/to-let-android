@@ -104,7 +104,7 @@ public class LandlordApplicationAdapter extends RecyclerView.Adapter<LandlordApp
             default:
                 holder.binding.tvStatusPill.setText("New");
                 holder.binding.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_blue);
-                holder.binding.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.brand_primary_pressed));
+                holder.binding.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.brand_primary));
                 holder.binding.tvSummary.setText("Applied " + applied + ". Wants to move in " + moveIn + ".");
                 holder.binding.btnAction.setVisibility(View.VISIBLE);
                 holder.binding.btnAction.setText("Review application");

@@ -23,6 +23,12 @@
             android:layout_height="match_parent"
             android:clipChildren="false"
             android:clipToPadding="false" />
+
+        <com.mojahid.to_let.ui.splash.SplashOverlayView
+            android:id="@+id/splash_overlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
     </FrameLayout>
 
     <com.mojahid.to_let.ui.common.NavDrawerView

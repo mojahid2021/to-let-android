@@ -177,10 +177,13 @@ public final class UiKit {
         return chip;
     }
 
-    /** Selected chip: teal with ink text (5.4:1). Unselected: white pill with ink text. */
+    /** Selected chip: teal with deep ink text. Unselected: soft pill with primary text. */
     public static void setChipSelected(@NonNull TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
-        chip.setTextColor(ContextCompat.getColor(chip.getContext(), R.color.text_primary));
+        chip.setTextColor(ContextCompat.getColor(
+                chip.getContext(),
+                selected ? R.color.brand_on_primary : R.color.text_primary
+        ));
     }
 
     /** Marks exactly one chip of a group as the active choice. */

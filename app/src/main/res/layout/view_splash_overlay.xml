@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/splash_bg"
+    android:clickable="true"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:focusable="true">
+
+    <LinearLayout
+        android:id="@+id/ll_splash_center_stack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <com.mojahid.to_let.ui.splash.SplashBuildingView
+            android:id="@+id/splash_building_view"
+            android:layout_width="176dp"
+            android:layout_height="176dp" />
+
+        <LinearLayout
+            android:id="@+id/ll_splash_brand_lockup"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tv_splash_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/archivo_bold"
+                android:includeFontPadding="false"
+                android:letterSpacing="-0.025"
+                android:text="@string/app_name"
+                android:textColor="@color/splash_title"
+                android:textSize="36sp" />
+
+            <LinearLayout
+                android:id="@+id/ll_splash_accent_bar"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <View
+                    android:id="@+id/view_splash_accent_pill"
+                    android:layout_width="28dp"
+                    android:layout_height="4dp"
+                    android:background="@drawable/bg_splash_accent_pill" />
+
+                <View
+                    android:id="@+id/view_splash_accent_dot"
+                    android:layout_width="6dp"
+                    android:layout_height="6dp"
+                    android:layout_marginStart="5dp"
+                    android:background="@drawable/bg_splash_dot"
+                    android:backgroundTint="#FFF07167" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_splash_tagline"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="11dp"
+                android:fontFamily="@font/archivo"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.06"
+                android:text="@string/splash_tagline"
+                android:textColor="@color/splash_subtitle"
+                android:textSize="13.5sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/splash_footer_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="40dp"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <View
+            android:id="@+id/splash_dot_1"
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:background="@drawable/bg_splash_dot"
+            app:backgroundTint="#FF00AFB9" />
+
+        <View
+            android:id="@+id/splash_dot_2"
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_splash_dot"
+            app:backgroundTint="#FFFED9B7" />
+
+        <View
+            android:id="@+id/splash_dot_3"
+            android:layout_width="7dp"
+            android:layout_height="7dp"
+            android:layout_marginStart="8dp"
+            android:background="@drawable/bg_splash_dot"
+            app:backgroundTint="#FFF07167" />
+    </LinearLayout>
+
+</FrameLayout>

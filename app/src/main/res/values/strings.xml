@@ -2,6 +2,11 @@
     <string name="app_name">To-Let</string>
 
     <!-- Brand / Shared -->
+    <string name="splash_tagline">Dhaka home rentals</string>
+    <string name="exit_dialog_title">Exit To-Let?</string>
+    <string name="exit_dialog_message">Are you sure you want to close the app?</string>
+    <string name="exit_dialog_stay">Stay</string>
+    <string name="exit_dialog_confirm">Exit</string>
     <string name="back">Back</string>
     <string name="dismiss">Dismiss</string>
     <string name="show_password">Show</string>
@@ -116,6 +121,7 @@
     <string name="profile_settings_cd">Account settings</string>
     <string name="profile_section_details">Account Details</string>
     <string name="profile_section_activity">My Activity</string>
+    <string name="profile_row_phone_title">Phone number</string>
     <string name="profile_row_email_verified">Email &amp; Verification</string>
     <string name="profile_row_phone_missing">Tap to update your profile info</string>
     <string name="profile_row_password_sub">Update your sign-in password</string>

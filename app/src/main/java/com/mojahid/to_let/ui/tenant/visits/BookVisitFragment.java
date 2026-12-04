@@ -298,7 +298,7 @@ public class BookVisitFragment extends Fragment {
 
                     if (isSelected) {
                         tvDay.setBackgroundResource(R.drawable.bg_calendar_day_selected);
-                        tvDay.setTextColor(ContextCompat.getColor(ctx, R.color.white));
+                        tvDay.setTextColor(ContextCompat.getColor(ctx, R.color.text_on_ink));
                     } else if (isToday) {
                         tvDay.setBackgroundResource(R.drawable.bg_calendar_day_today);
                         tvDay.setTextColor(ContextCompat.getColor(ctx, R.color.brand_primary));

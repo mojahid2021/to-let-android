@@ -205,6 +205,7 @@
         <item name="colorBackgroundFloating">@color/bg_surface</item>
         <item name="android:textColorPrimary">@color/text_primary</item>
         <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="textColorAlertDialogListItem">@color/text_primary</item>
     </style>
 
     <!-- Painted-sign lettering: condensed black caps in royal blue (web .type-sign and Sign.tsx) -->

@@ -22,7 +22,7 @@
             android:background="@drawable/bg_profile_hero_gradient"
             android:orientation="vertical"
             android:paddingTop="6dp"
-            android:paddingBottom="78dp"
+            android:paddingBottom="82dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
@@ -107,7 +107,7 @@
             android:clipToPadding="false"
             android:orientation="vertical"
             android:paddingStart="18dp"
-            android:paddingTop="14dp"
+            android:paddingTop="4dp"
             android:paddingEnd="18dp"
             android:paddingBottom="32dp"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -121,57 +121,44 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="96dp"
-                android:minHeight="68dp"
+                android:minHeight="48dp"
                 android:orientation="vertical">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/layout_profile_email"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content">
 
                     <TextView
-                        android:id="@+id/tv_profile_name"
+                        android:id="@+id/tv_profile_email"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:ellipsize="end"
-                        android:fontFamily="@font/archivo_bold"
+                        android:fontFamily="@font/archivo"
                         android:maxLines="1"
-                        android:textColor="@color/text_primary"
-                        android:textSize="18sp"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="12.5sp"
                         app:layout_constrainedWidth="true"
                         app:layout_constraintBottom_toBottomOf="parent"
-                        app:layout_constraintEnd_toStartOf="@id/btn_edit_name"
+                        app:layout_constraintEnd_toStartOf="@id/iv_email_verified"
                         app:layout_constraintHorizontal_bias="0"
                         app:layout_constraintHorizontal_chainStyle="packed"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
-                    <ImageButton
-                        android:id="@+id/btn_edit_name"
-                        android:layout_width="28dp"
-                        android:layout_height="28dp"
-                        android:layout_marginStart="4dp"
-                        android:background="@drawable/bg_link_ripple"
-                        android:contentDescription="@string/profile_edit_cd"
-                        android:padding="5dp"
-                        android:scaleType="centerInside"
-                        android:src="@drawable/ic_edit"
+                    <ImageView
+                        android:id="@+id/iv_email_verified"
+                        android:layout_width="14dp"
+                        android:layout_height="14dp"
+                        android:layout_marginStart="5dp"
+                        android:contentDescription="@string/verified_badge"
+                        android:src="@drawable/ic_check_circle"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintStart_toEndOf="@id/tv_profile_name"
+                        app:layout_constraintStart_toEndOf="@id/tv_profile_email"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:tint="@color/brand_primary" />
+                        app:tint="@color/status_success" />
                 </androidx.constraintlayout.widget.ConstraintLayout>
-
-                <TextView
-                    android:id="@+id/tv_profile_email"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="1dp"
-                    android:ellipsize="end"
-                    android:fontFamily="@font/archivo"
-                    android:maxLines="1"
-                    android:textColor="@color/text_secondary"
-                    android:textSize="12.5sp" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
@@ -183,7 +170,7 @@
                         android:id="@+id/tv_badge_verified"
                         style="@style/ToLetPill"
                         android:background="@drawable/bg_pill_mint"
-                        android:textColor="@color/status_success" />
+                        android:textColor="@color/status_success_dark" />
 
                     <TextView
                         android:id="@+id/tv_badge_role"
@@ -198,7 +185,7 @@
                 android:id="@+id/account_container"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
+                android:layout_marginTop="20dp"
                 android:orientation="vertical" />
 
         </LinearLayout>
@@ -223,6 +210,53 @@
                 android:textColor="@color/text_on_brand"
                 android:textSize="26sp" />
         </FrameLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/layout_profile_name_row"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="14dp"
+            android:layout_marginEnd="18dp"
+            android:layout_marginBottom="2dp"
+            app:layout_constraintBottom_toTopOf="@id/sheet_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/avatar_ring_container"
+            app:layout_constraintTop_toTopOf="@id/avatar_ring_container"
+            app:layout_constraintVertical_bias="1.0">
+
+            <TextView
+                android:id="@+id/tv_profile_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/archivo_bold"
+                android:maxLines="1"
+                android:textColor="@color/text_on_ink"
+                android:textSize="18sp"
+                app:layout_constrainedWidth="true"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@id/btn_edit_name"
+                app:layout_constraintHorizontal_bias="0"
+                app:layout_constraintHorizontal_chainStyle="packed"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <ImageButton
+                android:id="@+id/btn_edit_name"
+                android:layout_width="28dp"
+                android:layout_height="28dp"
+                android:layout_marginStart="4dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/profile_edit_cd"
+                android:padding="5dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_edit"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toEndOf="@id/tv_profile_name"
+                app:layout_constraintTop_toTopOf="parent"
+                app:tint="@color/cta_mint" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <TextView
             android:id="@+id/tv_completion_badge"

@@ -3,10 +3,10 @@
     <!-- Dark Mode To-Let Palette: Deep Slate-Oceanic surfaces, Crisp Teal accents, Off-White typography -->
     <color name="bg_canvas">#FF0B151C</color>
     <color name="bg_surface">#FF11202B</color>
-    <color name="bg_surface_subtle">#FF1A2E3D</color>
+    <color name="bg_surface_subtle">#FF1C3344</color>
     <color name="bg_soft_card">#FF162836</color>
     <color name="bg_toggle_pill">#FF1D3344</color>
-    <color name="bg_segmented_track">#FF162836</color>
+    <color name="bg_segmented_track">#FF0D1922</color>
 
     <!-- Brand Accent: Crisp Teal (Dark) with Deep Ink on-fill contrast -->
     <color name="brand_primary">#FF14B8C4</color>
@@ -40,10 +40,10 @@
     <color name="text_muted">#FF94A3B8</color>
 
     <!-- Hairline Borders -->
-    <color name="border_default">#FF233C4E</color>
-    <color name="border_subtle">#FF1A3140</color>
-    <color name="border_focused">#FFF8FAFC</color>
-    <color name="border_otp_active">#FFF8FAFC</color>
+    <color name="border_default">#FF2E4D63</color>
+    <color name="border_subtle">#FF20384A</color>
+    <color name="border_focused">#FF14B8C4</color>
+    <color name="border_otp_active">#FF14B8C4</color>
     <color name="border_danger">#FF784A4A</color>
 
     <!-- Hero Overlay Buttons -->
@@ -84,4 +84,12 @@
     <color name="home_chip_selected_fg">#FF061E26</color>
     <color name="home_heart_saved">#FFF2746B</color>
     <color name="nav_pill_active">#FF1D3749</color>
+
+    <!-- Splash Screen Tokens (Dark) -->
+    <color name="splash_bg">#FF0B151C</color>
+    <color name="splash_bg_bottom">#FF060D12</color>
+    <color name="splash_title">#FFF8FAFC</color>
+    <color name="splash_subtitle">#FF94B8C7</color>
+    <color name="splash_accent">#FF14B8C4</color>
+    <color name="splash_window_unlit">#FF123648</color>
 </resources>

@@ -377,9 +377,15 @@ public class BillsFragment extends Fragment {
         if (activeExtra > 0) {
             binding.tvFilterBtn.setText(getString(R.string.bills_filter_btn_active, activeExtra));
             binding.btnOpenFilters.setBackgroundResource(R.drawable.bg_chip_selected);
+            int onPrimary = ContextCompat.getColor(ctx, R.color.brand_on_primary);
+            binding.tvFilterBtn.setTextColor(onPrimary);
+            binding.ivFilterIcon.setColorFilter(onPrimary);
         } else {
             binding.tvFilterBtn.setText(R.string.bills_filter_btn);
             binding.btnOpenFilters.setBackgroundResource(R.drawable.bg_bill_chip_outlined);
+            int primary = ContextCompat.getColor(ctx, R.color.text_primary);
+            binding.tvFilterBtn.setTextColor(primary);
+            binding.ivFilterIcon.setColorFilter(primary);
         }
 
         // Active building / kind strip

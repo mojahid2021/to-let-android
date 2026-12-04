@@ -624,7 +624,7 @@ public class BuildingEditorFragment extends Fragment {
             ));
             tvPill.setText("Ready");
             tvPill.setBackgroundResource(R.drawable.bg_pill_blue);
-            tvPill.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary_pressed));
+            tvPill.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary));
             View.OnClickListener openDraftEdit = v -> {
                 if (navigator != null) {
                     editingDraftIndex = idx;

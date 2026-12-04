@@ -345,7 +345,7 @@ public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
             badge.setText(number);
             badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_on_primary));
             title.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
-            sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary_pressed));
+            sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary));
         } else {
             badge.setBackgroundResource(R.drawable.bg_pill_grey);
             badge.setText(number);

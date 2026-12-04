@@ -12,8 +12,8 @@ android {
         applicationId = "com.mojahid.to_let"
         minSdk = 24
         targetSdk = 37
-        versionCode = 3
-        versionName = "1.2"
+        versionCode = 4
+        versionName = "1.3"
 
         buildConfigField("String", "BASE_URL", "\"https://tolet.lunecode.com/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -42,6 +42,7 @@ android {
 dependencies {
     implementation(libs.activity.ktx)
     implementation(libs.appcompat)
+    implementation(libs.core.splashscreen)
     implementation(libs.constraintlayout)
     implementation(libs.fragment)
     implementation(libs.lifecycle.viewmodel)

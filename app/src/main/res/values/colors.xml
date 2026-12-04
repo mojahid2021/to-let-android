@@ -13,8 +13,8 @@
     <color name="bg_segmented_track">#FFE9EFF4</color>
 
     <!-- Brand Cerulean & Teal accents -->
-    <color name="brand_primary">#FF00779E</color>
-    <color name="brand_primary_pressed">#FF005F80</color>
+    <color name="brand_primary">#FF006D91</color>
+    <color name="brand_primary_pressed">#FF005673</color>
     <color name="brand_primary_disabled">#FF9CCAD9</color>
     <color name="brand_primary_soft">#FFE7F4F8</color>
     <color name="brand_primary_tint">#FFF2F8FB</color>
@@ -24,8 +24,8 @@
     <color name="text_on_ink">#FFFFFFFF</color>
 
     <!-- Tropical teal CTAs -->
-    <color name="cta_mint">#FF00A8B5</color>
-    <color name="cta_mint_pressed">#FF008E99</color>
+    <color name="cta_mint">#FF14B8C4</color>
+    <color name="cta_mint_pressed">#FF0CA3AF</color>
     <color name="cta_mint_disabled">#FFA8E1E6</color>
 
     <!-- Deep oceanic slate for hero cards, headers, and strong containers -->
@@ -42,12 +42,12 @@
     <!-- Typography: high-contrast slate ink -->
     <color name="text_primary">#FF0F172A</color>
     <color name="text_secondary">#FF475569</color>
-    <color name="text_muted">#FF64748B</color>
+    <color name="text_muted">#FF526277</color>
 
     <!-- Hairline borders -->
-    <color name="border_default">#FFDCE4EC</color>
-    <color name="border_subtle">#FFE8EEF3</color>
-    <color name="border_focused">#FF00779E</color>
+    <color name="border_default">#FFD2DCE6</color>
+    <color name="border_subtle">#FFE3EBF2</color>
+    <color name="border_focused">#FF006D91</color>
     <color name="border_otp_active">#FF0F2D3C</color>
     <color name="border_danger">#FFF5B7B1</color>
 
@@ -56,7 +56,7 @@
     <color name="border_hero_btn">#1F0F172A</color>
 
     <!-- Semantic status tokens -->
-    <color name="favorite_heart">#FF00A8B5</color>
+    <color name="favorite_heart">#FF14B8C4</color>
 
     <color name="status_error">#FFC94A43</color>
     <color name="status_error_dark">#FF9E332D</color>
@@ -89,4 +89,12 @@
     <color name="home_chip_selected_fg">#FFFFFFFF</color>
     <color name="home_heart_saved">#FFE5534B</color>
     <color name="nav_pill_active">#FFE2EDF3</color>
+
+    <!-- Splash Screen Tokens -->
+    <color name="splash_bg">#FF0F2D3C</color>
+    <color name="splash_bg_bottom">#FF091D28</color>
+    <color name="splash_title">#FFF8FAFC</color>
+    <color name="splash_subtitle">#FFA8CDD9</color>
+    <color name="splash_accent">#FF00AFB9</color>
+    <color name="splash_window_unlit">#FF13485E</color>
 </resources>

@@ -1,14 +1,21 @@
 package com.mojahid.to_let;
 
+import android.app.Dialog;
 import android.content.res.Configuration;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 
 import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
+import androidx.core.splashscreen.SplashScreen;
+import androidx.core.splashscreen.SplashScreenViewProvider;
 import androidx.core.view.GravityCompat;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -52,6 +59,7 @@ import com.mojahid.to_let.ui.profile.BecomeLandlordFragment;
 import com.mojahid.to_let.ui.profile.ChangePasswordFragment;
 import com.mojahid.to_let.ui.profile.EditProfileFragment;
 import com.mojahid.to_let.ui.shell.MainShellFragment;
+import com.mojahid.to_let.ui.splash.SplashOverlayView;
 import com.mojahid.to_let.ui.tenant.applications.ApplicationDetailFragment;
 import com.mojahid.to_let.ui.tenant.applications.ApplyFlatFragment;
 import com.mojahid.to_let.ui.tenant.building.BuildingDetailFragment;
@@ -69,23 +77,66 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     private DrawerLayout drawerLayout;
     private NavDrawerView navDrawerView;
     private View fragmentContainer;
+    private SplashOverlayView splashOverlay;
+    private OnBackPressedCallback rootExitBackCallback;
     private OnBackPressedCallback drawerBackCallback;
+    @Nullable
+    private Dialog exitDialog;
     private boolean pendingAccountAfterLogin = false;
+    private boolean splashActive = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        SplashScreen splashScreen = SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         if (savedInstanceState != null) {
             pendingAccountAfterLogin = savedInstanceState.getBoolean(STATE_PENDING_ACCOUNT, false);
         }
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
-        configureSystemBarsAppearance();
 
         drawerLayout = findViewById(R.id.drawer_layout);
         navDrawerView = findViewById(R.id.nav_drawer_view);
         fragmentContainer = findViewById(R.id.fragment_container);
+        splashOverlay = findViewById(R.id.splash_overlay);
         View toastOverlayContainer = findViewById(R.id.toast_overlay_container);
+
+        if (savedInstanceState == null && splashOverlay != null) {
+            splashActive = true;
+            splashOverlay.setVisibility(View.VISIBLE);
+            splashOverlay.setListener(new SplashOverlayView.Listener() {
+                @Override
+                public void onSplashExitStarted() {
+                    splashActive = false;
+                    syncDrawerLockMode();
+                    syncSystemBarsForCurrentFragment();
+                }
+
+                @Override
+                public void onSplashFinished() {
+                    splashActive = false;
+                    syncDrawerLockMode();
+                    syncSystemBarsForCurrentFragment();
+                }
+            });
+            splashScreen.setOnExitAnimationListener(provider -> {
+                provider.remove();
+                if (splashOverlay != null) {
+                    splashOverlay.startIfNotStarted();
+                }
+            });
+            splashOverlay.postDelayed(() -> {
+                if (splashOverlay != null) {
+                    splashOverlay.startIfNotStarted();
+                }
+            }, 140L);
+        } else {
+            if (splashOverlay != null) {
+                splashOverlay.setVisibility(View.GONE);
+            }
+            splashScreen.setOnExitAnimationListener(SplashScreenViewProvider::remove);
+        }
+        configureSystemBarsAppearance();
 
         drawerLayout.setScrimColor(0x66002D3A);
         drawerLayout.setDrawerElevation(0f);
@@ -120,6 +171,17 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
                 },
                 true
         );
+
+        rootExitBackCallback = new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (splashActive) {
+                    return;
+                }
+                showExitConfirmationDialog();
+            }
+        };
+        getOnBackPressedDispatcher().addCallback(this, rootExitBackCallback);
 
         drawerBackCallback = new OnBackPressedCallback(false) {
             @Override
@@ -183,9 +245,8 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         // Public-first, like the website: Home is always the first screen. Sign-in is pushed on demand.
         if (savedInstanceState == null) {
             navigateToMainShell();
-        } else {
-            syncDrawerLockMode();
         }
+        syncDrawerLockMode();
     }
 
     @Override
@@ -216,17 +277,84 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
     private void syncDrawerLockMode() {
         if (drawerLayout == null) return;
-        boolean atRoot = getSupportFragmentManager().getBackStackEntryCount() == 0;
+        boolean hasBackStack = getSupportFragmentManager().getBackStackEntryCount() > 0;
+        boolean atRoot = !splashActive && !hasBackStack;
         drawerLayout.setDrawerLockMode(atRoot
                 ? DrawerLayout.LOCK_MODE_UNLOCKED
                 : DrawerLayout.LOCK_MODE_LOCKED_CLOSED);
         if (!atRoot) {
             closeDrawerIfOpen();
         }
+        if (rootExitBackCallback != null) {
+            rootExitBackCallback.setEnabled(!hasBackStack);
+        }
+    }
+
+    private void showExitConfirmationDialog() {
+        if (isFinishing() || isDestroyed()) return;
+        if (exitDialog != null && exitDialog.isShowing()) return;
+
+        Dialog dialog = new Dialog(this, R.style.ToLetCustomDialog);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_exit_app);
+        dialog.setCanceledOnTouchOutside(true);
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            int screenWidth = getResources().getDisplayMetrics().widthPixels;
+            int maxWidthPx = (int) TypedValue.applyDimension(
+                    TypedValue.COMPLEX_UNIT_DIP, 360f, getResources().getDisplayMetrics());
+            int dialogWidth = Math.min((int) (screenWidth * 0.88f), maxWidthPx);
+            window.setLayout(dialogWidth, ViewGroup.LayoutParams.WRAP_CONTENT);
+            window.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
+            WindowManager.LayoutParams lp = window.getAttributes();
+            lp.dimAmount = 0.45f;
+            window.setAttributes(lp);
+        }
+
+        View btnStay = dialog.findViewById(R.id.btn_exit_stay);
+        View btnConfirm = dialog.findViewById(R.id.btn_exit_confirm);
+        if (btnStay != null) {
+            btnStay.setOnClickListener(v -> dialog.dismiss());
+        }
+        if (btnConfirm != null) {
+            btnConfirm.setOnClickListener(v -> {
+                dialog.dismiss();
+                finish();
+            });
+        }
+
+        dialog.setOnDismissListener(d -> {
+            if (exitDialog == d) {
+                exitDialog = null;
+            }
+        });
+        exitDialog = dialog;
+        dialog.show();
+    }
+
+    @Override
+    protected void onDestroy() {
+        if (exitDialog != null && exitDialog.isShowing()) {
+            exitDialog.dismiss();
+        }
+        exitDialog = null;
+        super.onDestroy();
+    }
+
+    private void dismissSplashIfActive() {
+        if (!splashActive) return;
+        splashActive = false;
+        if (splashOverlay != null) {
+            splashOverlay.cancelAndHideImmediately();
+        }
+        syncDrawerLockMode();
+        syncSystemBarsForCurrentFragment();
     }
 
     @Override
     public void navigateToLogin(@Nullable String infoMessage) {
+        dismissSplashIfActive();
         closeDrawerIfOpen();
         if (infoMessage != null && !infoMessage.isEmpty()) {
             clearBackStack();
@@ -685,10 +813,10 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     private void configureSystemBarsAppearance() {
         int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         boolean isLightMode = nightModeFlags != Configuration.UI_MODE_NIGHT_YES;
-        boolean darkBg = isStatusBarDarkBackground();
+        boolean darkBg = splashActive || isStatusBarDarkBackground();
         WindowInsetsControllerCompat insetsController =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
         insetsController.setAppearanceLightStatusBars(!darkBg && isLightMode);
-        insetsController.setAppearanceLightNavigationBars(isLightMode);
+        insetsController.setAppearanceLightNavigationBars(!splashActive && isLightMode);
     }
 }
