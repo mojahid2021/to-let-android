@@ -12,8 +12,8 @@ android {
         applicationId = "com.mojahid.to_let"
         minSdk = 24
         targetSdk = 37
-        versionCode = 4
-        versionName = "1.3"
+        versionCode = 5
+        versionName = "1.4"
 
         buildConfigField("String", "BASE_URL", "\"https://tolet.lunecode.com/\"")
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"

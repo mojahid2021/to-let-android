@@ -213,46 +213,21 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
 
         // Section 1: Account Details (direct single cards on canvas, no outer background card)
         addSectionHeader(container, R.string.profile_section_details, false);
-        String fullName = user != null ? user.getFullName() : "";
         String phone = user != null && !TextUtils.isEmpty(user.getPhone()) ? user.getPhone() : "";
-        String personalSub;
-        if (!fullName.isEmpty() && !phone.isEmpty()) {
-            personalSub = getString(R.string.profile_member_since_status, fullName, phone);
-        } else if (!phone.isEmpty()) {
-            personalSub = phone;
-        } else if (!fullName.isEmpty()) {
-            personalSub = fullName;
-        } else {
-            personalSub = getString(R.string.profile_row_phone_missing);
-        }
-        addRowCard(
-                container,
-                R.drawable.ic_person_outline,
-                getString(R.string.profile_personal_details),
-                personalSub,
-                canEditProfile ? R.drawable.ic_edit : R.drawable.ic_person_outline,
-                R.color.text_muted,
-                false,
-                canEditProfile ? v -> navigator().openEditProfile() : null
-        );
-
-        String emailAddress = user != null && !TextUtils.isEmpty(user.getEmail())
-                ? user.getEmail()
-                : "";
         boolean verified = user != null && user.isVerified();
         String verifiedLabel = getString(verified ? R.string.verified_badge : R.string.unverified_badge);
-        String emailSub = !emailAddress.isEmpty()
-                ? getString(R.string.profile_member_since_status, emailAddress, verifiedLabel)
-                : verifiedLabel;
+        String phoneSub = !phone.isEmpty()
+                ? getString(R.string.profile_member_since_status, phone, verifiedLabel)
+                : getString(R.string.profile_row_phone_missing);
         addRowCard(
                 container,
-                R.drawable.ic_email,
-                getString(R.string.profile_row_email_verified),
-                emailSub,
+                R.drawable.ic_phone,
+                getString(R.string.profile_row_phone_title),
+                phoneSub,
                 verified ? R.drawable.ic_check_circle : R.drawable.ic_warning_circle,
                 verified ? R.color.status_success : R.color.status_warning,
-                true,
-                canEditProfile ? v -> navigator().openEditProfile() : null
+                false,
+                phone.isEmpty() && canEditProfile ? v -> navigator().openEditProfile() : null
         );
 
         String createdAtFormatted = user != null && !TextUtils.isEmpty(user.getCreatedAt())
@@ -626,21 +601,32 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         String fullName = user != null ? user.getFullName() : "";
         binding.tvProfileName.setText(!fullName.isEmpty() ? fullName : getString(R.string.account_title));
 
-        String subtitle;
-        if (user != null && !TextUtils.isEmpty(user.getEmail())) {
-            subtitle = user.getEmail();
-        } else if (user != null && !TextUtils.isEmpty(user.getPhone())) {
-            subtitle = user.getPhone();
-        } else {
-            subtitle = "";
-        }
+        String email = user != null && !TextUtils.isEmpty(user.getEmail()) ? user.getEmail() : "";
+        String phone = user != null && !TextUtils.isEmpty(user.getPhone()) ? user.getPhone() : "";
+        String subtitle = !email.isEmpty() ? email : phone;
         binding.tvProfileEmail.setText(subtitle);
-        binding.tvProfileEmail.setVisibility(subtitle.isEmpty() ? View.GONE : View.VISIBLE);
+        binding.layoutProfileEmail.setVisibility(subtitle.isEmpty() ? View.GONE : View.VISIBLE);
+
+        boolean verified = user != null && user.isVerified();
+        if (!email.isEmpty()) {
+            binding.ivEmailVerified.setVisibility(View.VISIBLE);
+            binding.ivEmailVerified.setImageResource(
+                    verified ? R.drawable.ic_check_circle : R.drawable.ic_warning_circle
+            );
+            binding.ivEmailVerified.setColorFilter(ContextCompat.getColor(
+                    requireContext(),
+                    verified ? R.color.status_success : R.color.status_warning
+            ));
+            binding.ivEmailVerified.setContentDescription(
+                    getString(verified ? R.string.verified_badge : R.string.unverified_badge)
+            );
+        } else {
+            binding.ivEmailVerified.setVisibility(View.GONE);
+        }
 
         int completion = computeCompletionPercent(user);
         binding.tvCompletionBadge.setText(getString(R.string.profile_completion_format, completion));
 
-        boolean verified = user != null && user.isVerified();
         binding.tvBadgeVerified.setText(verified ? R.string.verified_badge : R.string.unverified_badge);
         binding.tvBadgeVerified.setBackgroundResource(verified ? R.drawable.bg_pill_mint : R.drawable.bg_pill_amber);
         binding.tvBadgeVerified.setTextColor(ContextCompat.getColor(
