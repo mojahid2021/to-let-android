@@ -1,6 +1,10 @@
 package com.mojahid.to_let.data.remote.dto;
 
+import androidx.annotation.Nullable;
+
 import com.google.gson.annotations.SerializedName;
+
+import java.util.List;
 
 public class UserDto {
     @SerializedName("id")
@@ -29,6 +33,9 @@ public class UserDto {
 
     @SerializedName("createdAt")
     private String createdAt;
+
+    @SerializedName("permissions")
+    private List<String> permissions;
 
     public UserDto() {
     }
@@ -108,5 +115,10 @@ public class UserDto {
 
     public String getCreatedAt() {
         return createdAt;
+    }
+
+    @Nullable
+    public List<String> getPermissions() {
+        return permissions;
     }
 }

@@ -110,6 +110,39 @@
     <string name="tab_apps">Apps</string>
 
     <!-- Profile / Account -->
+    <string name="profile_my_title">My Profile</string>
+    <string name="profile_completion_format">%1$d%% Complete</string>
+    <string name="profile_edit_cd">Edit profile</string>
+    <string name="profile_settings_cd">Account settings</string>
+    <string name="profile_section_details">Account Details</string>
+    <string name="profile_section_activity">My Activity</string>
+    <string name="profile_section_support">Support &amp; Legal</string>
+    <string name="profile_row_email_verified">Email &amp; Verification</string>
+    <string name="profile_row_phone_missing">Tap to update your profile info</string>
+    <string name="profile_row_password_sub">Update your sign-in password</string>
+    <string name="profile_row_upgrade_sub">Verify your NID to list buildings</string>
+    <string name="profile_role_admin">Admin</string>
+    <string name="profile_status_active">Active</string>
+    <string name="profile_status_inactive">Inactive</string>
+    <string name="profile_member_since_status">%1$s · %2$s</string>
+    <string name="profile_cta_manage_buildings">Manage Buildings</string>
+    <string name="profile_cta_rent_out">Rent Out a Flat</string>
+    <string name="profile_cta_edit">Edit Profile</string>
+    <string name="profile_row_dashboard_sub">Tours, applications &amp; inquiries</string>
+    <string name="profile_row_saved_empty_sub">No properties saved yet</string>
+    <plurals name="profile_saved_count_sub">
+        <item quantity="one">%1$d property saved</item>
+        <item quantity="other">%1$d properties saved</item>
+    </plurals>
+    <string name="profile_row_explore_sub">Browse buildings &amp; flats in Dhaka</string>
+    <string name="profile_row_list_home_sub">Publish properties on To-Let</string>
+    <string name="profile_row_how_sub">Tour first, apply online</string>
+    <string name="profile_row_faq_sub">Common renting questions</string>
+    <string name="profile_row_about_sub">Learn about To-Let</string>
+    <string name="profile_row_contact_sub">Send a message to our team</string>
+    <string name="profile_row_terms_sub">Rules &amp; rental guidelines</string>
+    <string name="profile_row_privacy_sub">How we protect your data</string>
+    <string name="profile_row_email_sub">hello@tolet.example</string>
     <string name="profile_header_title">Account</string>
     <string name="verified_badge">Verified</string>
     <string name="unverified_badge">Unverified</string>

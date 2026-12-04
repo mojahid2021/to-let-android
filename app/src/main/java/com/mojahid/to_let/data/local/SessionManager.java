@@ -108,9 +108,13 @@ public class SessionManager {
     public boolean saveUserOnly(@NonNull UserDto user) {
         synchronized (lock) {
             cachedUser = user;
-            return prefs.edit()
-                    .putString(KEY_USER_JSON, gson.toJson(user))
-                    .commit();
+            SharedPreferences.Editor editor = prefs.edit()
+                    .putString(KEY_USER_JSON, gson.toJson(user));
+            if (user.getPermissions() != null) {
+                cachedPermissions = user.getPermissions();
+                editor.putString(KEY_PERMISSIONS_JSON, gson.toJson(cachedPermissions));
+            }
+            return editor.commit();
         }
     }
 

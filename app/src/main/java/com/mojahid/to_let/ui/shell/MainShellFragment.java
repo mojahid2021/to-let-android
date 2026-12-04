@@ -10,11 +10,18 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.mojahid.to_let.R;
+import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.databinding.FragmentMainShellBinding;
+import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.account.AccountFragment;
+import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.dashboard.DashboardFragment;
 import com.mojahid.to_let.ui.saved.SavedHomesFragment;
 import com.mojahid.to_let.ui.tenant.home.TenantHomeFragment;
@@ -32,6 +39,7 @@ public class MainShellFragment extends Fragment {
     private static final String STATE_TAB_INDEX = "state_tab_index";
 
     private FragmentMainShellBinding binding;
+    private SessionManager sessionManager;
     private int currentTab = TAB_HOME;
     private View[] navItems;
     private TextView[] navLabels;
@@ -40,6 +48,27 @@ public class MainShellFragment extends Fragment {
 
     public static MainShellFragment newInstance() {
         return new MainShellFragment();
+    }
+
+    @Override
+    public void onCreate(@Nullable Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getChildFragmentManager().registerFragmentLifecycleCallbacks(
+                new FragmentManager.FragmentLifecycleCallbacks() {
+                    @Override
+                    public void onFragmentViewCreated(
+                            @NonNull FragmentManager fm,
+                            @NonNull Fragment f,
+                            @NonNull View v,
+                            @Nullable Bundle savedInstanceState
+                    ) {
+                        if (f.getId() == R.id.shell_content_container && !(f instanceof FullBleedStatusBar)) {
+                            applyTopStatusBarPadding(v);
+                        }
+                    }
+                },
+                false
+        );
     }
 
     @Nullable
@@ -56,8 +85,12 @@ public class MainShellFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        sessionManager = ((ToLetApplication) requireActivity().getApplication()).getSessionManager();
         if (savedInstanceState != null) {
             currentTab = savedInstanceState.getInt(STATE_TAB_INDEX, TAB_HOME);
+        }
+        if (currentTab == TAB_ACCOUNT && !sessionManager.hasToken()) {
+            currentTab = TAB_HOME;
         }
 
         fontRegular = ResourcesCompat.getFont(requireContext(), R.font.archivo);
@@ -84,6 +117,12 @@ public class MainShellFragment extends Fragment {
 
     public void selectTab(int tab) {
         if (binding == null || tab < TAB_HOME || tab > TAB_ACCOUNT) return;
+        if (tab == TAB_ACCOUNT && sessionManager != null && !sessionManager.hasToken()) {
+            if (getActivity() instanceof AppNavigator) {
+                ((AppNavigator) getActivity()).openLoginForAccount();
+            }
+            return;
+        }
         boolean shown = getChildFragmentManager().findFragmentById(R.id.shell_content_container) != null;
         if (tab == currentTab && shown) return;
 
@@ -116,6 +155,12 @@ public class MainShellFragment extends Fragment {
         return currentTab;
     }
 
+    @Nullable
+    public Fragment getCurrentTabFragment() {
+        if (!isAdded()) return null;
+        return getChildFragmentManager().findFragmentById(R.id.shell_content_container);
+    }
+
     private void showTab(int tab) {
         showTab(tab, false);
     }
@@ -136,9 +181,36 @@ public class MainShellFragment extends Fragment {
 
         getChildFragmentManager()
                 .beginTransaction()
-                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .setReorderingAllowed(true)
+                .setCustomAnimations(R.anim.tab_fade_in, R.anim.tab_fade_out)
                 .replace(R.id.shell_content_container, fragment)
                 .commit();
+    }
+
+    private void applyTopStatusBarPadding(@NonNull View target) {
+        final int baseTop = target.getPaddingTop();
+        WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(
+                requireActivity().getWindow().getDecorView()
+        );
+        if (rootInsets != null) {
+            int top = rootInsets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
+            target.setPadding(
+                    target.getPaddingLeft(),
+                    baseTop + top,
+                    target.getPaddingRight(),
+                    target.getPaddingBottom()
+            );
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(target, (v, insets) -> {
+            int top = insets.getInsets(WindowInsetsCompat.Type.systemBars()).top;
+            v.setPadding(
+                    v.getPaddingLeft(),
+                    baseTop + top,
+                    v.getPaddingRight(),
+                    v.getPaddingBottom()
+            );
+            return insets;
+        });
     }
 
     @Override

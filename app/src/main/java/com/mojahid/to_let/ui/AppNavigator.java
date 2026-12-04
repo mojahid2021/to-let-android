@@ -17,6 +17,8 @@ public interface AppNavigator extends AuthNavigator {
 
     void switchShellTab(int tabIndex);
 
+    void openLoginForAccount();
+
     void openExploreSearch();
 
     void openDrawerMenu();

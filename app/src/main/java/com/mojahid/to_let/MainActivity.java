@@ -58,15 +58,20 @@ import java.util.List;
 public class MainActivity extends AppCompatActivity implements AppNavigator {
 
     private static final String TAG_MAIN_SHELL = "main_shell";
+    private static final String STATE_PENDING_ACCOUNT = "state_pending_account";
 
     private DrawerLayout drawerLayout;
     private NavDrawerView navDrawerView;
     private View fragmentContainer;
     private OnBackPressedCallback drawerBackCallback;
+    private boolean pendingAccountAfterLogin = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (savedInstanceState != null) {
+            pendingAccountAfterLogin = savedInstanceState.getBoolean(STATE_PENDING_ACCOUNT, false);
+        }
         WindowCompat.enableEdgeToEdge(getWindow());
         setContentView(R.layout.activity_main);
         configureSystemBarsAppearance();
@@ -84,7 +89,7 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
         ViewCompat.setOnApplyWindowInsetsListener(drawerLayout, (v, insets) -> {
             Insets contentInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime());
-            int topPadding = isCurrentFragmentFullBleed() ? 0 : contentInsets.top;
+            int topPadding = isContainerFullBleed() ? 0 : contentInsets.top;
             fragmentContainer.setPadding(contentInsets.left, topPadding, contentInsets.right, contentInsets.bottom);
 
             Insets barInsets = insets.getInsets(WindowInsetsCompat.Type.systemBars());
@@ -102,12 +107,12 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
                 new FragmentManager.FragmentLifecycleCallbacks() {
                     @Override
                     public void onFragmentStarted(@NonNull FragmentManager fm, @NonNull Fragment f) {
-                        if (f.getId() == R.id.fragment_container) {
+                        if (f.getId() == R.id.fragment_container || f.getId() == R.id.shell_content_container) {
                             syncSystemBarsForCurrentFragment();
                         }
                     }
                 },
-                false
+                true
         );
 
         drawerBackCallback = new OnBackPressedCallback(false) {
@@ -141,6 +146,10 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         });
 
         getSupportFragmentManager().addOnBackStackChangedListener(() -> {
+            if (getSupportFragmentManager().getBackStackEntryCount() == 0
+                    && !((ToLetApplication) getApplication()).getSessionManager().hasToken()) {
+                pendingAccountAfterLogin = false;
+            }
             syncDrawerLockMode();
             syncSystemBarsForCurrentFragment();
         });
@@ -228,12 +237,31 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         pushFragment(ForgotPasswordFragment.newInstance());
     }
 
-    /** After signing in, return to the screen that asked for it; otherwise open Account. */
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_PENDING_ACCOUNT, pendingAccountAfterLogin);
+    }
+
+    /** After signing in, open Account if that triggered login; otherwise return to the caller. */
     @Override
     public void navigateToProfile() {
         FragmentManager fm = getSupportFragmentManager();
-        if (fm.getBackStackEntryCount() > 0) {
-            fm.popBackStack();
+        if (pendingAccountAfterLogin) {
+            pendingAccountAfterLogin = false;
+            switchShellTab(MainShellFragment.TAB_ACCOUNT);
+        } else if (fm.getBackStackEntryCount() > 0) {
+            while (fm.getBackStackEntryCount() > 0) {
+                Fragment top = fm.findFragmentById(R.id.fragment_container);
+                if (top instanceof LoginFragment
+                        || top instanceof RegisterFragment
+                        || top instanceof VerifyOtpFragment
+                        || top instanceof ForgotPasswordFragment) {
+                    fm.popBackStackImmediate();
+                } else {
+                    break;
+                }
+            }
         } else {
             switchShellTab(MainShellFragment.TAB_ACCOUNT);
         }
@@ -273,6 +301,12 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
 
     @Override
     public void switchShellTab(int tabIndex) {
+        if (tabIndex == MainShellFragment.TAB_ACCOUNT
+                && !((ToLetApplication) getApplication()).getSessionManager().hasToken()) {
+            openLoginForAccount();
+            return;
+        }
+        pendingAccountAfterLogin = false;
         closeDrawerIfOpen();
         clearBackStack();
         MainShellFragment shell = findOrAttachMainShell();
@@ -281,7 +315,14 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openLoginForAccount() {
+        pendingAccountAfterLogin = true;
+        navigateToLogin(null);
+    }
+
+    @Override
     public void openExploreSearch() {
+        pendingAccountAfterLogin = false;
         closeDrawerIfOpen();
         clearBackStack();
         MainShellFragment shell = findOrAttachMainShell();
@@ -498,37 +539,57 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         }
     }
 
-    private boolean isCurrentFragmentFullBleed() {
+    private boolean isContainerFullBleed() {
         Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
-        return current instanceof FullBleedStatusBar;
+        return current instanceof FullBleedStatusBar || current instanceof MainShellFragment;
+    }
+
+    private boolean isStatusBarDarkBackground() {
+        Fragment current = getSupportFragmentManager().findFragmentById(R.id.fragment_container);
+        if (current instanceof FullBleedStatusBar) {
+            return true;
+        }
+        if (current instanceof MainShellFragment) {
+            return ((MainShellFragment) current).getCurrentTabFragment() instanceof FullBleedStatusBar;
+        }
+        return false;
     }
 
     private void syncSystemBarsForCurrentFragment() {
         configureSystemBarsAppearance();
         if (drawerLayout == null || fragmentContainer == null) return;
         WindowInsetsCompat rootInsets = ViewCompat.getRootWindowInsets(drawerLayout);
+        boolean paddingChanged = false;
         if (rootInsets != null) {
             Insets contentInsets = rootInsets.getInsets(
                     WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.ime()
             );
-            int topPadding = isCurrentFragmentFullBleed() ? 0 : contentInsets.top;
-            fragmentContainer.setPadding(
-                    contentInsets.left,
-                    topPadding,
-                    contentInsets.right,
-                    contentInsets.bottom
-            );
+            int topPadding = isContainerFullBleed() ? 0 : contentInsets.top;
+            if (fragmentContainer.getPaddingLeft() != contentInsets.left
+                    || fragmentContainer.getPaddingTop() != topPadding
+                    || fragmentContainer.getPaddingRight() != contentInsets.right
+                    || fragmentContainer.getPaddingBottom() != contentInsets.bottom) {
+                fragmentContainer.setPadding(
+                        contentInsets.left,
+                        topPadding,
+                        contentInsets.right,
+                        contentInsets.bottom
+                );
+                paddingChanged = true;
+            }
         }
-        ViewCompat.requestApplyInsets(drawerLayout);
+        if (paddingChanged) {
+            ViewCompat.requestApplyInsets(drawerLayout);
+        }
     }
 
     private void configureSystemBarsAppearance() {
         int nightModeFlags = getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK;
         boolean isLightMode = nightModeFlags != Configuration.UI_MODE_NIGHT_YES;
-        boolean fullBleed = isCurrentFragmentFullBleed();
+        boolean darkBg = isStatusBarDarkBackground();
         WindowInsetsControllerCompat insetsController =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        insetsController.setAppearanceLightStatusBars(!fullBleed && isLightMode);
+        insetsController.setAppearanceLightStatusBars(!darkBg && isLightMode);
         insetsController.setAppearanceLightNavigationBars(isLightMode);
     }
 }
