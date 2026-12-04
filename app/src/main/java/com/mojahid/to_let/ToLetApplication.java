@@ -58,7 +58,7 @@ public class ToLetApplication extends Application {
         ApiClient apiClient = new ApiClient(sessionManager, gson);
         ApiErrorParser errorParser = new ApiErrorParser(gson);
 
-        authRepository = new AuthRepository(apiClient.getAuthApiService(), sessionManager, errorParser);
+        authRepository = new AuthRepository(apiClient.getAuthApiService(), sessionManager, errorParser, sessionEventBus);
         userRepository = new UserRepository(apiClient.getUserApiService(), sessionManager, errorParser, sessionEventBus);
         mediaRepository = new MediaRepository(apiClient.getMediaApiService(), sessionManager, errorParser, sessionEventBus);
         propertyRepository = new PropertyRepository(apiClient.getPropertyApiService(), sessionManager, errorParser, sessionEventBus);

@@ -74,7 +74,8 @@ public class SectionFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         int section = requireArguments().getInt(ARG_SECTION, SECTION_TOURS);
-        SessionManager sessionManager = ((ToLetApplication) requireActivity().getApplication()).getSessionManager();
+        ToLetApplication app = (ToLetApplication) requireActivity().getApplication();
+        SessionManager sessionManager = app.getSessionManager();
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
@@ -83,7 +84,22 @@ public class SectionFragment extends Fragment {
                 getString(R.string.dashboard_title)
         );
 
+        bindSectionPages(section, sessionManager);
+        app.getSessionEventBus().getSessionVersion().observe(getViewLifecycleOwner(), version -> {
+            if (binding != null && version != null && version > 0) {
+                bindSectionPages(section, sessionManager);
+            }
+        });
+    }
+
+    private void bindSectionPages(int section, @NonNull SessionManager sessionManager) {
+        List<Page> previous = new ArrayList<>(pages);
         buildPages(section, sessionManager);
+        if (samePages(previous, pages) && !tabViews.isEmpty()) {
+            return;
+        }
+        tabViews.clear();
+        binding.sectionTabs.removeAllViews();
         if (pages.size() > 1) {
             binding.sectionTabs.setVisibility(View.VISIBLE);
             for (int i = 0; i < pages.size(); i++) {
@@ -93,10 +109,20 @@ public class SectionFragment extends Fragment {
                 tabViews.add(tab);
                 binding.sectionTabs.addView(tab);
             }
+        } else {
+            binding.sectionTabs.setVisibility(View.GONE);
         }
         if (!pages.isEmpty()) {
             selectPage(0);
         }
+    }
+
+    private static boolean samePages(@NonNull List<Page> a, @NonNull List<Page> b) {
+        if (a.size() != b.size()) return false;
+        for (int i = 0; i < a.size(); i++) {
+            if (a.get(i).labelRes != b.get(i).labelRes) return false;
+        }
+        return true;
     }
 
     private void selectPage(int position) {
@@ -126,10 +152,18 @@ public class SectionFragment extends Fragment {
                 }
                 break;
             case SECTION_PROPERTIES:
-                pages.add(new Page(R.string.section_title_properties, LandlordBuildingsFragment::newInstance));
+                if (sessionManager.hasAnyPermission(
+                        PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
+                        PermissionConstants.PROPERTY_CREATE)) {
+                    pages.add(new Page(R.string.section_title_properties, LandlordBuildingsFragment::newInstance));
+                }
                 break;
             case SECTION_INQUIRIES:
-                pages.add(new Page(R.string.section_title_inquiries, MessagesFragment::newInstance));
+                if (sessionManager.hasAnyPermission(
+                        PermissionConstants.INQUIRY_MY_THREADS_VIEW,
+                        PermissionConstants.INQUIRY_THREAD_CREATE)) {
+                    pages.add(new Page(R.string.section_title_inquiries, MessagesFragment::newInstance));
+                }
                 break;
             case SECTION_DEPOSITS:
                 if (sessionManager.hasPermission(PermissionConstants.DEPOSIT_MY_VIEW)) {
@@ -152,10 +186,11 @@ public class SectionFragment extends Fragment {
                 if (sessionManager.hasPermission(PermissionConstants.BILL_MY_BILLS_VIEW)) {
                     pages.add(new Page(R.string.bills_section_mine, BillsFragment::newMine));
                 }
-                if (pages.isEmpty() || sessionManager.hasAnyPermission(
+                if (sessionManager.hasAnyPermission(
                         PermissionConstants.BILL_BILL_VIEW,
                         PermissionConstants.BILL_SUMMARY_VIEW,
                         PermissionConstants.BILL_RENTAL_VIEW,
+                        PermissionConstants.BILL_RENT_GENERATE,
                         PermissionConstants.BILL_BILL_CREATE)) {
                     pages.add(new Page(R.string.section_tab_for_my_properties, BillsFragment::newInstance));
                 }

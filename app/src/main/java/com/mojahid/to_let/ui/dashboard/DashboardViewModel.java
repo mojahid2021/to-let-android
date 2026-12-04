@@ -22,6 +22,7 @@ import com.mojahid.to_let.data.remote.dto.MaintenanceDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.data.repository.ApiResult;
+import com.mojahid.to_let.data.repository.AuthRepository;
 import com.mojahid.to_let.data.repository.BillRepository;
 import com.mojahid.to_let.data.repository.BookingRepository;
 import com.mojahid.to_let.data.repository.DashboardRepository;
@@ -34,6 +35,8 @@ import com.mojahid.to_let.data.repository.TourRepository;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -153,6 +156,7 @@ public class DashboardViewModel extends AndroidViewModel {
     }
 
     private final SessionManager sessionManager;
+    private final AuthRepository authRepository;
     private final DashboardRepository dashboardRepository;
     private final BillRepository billRepository;
     private final TourRepository tourRepository;
@@ -167,12 +171,14 @@ public class DashboardViewModel extends AndroidViewModel {
     private final MutableLiveData<DashboardSnapshot> snapshot = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
+    private List<String> lastLoadedPermissions = Collections.emptyList();
     private int refreshToken = 0;
 
     public DashboardViewModel(@NonNull Application application) {
         super(application);
         ToLetApplication app = (ToLetApplication) application;
         sessionManager = app.getSessionManager();
+        authRepository = app.getAuthRepository();
         dashboardRepository = app.getDashboardRepository();
         billRepository = app.getBillRepository();
         tourRepository = app.getTourRepository();
@@ -204,6 +210,37 @@ public class DashboardViewModel extends AndroidViewModel {
         }
 
         final int token = ++refreshToken;
+        if (sessionManager.getPermissions().isEmpty()) {
+            loading.setValue(true);
+            errorMessage.setValue(null);
+            authRepository.fetchMe(result -> {
+                if (token != refreshToken) return;
+                reloadPermissionGatedData(token);
+            });
+            return;
+        }
+
+        reloadPermissionGatedData(token);
+        authRepository.fetchMe(result -> {
+            // SessionEventBus notifies observers if effective permissions changed.
+        });
+    }
+
+    public void reloadPermissionGatedData() {
+        if (!sessionManager.hasToken()) {
+            loading.setValue(false);
+            errorMessage.setValue(null);
+            return;
+        }
+        List<String> current = new ArrayList<>(sessionManager.getPermissions());
+        if (current.equals(lastLoadedPermissions) && snapshot.getValue() != null) {
+            return;
+        }
+        reloadPermissionGatedData(++refreshToken);
+    }
+
+    private void reloadPermissionGatedData(int token) {
+        lastLoadedPermissions = new ArrayList<>(sessionManager.getPermissions());
         synchronized (state) {
             state.landlordMode = sessionManager.hasAnyPermission(
                     PermissionConstants.DASHBOARD_LANDLORD_VIEW,

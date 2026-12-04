@@ -77,7 +77,8 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        sessionManager = ((ToLetApplication) requireActivity().getApplication()).getSessionManager();
+        ToLetApplication app = (ToLetApplication) requireActivity().getApplication();
+        sessionManager = app.getSessionManager();
         if (!sessionManager.hasToken()) {
             redirectToHome();
             return;
@@ -122,6 +123,11 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         viewModel.getProfile().observe(getViewLifecycleOwner(), user -> {
             if (binding != null && sessionManager.hasToken()) {
                 render(user != null ? user : sessionManager.getUser());
+            }
+        });
+        app.getSessionEventBus().getSessionVersion().observe(getViewLifecycleOwner(), version -> {
+            if (binding != null && sessionManager.hasToken() && version != null && version > 0) {
+                render(sessionManager.getUser());
             }
         });
         viewModel.getLoggingOut().observe(getViewLifecycleOwner(), loggingOut -> {
@@ -198,6 +204,13 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         LinearLayout container = binding.accountContainer;
         container.removeAllViews();
 
+        boolean canEditProfile = sessionManager.hasAnyPermission(
+                PermissionConstants.USER_PROFILE_UPDATE,
+                PermissionConstants.USER_PROFILE_VIEW
+        );
+        binding.btnProfileSettings.setVisibility(canEditProfile ? View.VISIBLE : View.GONE);
+        binding.btnEditName.setVisibility(canEditProfile ? View.VISIBLE : View.GONE);
+
         // Section 1: Account Details (direct single cards on canvas, no outer background card)
         addSectionHeader(container, R.string.profile_section_details, false);
         String fullName = user != null ? user.getFullName() : "";
@@ -217,10 +230,10 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 R.drawable.ic_person_outline,
                 getString(R.string.profile_personal_details),
                 personalSub,
-                R.drawable.ic_edit,
+                canEditProfile ? R.drawable.ic_edit : R.drawable.ic_person_outline,
                 R.color.text_muted,
                 false,
-                v -> navigator().openEditProfile()
+                canEditProfile ? v -> navigator().openEditProfile() : null
         );
 
         String emailAddress = user != null && !TextUtils.isEmpty(user.getEmail())
@@ -239,7 +252,7 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 verified ? R.drawable.ic_check_circle : R.drawable.ic_warning_circle,
                 verified ? R.color.status_success : R.color.status_warning,
                 true,
-                v -> navigator().openEditProfile()
+                canEditProfile ? v -> navigator().openEditProfile() : null
         );
 
         String createdAtFormatted = user != null && !TextUtils.isEmpty(user.getCreatedAt())
@@ -303,8 +316,11 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
             );
         }
 
-        boolean isLandlord = isLandlordUser(user);
-        boolean canUpgradeLandlord = !isLandlord && sessionManager.hasAnyPermission(
+        boolean canManageProperties = sessionManager.hasAnyPermission(
+                PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
+                PermissionConstants.PROPERTY_CREATE
+        );
+        boolean canUpgradeLandlord = sessionManager.hasAnyPermission(
                 PermissionConstants.USER_UPGRADE_REQUEST_CREATE,
                 PermissionConstants.USER_UPGRADE_REQUEST_VIEW
         );
@@ -321,18 +337,23 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
             );
         }
 
-        if (isLandlord) {
-            addGradientCta(container, R.string.profile_cta_manage_buildings,
-                    v -> navigator().openMyProperties());
+        if (canManageProperties) {
+            if (sessionManager.hasPermission(PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW)) {
+                addGradientCta(container, R.string.profile_cta_manage_buildings,
+                        v -> navigator().openMyProperties());
+            } else {
+                addGradientCta(container, R.string.dashboard_landlord_btn_create,
+                        v -> navigator().openBuildingEditor(null));
+            }
         } else if (canUpgradeLandlord) {
             addGradientCta(container, R.string.profile_cta_rent_out,
                     v -> navigator().openBecomeLandlord());
-        } else {
+        } else if (canEditProfile) {
             addGradientCta(container, R.string.profile_cta_edit,
                     v -> navigator().openEditProfile());
         }
 
-        // Section 2: My Activity
+        // Section 2: My Activity (strictly permission-gated workspace links + public browse links)
         addSectionHeader(container, R.string.profile_section_activity, true);
         addRowCard(
                 container,
@@ -344,6 +365,170 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 false,
                 v -> navigator().openDashboard()
         );
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.TOUR_MY_REQUESTS_VIEW,
+                PermissionConstants.TOUR_LANDLORD_INBOX_VIEW,
+                PermissionConstants.TOUR_REQUEST_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_calendar_outline,
+                    getString(R.string.dashboard_tile_tours),
+                    getString(R.string.dashboard_sub_tours_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openTourRequests()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.BOOKING_MY_APPLICATIONS_VIEW,
+                PermissionConstants.BOOKING_LANDLORD_INBOX_VIEW,
+                PermissionConstants.BOOKING_APPLICATION_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_document,
+                    getString(R.string.dashboard_tile_applications),
+                    getString(R.string.dashboard_sub_apps_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openApplications()
+            );
+        }
+
+        if (canManageProperties) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_buildings,
+                    getString(R.string.dashboard_tile_properties),
+                    getString(R.string.dashboard_sub_properties_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openMyProperties()
+            );
+        }
+
+        if (sessionManager.hasPermission(PermissionConstants.DASHBOARD_LANDLORD_VIEW)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_dashboard,
+                    getString(R.string.landlord_dashboard_title),
+                    getString(R.string.dashboard_row_landlord_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openLandlordSummary()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.BILL_MY_BILLS_VIEW,
+                PermissionConstants.BILL_BILL_VIEW,
+                PermissionConstants.BILL_SUMMARY_VIEW,
+                PermissionConstants.BILL_RENTAL_VIEW,
+                PermissionConstants.BILL_RENT_GENERATE,
+                PermissionConstants.BILL_BILL_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_document_check,
+                    getString(R.string.dashboard_tile_bills),
+                    getString(R.string.profile_row_bills_sub),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openBills()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.DEPOSIT_MY_VIEW,
+                PermissionConstants.DEPOSIT_VIEW,
+                PermissionConstants.DEPOSIT_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_key,
+                    getString(R.string.deposits_title),
+                    getString(R.string.dashboard_row_deposits_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openDeposits()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.MAINTENANCE_MY_REQUESTS_VIEW,
+                PermissionConstants.MAINTENANCE_PROPERTY_REQUESTS_VIEW,
+                PermissionConstants.MAINTENANCE_REQUEST_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_settings,
+                    getString(R.string.maintenance_title),
+                    getString(R.string.dashboard_row_maintenance_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openMaintenance()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.INQUIRY_MY_THREADS_VIEW,
+                PermissionConstants.INQUIRY_THREAD_CREATE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_messages,
+                    getString(R.string.dashboard_tile_inquiries),
+                    getString(R.string.dashboard_sub_inquiries_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openInquiries()
+            );
+        }
+
+        if (sessionManager.hasPermission(PermissionConstants.NOTIFICATION_MY_NOTIFICATIONS_VIEW)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_bell,
+                    getString(R.string.notifications_title),
+                    getString(R.string.dashboard_row_notifications_default),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openNotifications()
+            );
+        }
+
+        if (sessionManager.hasPermission(PermissionConstants.SEARCH_SAVED_SEARCH_VIEW)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_search,
+                    getString(R.string.saved_searches_title),
+                    getString(R.string.dashboard_row_saved_searches_sub),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openSavedSearches()
+            );
+        }
+
+        if (sessionManager.hasPermission(PermissionConstants.REVIEW_RECEIVED_VIEW)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_check_circle,
+                    getString(R.string.reviews_received_title),
+                    getString(R.string.dashboard_row_reviews_sub),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openReviewsReceived()
+            );
+        }
+
         String savedSub = savedCount > 0
                 ? getResources().getQuantityString(R.plurals.profile_saved_count_sub, savedCount, savedCount)
                 : getString(R.string.profile_row_saved_empty_sub);
@@ -377,16 +562,6 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 true,
                 v -> navigator().switchShellTab(MainShellFragment.TAB_EXPLORE)
         );
-        addRowCard(
-                container,
-                R.drawable.ic_home_key,
-                getString(R.string.account_row_list_home),
-                getString(R.string.profile_row_list_home_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openListYourHome()
-        );
 
         // Sign out button below cards
         signOutButton = createSignOutButton();
@@ -398,8 +573,9 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
 
     @NonNull
     private String buildRenderSignature(@Nullable UserDto user, int savedCount) {
+        String permsKey = String.valueOf(sessionManager.getPermissions());
         if (user == null) {
-            return "null|" + savedCount + "|" + sessionManager.getPermissions().hashCode();
+            return "null|" + savedCount + "|" + permsKey;
         }
         return user.getId()
                 + "|" + user.getFullName()
@@ -407,19 +583,16 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 + "|" + user.getPhone()
                 + "|" + user.isVerified()
                 + "|" + user.isActive()
-                + "|" + user.getRole()
                 + "|" + user.getCreatedAt()
                 + "|" + savedCount
-                + "|" + sessionManager.getPermissions().hashCode();
+                + "|" + permsKey;
     }
 
-    private boolean isLandlordUser(@Nullable UserDto user) {
-        if (user != null && "LANDLORD".equalsIgnoreCase(user.getRole())) {
-            return true;
-        }
+    private boolean hasLandlordPermissions() {
         return sessionManager.hasAnyPermission(
                 PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
-                PermissionConstants.PROPERTY_CREATE
+                PermissionConstants.PROPERTY_CREATE,
+                PermissionConstants.DASHBOARD_LANDLORD_VIEW
         );
     }
 
@@ -475,7 +648,7 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 verified ? R.color.status_success_dark : R.color.status_warning_dark
         ));
 
-        if (isLandlordUser(user)) {
+        if (hasLandlordPermissions()) {
             binding.tvBadgeRole.setText(R.string.drawer_role_landlord);
         } else {
             binding.tvBadgeRole.setText(R.string.drawer_role_tenant);

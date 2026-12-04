@@ -54,8 +54,6 @@ public interface AppNavigator extends AuthNavigator {
 
     void openContact();
 
-    void openListYourHome();
-
     // Tenant visits and applications
     void openBookVisit(@NonNull PropertyDto property, @NonNull FlatDto flat);
 

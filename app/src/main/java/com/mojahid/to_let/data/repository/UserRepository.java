@@ -39,6 +39,9 @@ public class UserRepository extends BaseRepository {
         enqueue(api.getProfile(), true, result -> {
             if (result.isSuccess() && result.getData() != null) {
                 sessionManager.saveUserOnly(result.getData());
+                if (result.getData().getPermissions() != null) {
+                    sessionEventBus.emitSessionUpdated();
+                }
             }
             callback.onComplete(result);
         });
@@ -52,6 +55,9 @@ public class UserRepository extends BaseRepository {
         enqueue(api.updateProfile(new UpdateProfileRequest(firstName, lastName)), true, result -> {
             if (result.isSuccess() && result.getData() != null) {
                 sessionManager.saveUserOnly(result.getData());
+                if (result.getData().getPermissions() != null) {
+                    sessionEventBus.emitSessionUpdated();
+                }
             }
             callback.onComplete(result);
         });

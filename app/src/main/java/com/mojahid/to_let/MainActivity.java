@@ -44,7 +44,6 @@ import com.mojahid.to_let.ui.landlord.FlatEditorFragment;
 import com.mojahid.to_let.ui.landlord.LandlordSummaryFragment;
 import com.mojahid.to_let.ui.announcements.AnnouncementsFragment;
 import com.mojahid.to_let.ui.notifications.NotificationsFragment;
-import com.mojahid.to_let.ui.listing.ListYourHomeFragment;
 import com.mojahid.to_let.ui.messages.ChatFragment;
 import com.mojahid.to_let.ui.neighborhoods.NeighborhoodDetailFragment;
 import com.mojahid.to_let.ui.neighborhoods.NeighborhoodsFragment;
@@ -171,6 +170,13 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
                         msg
                 );
                 navigateToLogin(msg);
+            }
+        });
+        app.getSessionEventBus().getSessionVersion().observe(this, version -> {
+            if (version != null && version > 0
+                    && drawerLayout != null
+                    && drawerLayout.isDrawerOpen(GravityCompat.START)) {
+                bindDrawerMenu();
             }
         });
 
@@ -388,11 +394,6 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     @Override
     public void openContact() {
         pushFragment(ContactFragment.newInstance());
-    }
-
-    @Override
-    public void openListYourHome() {
-        pushFragment(ListYourHomeFragment.newInstance());
     }
 
     @Override

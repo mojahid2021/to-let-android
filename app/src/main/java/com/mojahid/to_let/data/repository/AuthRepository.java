@@ -2,6 +2,7 @@ package com.mojahid.to_let.data.repository;
 
 import androidx.annotation.NonNull;
 
+import com.mojahid.to_let.data.local.SessionEventBus;
 import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.ApiErrorParser;
 import com.mojahid.to_let.data.remote.AuthApiService;
@@ -31,15 +32,18 @@ public class AuthRepository {
     private final AuthApiService api;
     private final SessionManager sessionManager;
     private final ApiErrorParser errorParser;
+    private final SessionEventBus sessionEventBus;
 
     public AuthRepository(
             @NonNull AuthApiService api,
             @NonNull SessionManager sessionManager,
-            @NonNull ApiErrorParser errorParser
+            @NonNull ApiErrorParser errorParser,
+            @NonNull SessionEventBus sessionEventBus
     ) {
         this.api = api;
         this.sessionManager = sessionManager;
         this.errorParser = errorParser;
+        this.sessionEventBus = sessionEventBus;
     }
 
     public void register(
@@ -65,8 +69,7 @@ public class AuthRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     AuthResponse body = response.body();
                     if (body.getToken() != null && !body.getToken().isEmpty()) {
-                        sessionManager.saveAuthSession(body.getToken(), body.getUser());
-                        callback.onComplete(AuthResult.success(body));
+                        completeSessionEstablishment(body, callback);
                     } else {
                         callback.onComplete(AuthResult.error(500, "Server did not return an access token."));
                     }
@@ -98,8 +101,7 @@ public class AuthRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     AuthResponse body = response.body();
                     if (body.getToken() != null && !body.getToken().isEmpty()) {
-                        sessionManager.saveAuthSession(body.getToken(), body.getUser());
-                        callback.onComplete(AuthResult.success(body));
+                        completeSessionEstablishment(body, callback);
                     } else {
                         callback.onComplete(AuthResult.error(500, "Server did not return an access token."));
                     }
@@ -121,6 +123,21 @@ public class AuthRepository {
         });
     }
 
+    private void completeSessionEstablishment(
+            @NonNull AuthResponse body,
+            @NonNull ResultCallback<AuthResponse> callback
+    ) {
+        sessionManager.saveAuthSession(body.getToken(), body.getUser());
+        sessionEventBus.emitSessionUpdated();
+        fetchMe(meResult -> {
+            if (meResult.getStatus() == AuthResult.Status.UNAUTHORIZED) {
+                callback.onComplete(AuthResult.unauthorized(meResult.getMessage()));
+            } else {
+                callback.onComplete(AuthResult.success(body));
+            }
+        });
+    }
+
     public void fetchMe(@NonNull ResultCallback<MeResponse> callback) {
         api.getMe().enqueue(new Callback<>() {
             @Override
@@ -128,12 +145,14 @@ public class AuthRepository {
                 if (response.isSuccessful() && response.body() != null) {
                     MeResponse body = response.body();
                     sessionManager.updateProfile(body);
+                    sessionEventBus.emitSessionUpdated();
                     callback.onComplete(AuthResult.success(body));
                     return;
                 }
                 ApiError err = errorParser.parse(response);
                 if (err.getStatusCode() == 401) {
                     sessionManager.clearSession();
+                    sessionEventBus.emitSessionUpdated();
                     callback.onComplete(AuthResult.unauthorized(err.getMessage()));
                 } else {
                     callback.onComplete(AuthResult.error(err.getStatusCode(), err.getMessage()));
@@ -152,6 +171,7 @@ public class AuthRepository {
             @Override
             public void onResponse(@NonNull Call<MessageResponse> call, @NonNull Response<MessageResponse> response) {
                 sessionManager.clearSession();
+                sessionEventBus.emitSessionUpdated();
                 if (response.isSuccessful() && response.body() != null) {
                     callback.onComplete(AuthResult.success(response.body()));
                     return;
@@ -185,12 +205,14 @@ public class AuthRepository {
                         if (response.isSuccessful() && response.body() != null) {
                             // Server revokes every issued token after password change.
                             sessionManager.clearSession();
+                            sessionEventBus.emitSessionUpdated();
                             callback.onComplete(AuthResult.success(response.body()));
                             return;
                         }
                         ApiError err = errorParser.parse(response);
                         if (err.getStatusCode() == 401) {
                             sessionManager.clearSession();
+                            sessionEventBus.emitSessionUpdated();
                             callback.onComplete(AuthResult.unauthorized(err.getMessage()));
                         } else {
                             callback.onComplete(AuthResult.error(err.getStatusCode(), err.getMessage()));
@@ -219,6 +241,7 @@ public class AuthRepository {
             public void onResponse(@NonNull Call<MessageResponse> call, @NonNull Response<MessageResponse> response) {
                 if (response.isSuccessful() && response.body() != null) {
                     sessionManager.clearSession();
+                    sessionEventBus.emitSessionUpdated();
                     callback.onComplete(AuthResult.success(response.body()));
                     return;
                 }

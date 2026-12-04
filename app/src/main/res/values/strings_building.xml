@@ -1,13 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Building detail flats section: website "Flats in this building" copy. -->
 <resources>
+    <string name="building_flats_overline">Units &amp; availability</string>
     <string name="building_flats_heading">Flats in this building (%1$d)</string>
-    <string name="building_flats_hint">Select any flat to inspect its full details and photos.</string>
+    <string name="building_flats_hint">Tap any unit to inspect photos, floor details, and schedule a visit.</string>
     <string name="building_filter_all">All (%1$d)</string>
     <string name="building_filter_available">Available (%1$d)</string>
+    <string name="building_floor_all">All floors</string>
+    <string name="building_floor_chip">Floor %1$d</string>
+    <string name="building_flats_empty">No flats have been added to this building yet.</string>
     <string name="building_flats_filter_empty">No flats match the current filter.</string>
     <string name="building_available_count">%1$d available</string>
     <string name="building_fully_rented">Fully rented</string>
+    <string name="building_flat_card_title">Flat %1$s</string>
+    <string name="building_flat_floor_badge">Fl %1$d</string>
+    <string name="building_flat_from_date">From %1$s</string>
+    <string name="building_flat_ready_visit">Ready to visit</string>
+    <string name="building_flat_occupied">Currently occupied</string>
+    <string name="building_flat_seats_suffix">%1$d seats</string>
+    <string name="building_flat_inspect">Inspect</string>
+    <string name="building_flat_view">Details</string>
+    <string name="building_apply_card_title">Apply for multiple flats</string>
     <string name="building_apply_flats">Apply for flats</string>
     <string name="building_apply_note">Request a tour first. After your confirmed tour time has passed, you can apply for 1 to 10 available flats in this building.</string>
     <string name="visit_requested_title">Tour requested</string>

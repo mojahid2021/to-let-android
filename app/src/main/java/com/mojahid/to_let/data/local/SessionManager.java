@@ -84,8 +84,17 @@ public class SessionManager {
 
             if (user != null) {
                 editor.putString(KEY_USER_JSON, gson.toJson(user));
+                if (user.getPermissions() != null) {
+                    cachedPermissions = user.getPermissions();
+                    editor.putString(KEY_PERMISSIONS_JSON, gson.toJson(cachedPermissions));
+                } else {
+                    cachedPermissions = null;
+                    editor.remove(KEY_PERMISSIONS_JSON);
+                }
             } else {
                 editor.remove(KEY_USER_JSON);
+                cachedPermissions = null;
+                editor.remove(KEY_PERMISSIONS_JSON);
             }
 
             return editor.commit();

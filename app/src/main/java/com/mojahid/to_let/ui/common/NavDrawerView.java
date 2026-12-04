@@ -84,7 +84,8 @@ public class NavDrawerView extends LinearLayout {
 
             boolean isLandlord = session.hasAnyPermission(
                     PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
-                    PermissionConstants.PROPERTY_CREATE
+                    PermissionConstants.PROPERTY_CREATE,
+                    PermissionConstants.DASHBOARD_LANDLORD_VIEW
             );
             binding.tvDrawerRoleBadge.setVisibility(View.VISIBLE);
             binding.tvDrawerRoleBadge.setText(isLandlord
@@ -96,7 +97,11 @@ public class NavDrawerView extends LinearLayout {
                 navigator.switchShellTab(MainShellFragment.TAB_ACCOUNT);
             });
 
-            binding.drawerFooterAccount.setVisibility(View.VISIBLE);
+            boolean canEditProfile = session.hasAnyPermission(
+                    PermissionConstants.USER_PROFILE_UPDATE,
+                    PermissionConstants.USER_PROFILE_VIEW
+            );
+            binding.drawerFooterAccount.setVisibility(canEditProfile ? View.VISIBLE : View.GONE);
             binding.drawerFooterAccount.setSelected(false);
             binding.drawerFooterAccount.setOnClickListener(v -> {
                 host.closeDrawer();
@@ -247,6 +252,20 @@ public class NavDrawerView extends LinearLayout {
                             navigator.openMaintenance();
                         });
             }
+            if (session.hasPermission(PermissionConstants.DASHBOARD_LANDLORD_VIEW)) {
+                addNavRow(activityCard, R.drawable.ic_dashboard, R.string.landlord_dashboard_title,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openLandlordSummary();
+                        });
+            }
+            if (session.hasPermission(PermissionConstants.NOTIFICATION_MY_NOTIFICATIONS_VIEW)) {
+                addNavRow(activityCard, R.drawable.ic_bell, R.string.notifications_title,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openNotifications();
+                        });
+            }
             if (session.hasPermission(PermissionConstants.SEARCH_SAVED_SEARCH_VIEW)) {
                 addNavRow(activityCard, R.drawable.ic_search_filled, R.string.nav_saved_searches,
                         false, null, () -> {
@@ -267,11 +286,6 @@ public class NavDrawerView extends LinearLayout {
         // More / Services Section
         addSectionHeader(container, R.string.drawer_section_more);
         LinearLayout moreCard = createGroupCard();
-        addNavRow(moreCard, R.drawable.ic_home_key, R.string.account_row_list_home,
-                false, null, () -> {
-                    host.closeDrawer();
-                    navigator.openListYourHome();
-                });
         addNavRow(moreCard, R.drawable.ic_bell, R.string.announcements_title,
                 false, null, () -> {
                     host.closeDrawer();

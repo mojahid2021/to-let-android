@@ -180,6 +180,7 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
 
         String category = viewModel.getSelectedCategory().getValue();
         boolean isCategoryFiltered = category != null && !TenantHomeViewModel.CATEGORY_ALL.equals(category);
+        binding.slotHomeEmptyActions.setVisibility(isCategoryFiltered ? View.VISIBLE : View.GONE);
         if (isCategoryFiltered) {
             binding.tvHomeEmptyTitle.setText(getString(R.string.home_empty_type_title, categoryLabel(category)));
             binding.tvHomeEmptyBody.setText(R.string.home_empty_type_body);
@@ -189,9 +190,6 @@ public class TenantHomeFragment extends Fragment implements FeaturedPropertyAdap
         } else {
             binding.tvHomeEmptyTitle.setText(R.string.home_empty_all_title);
             binding.tvHomeEmptyBody.setText(R.string.home_empty_all_body);
-            Button list = UiKit.createButton(ctx, getString(R.string.home_list_your_home),
-                    UiKit.ButtonStyle.OUTLINE, v -> navigator.openListYourHome());
-            binding.slotHomeEmptyActions.addView(list);
         }
     }
 

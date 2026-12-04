@@ -133,7 +133,6 @@
         <item quantity="other">%1$d properties saved</item>
     </plurals>
     <string name="profile_row_explore_sub">Browse buildings &amp; flats in Dhaka</string>
-    <string name="profile_row_list_home_sub">Publish properties on To-Let</string>
     <string name="profile_header_title">Account</string>
     <string name="verified_badge">Verified</string>
     <string name="unverified_badge">Unverified</string>

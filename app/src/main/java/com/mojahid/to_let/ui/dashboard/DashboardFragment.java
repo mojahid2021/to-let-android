@@ -53,6 +53,7 @@ public class DashboardFragment extends Fragment {
     private SessionManager sessionManager;
     @Nullable
     private DashboardViewModel.DashboardSnapshot latestSnapshot;
+    private int lastSessionVersion = 0;
 
     public static DashboardFragment newInstance() {
         return new DashboardFragment();
@@ -72,7 +73,8 @@ public class DashboardFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        sessionManager = ((ToLetApplication) requireActivity().getApplication()).getSessionManager();
+        ToLetApplication app = (ToLetApplication) requireActivity().getApplication();
+        sessionManager = app.getSessionManager();
         viewModel = new ViewModelProvider(this).get(DashboardViewModel.class);
 
         binding.swipeRefresh.setColorSchemeResources(R.color.brand_primary, R.color.cta_mint);
@@ -97,6 +99,14 @@ public class DashboardFragment extends Fragment {
         viewModel.getSnapshot().observe(getViewLifecycleOwner(), snap -> {
             latestSnapshot = snap;
             render();
+        });
+
+        app.getSessionEventBus().getSessionVersion().observe(getViewLifecycleOwner(), version -> {
+            if (binding != null && version != null && version != lastSessionVersion) {
+                lastSessionVersion = version;
+                render();
+                viewModel.reloadPermissionGatedData();
+            }
         });
 
         render();

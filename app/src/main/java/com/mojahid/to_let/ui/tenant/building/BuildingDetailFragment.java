@@ -27,6 +27,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.mojahid.to_let.R;
+import com.mojahid.to_let.ToLetApplication;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
@@ -35,7 +36,6 @@ import com.mojahid.to_let.ui.engagement.PropertyReviewsSection;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
-import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
@@ -46,6 +46,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
+import java.util.TreeSet;
 
 public class BuildingDetailFragment extends Fragment implements FullBleedStatusBar {
 
@@ -58,6 +60,8 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
     private BuildingFlatAdapter flatAdapter;
     private List<FlatDto> allFlats = Collections.emptyList();
     private boolean availableOnly;
+    @Nullable
+    private Integer selectedFloor;
     private String propertyId;
 
     public static BuildingDetailFragment newInstance(@NonNull String propertyId) {
@@ -159,6 +163,13 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         });
 
         observeViewModel();
+        ((ToLetApplication) requireActivity().getApplication()).getSessionEventBus()
+                .getSessionVersion()
+                .observe(getViewLifecycleOwner(), version -> {
+                    if (binding != null && version != null && version > 0) {
+                        renderFlats();
+                    }
+                });
         if (propertyId != null && !propertyId.isEmpty()) {
             updateBookmarkIcon();
             viewModel.loadBuilding(propertyId);
@@ -636,18 +647,30 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         }
     }
 
-    /** Website "Flats in this building": counts, the All / Available filter, and the apply action. */
+    /** Website "Flats in this building": counts, status/floor filters, flat cards, and apply card. */
     private void renderFlats() {
         if (binding == null) return;
         int total = allFlats.size();
         int available = 0;
+        TreeSet<Integer> floors = new TreeSet<>();
         for (FlatDto f : allFlats) {
             if (f.isAvailable()) available++;
+            floors.add(f.getFloorNumber());
         }
-        boolean showFilter = available > 0 && available < total;
-        if (!showFilter) availableOnly = false;
+
+        if (selectedFloor != null && !floors.contains(selectedFloor)) {
+            selectedFloor = null;
+        }
+
+        boolean showStatusFilter = available > 0 && available < total;
+        if (!showStatusFilter) availableOnly = false;
+
+        boolean showFloorFilter = floors.size() >= 2 && total >= 3;
+        if (!showFloorFilter) selectedFloor = null;
 
         binding.tvFlatsHeading.setText(getString(R.string.building_flats_heading, total));
+        binding.tvFlatsHint.setVisibility(total > 0 ? View.VISIBLE : View.GONE);
+
         String availLabel = available > 0
                 ? getString(R.string.building_available_count, available)
                 : getString(R.string.building_fully_rented);
@@ -673,27 +696,95 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
             binding.tvHeaderAvailPill.setVisibility(View.GONE);
         }
 
-        binding.toggleFlatFilter.setVisibility(showFilter ? View.VISIBLE : View.GONE);
+        binding.toggleFlatFilter.setVisibility(showStatusFilter ? View.VISIBLE : View.GONE);
         binding.btnFilterAll.setText(getString(R.string.building_filter_all, total));
         binding.btnFilterAvailable.setText(getString(R.string.building_filter_available, available));
-        UiKit.markSelected(availableOnly ? binding.btnFilterAvailable : binding.btnFilterAll,
-                binding.btnFilterAll, binding.btnFilterAvailable);
+        styleFlatFilterSegment(binding.btnFilterAll, !availableOnly);
+        styleFlatFilterSegment(binding.btnFilterAvailable, availableOnly);
+
+        if (showFloorFilter) {
+            binding.hsFloorFilters.setVisibility(View.VISIBLE);
+            populateFloorChips(floors);
+        } else {
+            binding.hsFloorFilters.setVisibility(View.GONE);
+            binding.chipFloorContainer.removeAllViews();
+        }
 
         List<FlatDto> visible = new ArrayList<>();
         for (FlatDto f : allFlats) {
-            if (!availableOnly || f.isAvailable()) visible.add(f);
+            if (availableOnly && !f.isAvailable()) continue;
+            if (selectedFloor != null && f.getFloorNumber() != selectedFloor) continue;
+            visible.add(f);
         }
         flatAdapter.submitList(visible);
-        binding.tvFlatsFilterEmpty.setVisibility(visible.isEmpty() && total > 0 ? View.VISIBLE : View.GONE);
+        binding.rvFlats.setVisibility(visible.isEmpty() ? View.GONE : View.VISIBLE);
+
+        boolean hasLoadedProperty = viewModel.getProperty().getValue() != null;
+        if (total == 0 && hasLoadedProperty) {
+            binding.layoutFlatsFilterEmpty.setVisibility(View.VISIBLE);
+            binding.tvFlatsFilterEmpty.setText(R.string.building_flats_empty);
+        } else if (visible.isEmpty() && total > 0) {
+            binding.layoutFlatsFilterEmpty.setVisibility(View.VISIBLE);
+            binding.tvFlatsFilterEmpty.setText(R.string.building_flats_filter_empty);
+        } else {
+            binding.layoutFlatsFilterEmpty.setVisibility(View.GONE);
+        }
+
         renderApplyFlats(available);
+    }
+
+    private void styleFlatFilterSegment(@NonNull TextView tab, boolean selected) {
+        Context ctx = requireContext();
+        if (selected) {
+            tab.setBackgroundResource(R.drawable.bg_seg_selected);
+            tab.setTextColor(ContextCompat.getColor(ctx, R.color.text_primary));
+        } else {
+            tab.setBackgroundResource(0);
+            tab.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary));
+        }
+    }
+
+    private void populateFloorChips(@NonNull TreeSet<Integer> floors) {
+        binding.chipFloorContainer.removeAllViews();
+        addFloorChip(null, getString(R.string.building_floor_all), true);
+        for (Integer floor : floors) {
+            addFloorChip(floor, getString(R.string.building_floor_chip, floor), false);
+        }
+    }
+
+    private void addFloorChip(@Nullable Integer floorValue, @NonNull String label, boolean isFirst) {
+        Context ctx = requireContext();
+        boolean selected = Objects.equals(floorValue, selectedFloor);
+        TextView chip = new TextView(ctx);
+        chip.setText(label);
+        chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_bill_chip_outlined);
+        chip.setTextColor(ContextCompat.getColor(
+                ctx,
+                selected ? R.color.brand_on_primary : R.color.text_primary
+        ));
+        chip.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
+        chip.setTypeface(ResourcesCompat.getFont(ctx, R.font.archivo_bold));
+        chip.setPadding(dp(14), dp(7), dp(14), dp(7));
+        chip.setClickable(true);
+        chip.setFocusable(true);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+        );
+        if (!isFirst) {
+            lp.setMarginStart(dp(8));
+        }
+        chip.setLayoutParams(lp);
+        chip.setOnClickListener(v -> selectFloorFilter(floorValue));
+        binding.chipFloorContainer.addView(chip);
     }
 
     /** Apply action pre-selects the first available flat; the apply screen allows 1 to 10 flats. */
     private void renderApplyFlats(int available) {
         PropertyDto prop = viewModel.getProperty().getValue();
-        binding.slotApplyFlats.removeAllViews();
         if (prop == null || available == 0 || viewModel.isOwnBuilding(prop) || !viewModel.canApplyForFlats()) {
             binding.layoutApplyFlatsSection.setVisibility(View.GONE);
+            binding.btnApplyFlats.setOnClickListener(null);
             return;
         }
         FlatDto firstAvailable = null;
@@ -705,9 +796,12 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         }
         final FlatDto initial = firstAvailable;
         binding.layoutApplyFlatsSection.setVisibility(View.VISIBLE);
-        binding.slotApplyFlats.addView(UiKit.createButton(requireContext(),
-                getString(R.string.building_apply_flats), UiKit.ButtonStyle.PRIMARY,
-                v -> navigator.openApplyFlat(prop, initial)));
+        binding.btnApplyFlats.setText(getString(R.string.building_apply_flats));
+        binding.btnApplyFlats.setOnClickListener(v -> {
+            if (navigator != null) {
+                navigator.openApplyFlat(prop, initial);
+            }
+        });
     }
 
     private void refreshPrimaryCta() {
@@ -772,6 +866,12 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
     private void selectFlatFilter(boolean available) {
         if (available == availableOnly) return;
         availableOnly = available;
+        renderFlats();
+    }
+
+    private void selectFloorFilter(@Nullable Integer floor) {
+        if (Objects.equals(floor, selectedFloor)) return;
+        selectedFloor = floor;
         renderFlats();
     }
 }

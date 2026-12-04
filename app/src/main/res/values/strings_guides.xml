@@ -78,10 +78,6 @@
     <string name="contact_err_reply">Enter a mobile number (01XXX-XXXXXX) or an email address.</string>
     <string name="contact_err_message">Write a little more so we can help (at least 10 characters).</string>
     <string name="contact_email_address">hello@tolet.example</string>
-    <string name="list_type_apartment">Apartment</string>
-    <string name="list_type_house">House</string>
-    <string name="list_type_penthouse">Penthouse</string>
-    <string name="list_type_studio">Studio</string>
     <string name="contact_email_label">Email</string>
     <string name="contact_hours_label">Hours</string>
     <string name="contact_hours">Saturday to Thursday, 10:00 to 19:00</string>
@@ -90,45 +86,6 @@
     <string name="contact_faq_pre">Quick answers to common questions are in the</string>
     <string name="contact_faq_link">FAQ</string>
     <string name="contact_faq_post">.</string>
-    <string name="list_title">Let your home with Tolet</string>
-    <string name="list_intro">Owners in Gulshan, Dhanmondi, Baridhara and Uttara list with us because every tenant has already seen the home in person.</string>
-    <string name="list_form_heading">Tell us about the home</string>
-    <string name="list_form_intro">We’ll call to arrange a visit. Nothing goes live until you’ve approved the listing.</string>
-    <string name="list_f_name">Your name</string>
-    <string name="list_f_phone">Mobile number</string>
-    <string name="list_f_email">Email</string>
-    <string name="list_f_email_hint">optional</string>
-    <string name="list_f_area">Neighborhood</string>
-    <string name="list_f_type">Type of home</string>
-    <string name="list_f_beds">Bedrooms</string>
-    <string name="list_f_rent">Rent (৳/month)</string>
-    <string name="list_f_notes">Anything we should know?</string>
-    <string name="list_f_notes_hint">optional</string>
-    <string name="list_f_consent_pre">I agree to the</string>
-    <string name="list_f_consent_terms">terms</string>
-    <string name="list_f_consent_mid">and to Tolet contacting me about this home, as described in the</string>
-    <string name="list_f_consent_privacy">privacy policy</string>
-    <string name="list_f_consent_post">.</string>
-    <string name="list_f_submit">Send request</string>
-    <string name="list_sent_title">Request sent</string>
-    <string name="list_sent_body">Thanks, %1$s. We’ve received your listing details for %2$s and will reach out on %3$s within two working days.</string>
-    <string name="list_sent_again">List another home</string>
-    <string name="list_err_name">Enter your full name.</string>
-    <string name="list_err_phone">Enter a Bangladeshi mobile number, like 017XX-XXXXXX.</string>
-    <string name="list_err_email">Check the email address, or leave it blank.</string>
-    <string name="list_err_area">Choose where the home is.</string>
-    <string name="list_err_rent">Enter a monthly rent between ৳5,000 and ৳20,00,000.</string>
-    <string name="list_err_consent">You need to agree before we can contact you.</string>
-    <string name="list_area_other">Somewhere else in Dhaka</string>
-    <string name="list_yield_heading">What could it earn?</string>
-    <string name="list_yield_intro">Move the sliders to estimate yearly rental yield after running costs and empty months.</string>
-    <string name="yield_value">What the flat is worth</string>
-    <string name="yield_rent">Monthly rent</string>
-    <string name="yield_costs">Service charge, repairs and tax</string>
-    <string name="yield_vacancy">Time empty between tenants</string>
-    <string name="yield_net_label">Yearly yield after costs</string>
-    <string name="yield_gross_label">Before costs</string>
-    <string name="yield_monthly_label">In hand monthly</string>
     <string-array name="neighborhood_gulshan_good">
         <item>Working near Gulshan 1 or 2 offices</item>
         <item>Lake walks and green space</item>
@@ -280,17 +237,5 @@
         <item>A tour I’ve booked</item>
         <item>Listing my home</item>
         <item>Something else</item>
-    </string-array>
-    <string-array name="list_step_titles">
-        <item>Send us the basics</item>
-        <item>We visit and photograph</item>
-        <item>Your listing goes live</item>
-        <item>Tenants tour, you choose</item>
-    </string-array>
-    <string-array name="list_step_bodies">
-        <item>Tell us where the home is, its size and the rent you have in mind. It takes two minutes.</item>
-        <item>Someone from Tolet walks through the home, checks water, power and the generator, and takes the photos.</item>
-        <item>You approve the listing before it\'s published.</item>
-        <item>We book tours, answer questions and send you the people who are serious.</item>
     </string-array>
 </resources>

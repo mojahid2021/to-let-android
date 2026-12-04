@@ -22,7 +22,6 @@
     <string name="account_row_neighborhoods">Neighborhoods</string>
     <string name="account_row_how">How it works</string>
     <string name="account_row_saved">Saved homes</string>
-    <string name="account_row_list_home">List your home</string>
     <string name="account_row_faq">Renting FAQ</string>
     <string name="account_row_contact">Contact</string>
     <string name="account_btn_login">Log in</string>
@@ -101,6 +100,7 @@
     <string name="dashboard_sub_bills_unpaid_simple">%1$d unpaid bill(s)</string>
     <string name="dashboard_sub_bills_collected">Collected · %1$s</string>
     <string name="dashboard_sub_bills_paid">No balance due</string>
+    <string name="profile_row_bills_sub">Monthly rent bills &amp; payments</string>
     <string name="dashboard_sub_inquiries_unread">%1$d unread messages</string>
     <string name="dashboard_sub_inquiries_default">Landlord &amp; tenant chats</string>
     <string name="dashboard_sub_properties_flats">%1$d of %2$d flats free</string>

@@ -190,7 +190,7 @@ public final class UiKit {
         }
     }
 
-    /** Numbered step (How it works, List your home): a badge, a bold title and a body line. */
+    /** Numbered step (How it works): a badge, a bold title and a body line. */
     public static View createStep(@NonNull Context context, int number, @NonNull String title, @NonNull String body) {
         LinearLayout row = new LinearLayout(context);
         row.setOrientation(LinearLayout.HORIZONTAL);

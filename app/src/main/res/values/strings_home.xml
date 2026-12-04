@@ -83,10 +83,6 @@
     <string name="home_step_3_title">Apply online with confidence</string>
     <string name="home_step_3_body">Apply for 1 to 10 available flats in the building and track every decision from your dashboard.</string>
 
-    <string name="home_landlord_tag">For Landlords</string>
-    <string name="home_landlord_title">Have a flat to rent out?</string>
-    <string name="home_landlord_body">Publish your building, manage tour requests, and approve tenants directly from your phone.</string>
-
     <string name="home_empty_all_title">No properties listed yet</string>
     <string name="home_empty_all_body">Verified landlords can publish buildings and flats directly from their dashboard.</string>
     <string name="home_empty_search_title">No matching homes found</string>
@@ -95,5 +91,4 @@
     <string name="home_empty_type_body">Try switching back to All homes or browse all neighborhoods on the explore page.</string>
     <string name="home_show_all">Show all homes</string>
     <string name="home_clear_search_filters">Clear search &amp; filters</string>
-    <string name="home_list_your_home">List your home</string>
 </resources>
