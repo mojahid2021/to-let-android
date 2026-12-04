@@ -103,7 +103,7 @@ public class LandlordApplicationsFragment extends Fragment {
     private void applyChip(@NonNull TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
-                requireContext(), selected ? R.color.navy_primary : R.color.text_primary
+                requireContext(), selected ? R.color.brand_on_primary : R.color.text_primary
         ));
     }
 

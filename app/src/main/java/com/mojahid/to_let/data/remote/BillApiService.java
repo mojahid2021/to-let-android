@@ -7,12 +7,14 @@ import com.mojahid.to_let.data.remote.dto.BillRentalDto;
 import com.mojahid.to_let.data.remote.dto.BillRequests;
 import com.mojahid.to_let.data.remote.dto.BillsSummaryDto;
 import com.mojahid.to_let.data.remote.dto.GenerateRentResultDto;
+import com.mojahid.to_let.data.remote.dto.MeterReadingDto;
 
 import java.util.List;
 
 import retrofit2.Call;
 import retrofit2.http.Body;
 import retrofit2.http.GET;
+import okhttp3.ResponseBody;
 import retrofit2.http.PATCH;
 import retrofit2.http.POST;
 import retrofit2.http.Path;
@@ -53,4 +55,38 @@ public interface BillApiService {
 
     @POST("api/v1/bills/{id}/payments")
     Call<BillDto> recordPayment(@Path("id") String billId, @Body BillRequests.RecordPayment request);
+
+    @GET("api/v1/bills/my-bills")
+    Call<List<BillDto>> getMyBills(
+            @Nullable @Query("billingMonth") String billingMonth,
+            @Nullable @Query("status") String status,
+            @Nullable @Query("page") Integer page,
+            @Nullable @Query("limit") Integer limit
+    );
+
+    @POST("api/v1/bills/payments/{paymentId}/reversal")
+    Call<BillDto> reversePayment(@Path("paymentId") String paymentId, @Body BillRequests.Reversal request);
+
+    @GET("api/v1/bills/invoice")
+    Call<ResponseBody> getInvoice(@Query("bookingId") String bookingId, @Query("billingMonth") String billingMonth);
+
+    @GET("api/v1/bills/payments/{paymentId}/receipt")
+    Call<ResponseBody> getReceipt(@Path("paymentId") String paymentId);
+
+    @GET("api/v1/bills/export")
+    Call<ResponseBody> exportBills(@Query("billingMonth") String billingMonth);
+
+    @POST("api/v1/bills/meter-readings")
+    Call<MeterReadingDto> createMeterReading(@Body BillRequests.MeterReading request);
+
+    @GET("api/v1/bills/meter-readings")
+    Call<List<MeterReadingDto>> getMeterReadings(
+            @Query("bookingId") String bookingId,
+            @Nullable @Query("kind") String kind,
+            @Nullable @Query("page") Integer page,
+            @Nullable @Query("limit") Integer limit
+    );
+
+    @POST("api/v1/bills/meter-bills")
+    Call<BillDto> createMeterBill(@Body BillRequests.MeterBill request);
 }

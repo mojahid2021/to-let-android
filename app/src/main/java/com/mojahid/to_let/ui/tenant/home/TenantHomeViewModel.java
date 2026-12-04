@@ -172,7 +172,8 @@ public class TenantHomeViewModel extends AndroidViewModel {
     }
 
     public void toggleSavedProperty(@NonNull String propertyId) {
-        sessionManager.toggleSavedProperty(propertyId);
+        boolean saved = sessionManager.toggleSavedProperty(propertyId);
+        ((ToLetApplication) getApplication()).getEngagementRepository().syncFavorite(propertyId, saved);
     }
 
     @Nullable

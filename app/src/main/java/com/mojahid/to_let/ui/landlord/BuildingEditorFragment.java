@@ -2,7 +2,9 @@ package com.mojahid.to_let.ui.landlord;
 
 import android.annotation.SuppressLint;
 import android.content.Context;
+import android.location.Location;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
@@ -27,8 +29,11 @@ import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentBuildingEditorBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.common.MapPickerDialogFragment;
 import com.mojahid.to_let.ui.common.PageHeaderView;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
+import com.mojahid.to_let.util.DeviceLocationHelper;
 
 import org.osmdroid.events.MapEventsReceiver;
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
@@ -42,6 +47,7 @@ import java.util.Locale;
 public class BuildingEditorFragment extends Fragment {
 
     private static final String ARG_PROPERTY = "arg_property";
+    private static final String REQUEST_BUILDING_MAP_PICK = "request_building_map_pick";
     private static final double DEFAULT_LAT = 23.7461;
     private static final double DEFAULT_LNG = 90.3742;
 
@@ -59,6 +65,18 @@ public class BuildingEditorFragment extends Fragment {
 
     @Nullable
     private Marker pinMarker;
+    @Nullable
+    private CancellationSignal locationCancellation;
+
+    private final ActivityResultLauncher<String[]> locationPermissionLauncher =
+            registerForActivityResult(new ActivityResultContracts.RequestMultiplePermissions(), grants -> {
+                if (binding == null) return;
+                if (DeviceLocationHelper.hasLocationPermission(requireContext())) {
+                    fetchCurrentLocation();
+                } else {
+                    DeviceLocationHelper.showPermissionRequiredDialog(requireContext());
+                }
+            });
 
     private final ActivityResultLauncher<PickVisualMediaRequest> pickPhotosLauncher =
             registerForActivityResult(new ActivityResultContracts.PickMultipleVisualMedia(20), uris -> {
@@ -221,13 +239,85 @@ public class BuildingEditorFragment extends Fragment {
     private void updateCoordinatesCaption() {
         binding.tvCoordinatesCaption.setText(String.format(
                 Locale.US,
-                "Latitude %.4f, longitude %.4f. Tap the map to move the pin.",
+                getString(R.string.location_coordinates_inline),
                 pinLat,
                 pinLng
         ));
     }
 
+    private void requestCurrentLocation() {
+        if (!DeviceLocationHelper.hasLocationPermission(requireContext())) {
+            locationPermissionLauncher.launch(DeviceLocationHelper.LOCATION_PERMISSIONS);
+            return;
+        }
+        fetchCurrentLocation();
+    }
+
+    private void fetchCurrentLocation() {
+        if (binding == null) return;
+        if (locationCancellation != null) {
+            locationCancellation.cancel();
+        }
+        locationCancellation = new CancellationSignal();
+        binding.btnUseCurrentLocation.setEnabled(false);
+        binding.tvUseCurrentLocation.setText(R.string.location_fetching);
+
+        DeviceLocationHelper.fetchCurrentLocation(
+                requireContext(),
+                locationCancellation,
+                new DeviceLocationHelper.Callback() {
+                    @Override
+                    public void onLocation(@NonNull Location location) {
+                        if (binding == null || !isAdded()) return;
+                        resetLocationButton();
+                        GeoPoint point = new GeoPoint(location.getLatitude(), location.getLongitude());
+                        movePinTo(point);
+                        binding.mapPin.getController().animateTo(point);
+                        if (binding.mapPin.getZoomLevelDouble() < 15.5) {
+                            binding.mapPin.getController().setZoom(16.0);
+                        }
+                        CustomToast.showSuccess(requireContext(), getString(R.string.location_updated_toast));
+                    }
+
+                    @Override
+                    public void onPermissionRequired() {
+                        if (binding == null || !isAdded()) return;
+                        resetLocationButton();
+                        locationPermissionLauncher.launch(DeviceLocationHelper.LOCATION_PERMISSIONS);
+                    }
+
+                    @Override
+                    public void onLocationDisabled() {
+                        if (binding == null || !isAdded()) return;
+                        resetLocationButton();
+                        DeviceLocationHelper.showLocationDisabledDialog(requireContext());
+                    }
+
+                    @Override
+                    public void onError(@NonNull String message) {
+                        if (binding == null || !isAdded()) return;
+                        resetLocationButton();
+                        CustomToast.showError(requireContext(), message);
+                    }
+                }
+        );
+    }
+
+    private void resetLocationButton() {
+        if (binding == null) return;
+        binding.btnUseCurrentLocation.setEnabled(true);
+        binding.tvUseCurrentLocation.setText(R.string.location_use_current);
+    }
+
+    private void openMapPicker() {
+        MapPickerDialogFragment.newInstance(REQUEST_BUILDING_MAP_PICK, pinLat, pinLng)
+                .show(getParentFragmentManager(), REQUEST_BUILDING_MAP_PICK);
+    }
+
     private void setupListeners() {
+        binding.btnUseCurrentLocation.setOnClickListener(v -> requestCurrentLocation());
+        binding.btnChooseOnMap.setOnClickListener(v -> openMapPicker());
+
         binding.btnCancel.setOnClickListener(v -> {
             if (navigator != null) navigator.navigateBack();
         });
@@ -281,7 +371,19 @@ public class BuildingEditorFragment extends Fragment {
                 navigator.openFlatEditorForProperty(editing, null);
             } else {
                 editingDraftIndex = -1;
-                navigator.openFlatEditorForDraft(totalFloors, null);
+                navigator.openFlatEditorForDraft(totalFloors, null, pinLat, pinLng);
+            }
+        });
+
+        binding.btnBatchFlats.setOnClickListener(v -> {
+            if (navigator == null) return;
+            editingDraftIndex = -1;
+            navigator.openFlatEditorForDraft(totalFloors, null, pinLat, pinLng);
+        });
+        binding.btnManagers.setOnClickListener(v -> {
+            PropertyDto editing = viewModel.getExistingProperty().getValue();
+            if (editing != null && editing.getId() != null) {
+                ListingToolsDialogs.showManagers(requireContext(), editing.getId());
             }
         });
 
@@ -318,6 +420,19 @@ public class BuildingEditorFragment extends Fragment {
 
     private void setupFragmentResults() {
         getParentFragmentManager().setFragmentResultListener(
+                REQUEST_BUILDING_MAP_PICK,
+                getViewLifecycleOwner(),
+                (requestKey, bundle) -> {
+                    if (binding == null) return;
+                    double lat = bundle.getDouble(MapPickerDialogFragment.EXTRA_LAT, pinLat);
+                    double lng = bundle.getDouble(MapPickerDialogFragment.EXTRA_LNG, pinLng);
+                    GeoPoint point = new GeoPoint(lat, lng);
+                    movePinTo(point);
+                    binding.mapPin.getController().animateTo(point);
+                }
+        );
+
+        getParentFragmentManager().setFragmentResultListener(
                 FlatEditorFragment.RESULT_DRAFT_FLAT,
                 getViewLifecycleOwner(),
                 (requestKey, bundle) -> {
@@ -327,6 +442,13 @@ public class BuildingEditorFragment extends Fragment {
                         editingDraftIndex = -1;
                         renderFlatsList();
                     }
+                    if (bundle.getBoolean(FlatEditorFragment.EXTRA_COORDS_CHANGED, false) && binding != null) {
+                        double lat = bundle.getDouble(FlatEditorFragment.EXTRA_LAT, pinLat);
+                        double lng = bundle.getDouble(FlatEditorFragment.EXTRA_LNG, pinLng);
+                        GeoPoint point = new GeoPoint(lat, lng);
+                        movePinTo(point);
+                        binding.mapPin.getController().animateTo(point);
+                    }
                 }
         );
 
@@ -334,6 +456,13 @@ public class BuildingEditorFragment extends Fragment {
                 FlatEditorFragment.RESULT_PROPERTY_FLAT_CHANGED,
                 getViewLifecycleOwner(),
                 (requestKey, bundle) -> {
+                    if (bundle.getBoolean(FlatEditorFragment.EXTRA_COORDS_CHANGED, false) && binding != null) {
+                        double lat = bundle.getDouble(FlatEditorFragment.EXTRA_LAT, pinLat);
+                        double lng = bundle.getDouble(FlatEditorFragment.EXTRA_LNG, pinLng);
+                        GeoPoint point = new GeoPoint(lat, lng);
+                        movePinTo(point);
+                        binding.mapPin.getController().animateTo(point);
+                    }
                     PropertyDto editing = viewModel.getExistingProperty().getValue();
                     if (editing != null && editing.getId() != null) {
                         viewModel.refreshProperty(editing.getId());
@@ -345,6 +474,13 @@ public class BuildingEditorFragment extends Fragment {
     private void observeViewModel() {
         viewModel.getExistingProperty().observe(getViewLifecycleOwner(), p -> {
             if (p != null) {
+                renderFlatsList();
+            }
+        });
+
+        viewModel.getBatchDone().observe(getViewLifecycleOwner(), event -> {
+            if (event.getContentIfNotHandled() != null) {
+                CustomToast.showSuccess(requireContext(), getString(R.string.batch_flats_done));
                 renderFlatsList();
             }
         });
@@ -386,11 +522,11 @@ public class BuildingEditorFragment extends Fragment {
         boolean isApt = "APARTMENT".equals(selectedType);
         binding.btnTypeApartment.setBackgroundResource(isApt ? R.drawable.bg_chip_selected : 0);
         binding.btnTypeApartment.setTextColor(ContextCompat.getColor(
-                requireContext(), isApt ? R.color.navy_primary : R.color.text_secondary
+                requireContext(), isApt ? R.color.brand_on_primary : R.color.text_secondary
         ));
         binding.btnTypeHouse.setBackgroundResource(!isApt ? R.drawable.bg_chip_selected : 0);
         binding.btnTypeHouse.setTextColor(ContextCompat.getColor(
-                requireContext(), !isApt ? R.color.navy_primary : R.color.text_secondary
+                requireContext(), !isApt ? R.color.brand_on_primary : R.color.text_secondary
         ));
     }
 
@@ -409,9 +545,10 @@ public class BuildingEditorFragment extends Fragment {
         if (editing != null) {
             binding.btnAddFlat.setVisibility(viewModel.canCreateFlat() ? View.VISIBLE : View.GONE);
             List<FlatDto> flats = editing.getFlats();
+            binding.btnBatchFlats.setVisibility(viewModel.canBatchFlats() ? View.VISIBLE : View.GONE);
+            binding.btnManagers.setVisibility(viewModel.canViewManagers() ? View.VISIBLE : View.GONE);
             if (flats.isEmpty()) {
                 addEmptyFlatsMessage("No flats listed yet. Tap + Add flat above.");
-                return;
             }
             for (FlatDto flat : flats) {
                 View row = LayoutInflater.from(requireContext())
@@ -446,6 +583,13 @@ public class BuildingEditorFragment extends Fragment {
                 row.setOnClickListener(openEdit);
                 binding.containerFlats.addView(row);
             }
+            List<FlatPayloadDto> queued = viewModel.getDraftFlats();
+            if (!queued.isEmpty() && viewModel.canBatchFlats()) {
+                addDraftRows(queued);
+                binding.containerFlats.addView(UiKit.createButton(requireContext(),
+                        getString(R.string.batch_flats_submit, queued.size()), UiKit.ButtonStyle.PRIMARY,
+                        v -> viewModel.submitBatch()));
+            }
         } else {
             binding.btnAddFlat.setVisibility(View.VISIBLE);
             List<FlatPayloadDto> drafts = viewModel.getDraftFlats();
@@ -453,51 +597,55 @@ public class BuildingEditorFragment extends Fragment {
                 addEmptyFlatsMessage("No flats added yet. Tap + Add flat above.");
                 return;
             }
-            for (int i = 0; i < drafts.size(); i++) {
-                final int idx = i;
-                FlatPayloadDto draft = drafts.get(i);
-                View row = LayoutInflater.from(requireContext())
-                        .inflate(R.layout.item_editor_flat_row, binding.containerFlats, false);
-                TextView tvTitle = row.findViewById(R.id.tv_flat_title);
-                TextView tvMeta = row.findViewById(R.id.tv_flat_meta);
-                TextView tvPill = row.findViewById(R.id.tv_flat_status_pill);
-                TextView btnEdit = row.findViewById(R.id.btn_edit_flat);
+            addDraftRows(drafts);
+        }
+    }
 
-                tvTitle.setText("Flat " + draft.getFlatNumber());
-                int floor = draft.getFloorNumber() != null ? draft.getFloorNumber() : 1;
-                int beds = draft.getBedrooms() != null ? draft.getBedrooms() : 1;
-                int baths = draft.getBathrooms() != null ? draft.getBathrooms() : 1;
-                double rent = draft.getRentAmount() != null ? draft.getRentAmount() : 0;
-                tvMeta.setText(String.format(
-                        Locale.US,
-                        "Floor %d · %d bed · %d bath · %s/mo",
-                        floor, beds, baths, DateTimeUtils.formatCurrencyBdt(rent)
-                ));
-                tvPill.setText("Ready");
-                tvPill.setBackgroundResource(R.drawable.bg_pill_blue);
-                tvPill.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary_pressed));
-                View.OnClickListener openDraftEdit = v -> {
-                    if (navigator != null) {
-                        editingDraftIndex = idx;
-                        navigator.openFlatEditorForDraft(totalFloors, draft);
-                    }
-                };
-                btnEdit.setOnClickListener(openDraftEdit);
-                row.setOnClickListener(openDraftEdit);
-                row.setOnLongClickListener(v -> {
-                    new AlertDialog.Builder(requireContext())
-                            .setTitle("Remove draft flat?")
-                            .setMessage("Remove Flat " + draft.getFlatNumber() + " from this new building?")
-                            .setNegativeButton("Cancel", null)
-                            .setPositiveButton("Remove", (d, w) -> {
-                                viewModel.removeDraftFlat(idx);
-                                renderFlatsList();
-                            })
-                            .show();
-                    return true;
-                });
-                binding.containerFlats.addView(row);
-            }
+    private void addDraftRows(@NonNull List<FlatPayloadDto> drafts) {
+        for (int i = 0; i < drafts.size(); i++) {
+            final int idx = i;
+            FlatPayloadDto draft = drafts.get(i);
+            View row = LayoutInflater.from(requireContext())
+                    .inflate(R.layout.item_editor_flat_row, binding.containerFlats, false);
+            TextView tvTitle = row.findViewById(R.id.tv_flat_title);
+            TextView tvMeta = row.findViewById(R.id.tv_flat_meta);
+            TextView tvPill = row.findViewById(R.id.tv_flat_status_pill);
+            TextView btnEdit = row.findViewById(R.id.btn_edit_flat);
+
+            tvTitle.setText("Flat " + draft.getFlatNumber());
+            int floor = draft.getFloorNumber() != null ? draft.getFloorNumber() : 1;
+            int beds = draft.getBedrooms() != null ? draft.getBedrooms() : 1;
+            int baths = draft.getBathrooms() != null ? draft.getBathrooms() : 1;
+            double rent = draft.getRentAmount() != null ? draft.getRentAmount() : 0;
+            tvMeta.setText(String.format(
+                    Locale.US,
+                    "Floor %d · %d bed · %d bath · %s/mo",
+                    floor, beds, baths, DateTimeUtils.formatCurrencyBdt(rent)
+            ));
+            tvPill.setText("Ready");
+            tvPill.setBackgroundResource(R.drawable.bg_pill_blue);
+            tvPill.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary_pressed));
+            View.OnClickListener openDraftEdit = v -> {
+                if (navigator != null) {
+                    editingDraftIndex = idx;
+                    navigator.openFlatEditorForDraft(totalFloors, draft, pinLat, pinLng);
+                }
+            };
+            btnEdit.setOnClickListener(openDraftEdit);
+            row.setOnClickListener(openDraftEdit);
+            row.setOnLongClickListener(v -> {
+                new AlertDialog.Builder(requireContext())
+                        .setTitle("Remove draft flat?")
+                        .setMessage("Remove Flat " + draft.getFlatNumber() + " from this new building?")
+                        .setNegativeButton("Cancel", null)
+                        .setPositiveButton("Remove", (d, w) -> {
+                            viewModel.removeDraftFlat(idx);
+                            renderFlatsList();
+                        })
+                        .show();
+                return true;
+            });
+            binding.containerFlats.addView(row);
         }
     }
 
@@ -534,6 +682,10 @@ public class BuildingEditorFragment extends Fragment {
 
     @Override
     public void onDestroyView() {
+        if (locationCancellation != null) {
+            locationCancellation.cancel();
+            locationCancellation = null;
+        }
         super.onDestroyView();
         if (binding != null) {
             binding.mapPin.onDetach();

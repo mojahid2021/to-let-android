@@ -48,7 +48,13 @@ public class ApplyFlatViewModel extends AndroidViewModel {
             @NonNull String propertyId,
             @NonNull List<String> flatIds,
             @NonNull Date startDate,
-            @Nullable String note
+            @Nullable String note,
+            @Nullable Integer occupants,
+            @Nullable String occupation,
+            @Nullable Double monthlyIncome,
+            @Nullable Boolean hasPets,
+            @Nullable Integer stayMonths,
+            @Nullable String applicantReferences
     ) {
         if (flatIds.isEmpty()) {
             errorMessage.setValue("Select at least one available flat.");
@@ -68,7 +74,8 @@ public class ApplyFlatViewModel extends AndroidViewModel {
         errorMessage.setValue(null);
 
         String startIso = DateTimeUtils.toIsoUtc(startDate);
-        bookingRepository.submitApplication(propertyId, flatIds, startIso, note, result -> {
+        bookingRepository.submitApplication(propertyId, flatIds, startIso, note, occupants, occupation,
+                monthlyIncome, hasPets, stayMonths, applicantReferences, result -> {
             submitting.postValue(false);
             if (result.isSuccess() && result.getData() != null) {
                 applySuccess.postValue(new Event<>(result.getData()));

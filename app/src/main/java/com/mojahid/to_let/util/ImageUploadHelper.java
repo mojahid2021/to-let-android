@@ -68,6 +68,15 @@ public final class ImageUploadHelper {
             throw new IOException("Selected image is empty.");
         }
 
+        // PDFs are accepted for purpose=document; the server rejects them for the image purposes.
+        if (raw.length >= 4 && raw[0] == '%' && raw[1] == 'P' && raw[2] == 'D' && raw[3] == 'F') {
+            if (raw.length > MAX_FILE_BYTES) {
+                throw new IOException("The PDF exceeds the 5 MB limit.");
+            }
+            RequestBody pdf = RequestBody.create(raw, MediaType.parse("application/pdf"));
+            return new PreparedPart(MultipartBody.Part.createFormData("images", "document_" + index + ".pdf", pdf), raw.length);
+        }
+
         String detectedMime = detectImageMimeByMagicBytes(raw);
         if (detectedMime != null && raw.length <= MAX_FILE_BYTES) {
             String ext = extensionForMime(detectedMime);

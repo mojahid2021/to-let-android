@@ -25,6 +25,9 @@ public class InquiryThreadDto implements Serializable {
     @SerializedName("lastMessage")
     private String lastMessage;
 
+    @SerializedName("unreadCount")
+    private int unreadCount;
+
     @SerializedName("createdAt")
     private String createdAt;
 
@@ -56,6 +59,10 @@ public class InquiryThreadDto implements Serializable {
 
     public String getLastMessage() {
         return lastMessage;
+    }
+
+    public int getUnreadCount() {
+        return unreadCount;
     }
 
     public String getCreatedAt() {

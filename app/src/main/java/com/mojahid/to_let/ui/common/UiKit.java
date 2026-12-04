@@ -98,47 +98,13 @@ public final class UiKit {
         return row;
     }
 
-    /** White tile with a big figure and a label, used in the dashboard grid. */
-    @NonNull
-    public static LinearLayout createTile(
-            @NonNull Context context,
-            @DrawableRes int iconRes,
-            @NonNull CharSequence label,
-            @NonNull CharSequence figure,
-            @NonNull View.OnClickListener onClick
-    ) {
-        LinearLayout tile = new LinearLayout(context);
-        tile.setOrientation(LinearLayout.VERTICAL);
-        tile.setBackgroundResource(R.drawable.bg_tile);
-        tile.setClickable(true);
-        tile.setFocusable(true);
-        tile.setPadding(dp(context, 14), dp(context, 14), dp(context, 14), dp(context, 14));
-        tile.setOnClickListener(onClick);
-        attachPressScale(tile);
-
-        tile.addView(iconDisc(context, iconRes, 36, 18));
-
-        TextView figureView = new TextView(context);
-        figureView.setText(figure);
-        TextViewCompat.setTextAppearance(figureView, R.style.ToLetSignSmall);
-        figureView.setPadding(0, dp(context, 10), 0, 0);
-        tile.addView(figureView);
-
-        TextView labelView = new TextView(context);
-        labelView.setText(label);
-        TextViewCompat.setTextAppearance(labelView, R.style.ToLetTextCaption);
-        tile.addView(labelView);
-
-        return tile;
-    }
-
     /** Icon in a soft circle; the icon is ink on the surface disc. */
     @NonNull
     public static ImageView iconDisc(@NonNull Context context, @DrawableRes int iconRes, int sizeDp, int iconDp) {
         ImageView icon = new ImageView(context);
         icon.setBackgroundResource(R.drawable.bg_icon_disc);
         icon.setImageResource(iconRes);
-        icon.setImageTintList(ContextCompat.getColorStateList(context, R.color.navy_primary));
+        icon.setImageTintList(ContextCompat.getColorStateList(context, R.color.text_primary));
         icon.setScaleType(ImageView.ScaleType.CENTER);
         icon.setContentDescription(null);
         int size = dp(context, sizeDp);
@@ -176,10 +142,10 @@ public final class UiKit {
                 LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         if (style == ButtonStyle.PRIMARY) {
             button.setBackgroundResource(R.drawable.bg_button_primary);
-            button.setTextColor(ContextCompat.getColor(context, R.color.navy_primary));
+            button.setTextColor(ContextCompat.getColor(context, R.color.brand_on_primary));
         } else if (style == ButtonStyle.SECONDARY) {
             button.setBackgroundResource(R.drawable.bg_button_ink);
-            button.setTextColor(ContextCompat.getColor(context, R.color.white));
+            button.setTextColor(ContextCompat.getColor(context, R.color.text_on_ink));
         } else {
             button.setBackgroundResource(R.drawable.bg_button_outline);
             button.setTextColor(ContextCompat.getColor(context, R.color.text_primary));

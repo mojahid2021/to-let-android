@@ -5,6 +5,7 @@ import androidx.annotation.Nullable;
 import com.mojahid.to_let.data.remote.dto.BookingDto;
 import com.mojahid.to_let.data.remote.dto.CreateBookingRequest;
 import com.mojahid.to_let.data.remote.dto.CreateBookingResponse;
+import com.mojahid.to_let.data.remote.dto.RenewBookingRequest;
 import com.mojahid.to_let.data.remote.dto.UpdateStatusRequest;
 
 import java.util.List;
@@ -28,12 +29,28 @@ public interface BookingApiService {
             @Nullable @Query("limit") Integer limit
     );
 
-    @GET("api/v1/bookings/property/{propertyId}")
-    Call<List<BookingDto>> getPropertyBookings(
-            @Path("propertyId") String propertyId,
+    @GET("api/v1/bookings/landlord-inbox")
+    Call<List<BookingDto>> getLandlordInbox(
+            @Nullable @Query("status") String status,
             @Nullable @Query("page") Integer page,
             @Nullable @Query("limit") Integer limit
     );
+
+    @GET("api/v1/bookings/flat/{flatId}")
+    Call<List<BookingDto>> getFlatBookings(
+            @Path("flatId") String flatId,
+            @Nullable @Query("page") Integer page,
+            @Nullable @Query("limit") Integer limit
+    );
+
+    @POST("api/v1/bookings/{id}/renewals")
+    Call<BookingDto> renewBooking(
+            @Path("id") String bookingId,
+            @Body RenewBookingRequest request
+    );
+
+    @POST("api/v1/bookings/{id}/agreement-signature")
+    Call<BookingDto> signAgreement(@Path("id") String bookingId);
 
     @PATCH("api/v1/bookings/{id}/status")
     Call<BookingDto> updateBookingStatus(

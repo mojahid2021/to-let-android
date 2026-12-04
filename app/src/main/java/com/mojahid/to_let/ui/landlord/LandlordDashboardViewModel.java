@@ -161,15 +161,10 @@ public class LandlordDashboardViewModel extends AndroidViewModel {
             }
             properties.postValue(loadedProps);
 
-            boolean canViewTours = sessionManager.hasPermission(PermissionConstants.TOUR_PROPERTY_REQUESTS_VIEW);
-            boolean canViewBookings = sessionManager.hasPermission(PermissionConstants.BOOKING_PROPERTY_APPLICATIONS_VIEW);
+            boolean canViewTours = sessionManager.hasPermission(PermissionConstants.TOUR_LANDLORD_INBOX_VIEW);
+            boolean canViewBookings = sessionManager.hasPermission(PermissionConstants.BOOKING_LANDLORD_INBOX_VIEW);
 
-            int pendingCalls = 0;
-            for (PropertyDto p : loadedProps) {
-                if (p.getId() == null) continue;
-                if (canViewTours) pendingCalls++;
-                if (canViewBookings) pendingCalls++;
-            }
+            int pendingCalls = (canViewTours ? 1 : 0) + (canViewBookings ? 1 : 0);
 
             if (pendingCalls == 0) {
                 tours.postValue(Collections.emptyList());
@@ -183,35 +178,30 @@ public class LandlordDashboardViewModel extends AndroidViewModel {
             final List<TourDto> collectedTours = Collections.synchronizedList(new ArrayList<>());
             final List<BookingDto> collectedBookings = Collections.synchronizedList(new ArrayList<>());
 
-            for (PropertyDto p : loadedProps) {
-                if (p.getId() == null) continue;
-                String propId = p.getId();
+            if (canViewTours) {
+                tourRepository.getLandlordInbox(null, 1, 50, res -> {
+                    if (res.isSuccess() && res.getData() != null) {
+                        collectedTours.addAll(res.getData());
+                    } else if (res.getStatus() != ApiResult.Status.UNAUTHORIZED && res.getMessage() != null) {
+                        errorMessage.postValue(res.getMessage());
+                    }
+                    if (remaining.decrementAndGet() == 0) {
+                        finishFanOut(loadedProps, collectedTours, collectedBookings);
+                    }
+                });
+            }
 
-                if (canViewTours) {
-                    tourRepository.getPropertyTours(propId, 1, 50, res -> {
-                        if (res.isSuccess() && res.getData() != null) {
-                            collectedTours.addAll(res.getData());
-                        } else if (res.getStatus() != ApiResult.Status.UNAUTHORIZED && res.getMessage() != null) {
-                            errorMessage.postValue(res.getMessage());
-                        }
-                        if (remaining.decrementAndGet() == 0) {
-                            finishFanOut(loadedProps, collectedTours, collectedBookings);
-                        }
-                    });
-                }
-
-                if (canViewBookings) {
-                    bookingRepository.getPropertyBookings(propId, 1, 50, res -> {
-                        if (res.isSuccess() && res.getData() != null) {
-                            collectedBookings.addAll(res.getData());
-                        } else if (res.getStatus() != ApiResult.Status.UNAUTHORIZED && res.getMessage() != null) {
-                            errorMessage.postValue(res.getMessage());
-                        }
-                        if (remaining.decrementAndGet() == 0) {
-                            finishFanOut(loadedProps, collectedTours, collectedBookings);
-                        }
-                    });
-                }
+            if (canViewBookings) {
+                bookingRepository.getLandlordInbox(null, 1, 50, res -> {
+                    if (res.isSuccess() && res.getData() != null) {
+                        collectedBookings.addAll(res.getData());
+                    } else if (res.getStatus() != ApiResult.Status.UNAUTHORIZED && res.getMessage() != null) {
+                        errorMessage.postValue(res.getMessage());
+                    }
+                    if (remaining.decrementAndGet() == 0) {
+                        finishFanOut(loadedProps, collectedTours, collectedBookings);
+                    }
+                });
             }
         });
     }

@@ -8,8 +8,8 @@ public class TourDto implements Serializable {
     @SerializedName("id")
     private String id;
 
-    @SerializedName("propertyId")
-    private String propertyId;
+    @SerializedName("flatId")
+    private String flatId;
 
     @SerializedName("tenantId")
     private String tenantId;
@@ -29,8 +29,8 @@ public class TourDto implements Serializable {
     @SerializedName("updatedAt")
     private String updatedAt;
 
-    @SerializedName("property")
-    private TourPropertySummaryDto property;
+    @SerializedName("flat")
+    private TourFlatDto flat;
 
     @SerializedName("tenant")
     private ParticipantDto tenant;
@@ -39,8 +39,12 @@ public class TourDto implements Serializable {
         return id;
     }
 
+    public String getFlatId() {
+        return flatId;
+    }
+
     public String getPropertyId() {
-        return propertyId;
+        return flat != null ? flat.getPropertyId() : null;
     }
 
     public String getTenantId() {
@@ -67,8 +71,8 @@ public class TourDto implements Serializable {
         return updatedAt;
     }
 
-    public TourPropertySummaryDto getProperty() {
-        return property;
+    public TourFlatDto getFlat() {
+        return flat;
     }
 
     public ParticipantDto getTenant() {

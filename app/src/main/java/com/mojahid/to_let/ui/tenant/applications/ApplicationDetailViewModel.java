@@ -52,6 +52,17 @@ public class ApplicationDetailViewModel extends AndroidViewModel {
         }
     }
 
+    /** Swaps in a row returned by an action (for example the signed lease). */
+    public void replaceRow(@NonNull BookingDto updated) {
+        List<BookingDto> current = rows.getValue();
+        if (current == null) return;
+        List<BookingDto> next = new ArrayList<>();
+        for (BookingDto item : current) {
+            next.add(updated.getId() != null && updated.getId().equals(item.getId()) ? updated : item);
+        }
+        rows.setValue(next);
+    }
+
     public void cancelBooking(@NonNull String bookingId) {
         loading.setValue(true);
         errorMessage.setValue(null);

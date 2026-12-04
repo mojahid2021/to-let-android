@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="map_title">Property map</string>
+    <string name="map_subtitle_default">Houses, apartments &amp; more</string>
+    <plurals name="map_subtitle_count">
+        <item quantity="one">%1$d property with coordinates</item>
+        <item quantity="other">%1$d properties with coordinates</item>
+    </plurals>
+    <plurals name="map_pin_count">
+        <item quantity="one">%1$d pin</item>
+        <item quantity="other">%1$d pins</item>
+    </plurals>
+    <string name="map_cat_others">Others</string>
+    <string name="map_available_only">Available only</string>
+    <string name="map_loading_pins">Loading map pins…</string>
+    <string name="map_no_pins_category">No properties with coordinates in this category</string>
+    <string name="map_view_btn">View</string>
+    <string name="map_callout_close_cd">Close property popup</string>
+    <string name="map_refresh_cd">Refresh property pins</string>
+    <string name="map_fit_all_cd">Fit all property pins</string>
+    <string name="map_you_title">Your location</string>
+    <string name="account_row_map">Property map</string>
+    <string name="profile_row_map_sub">Browse houses &amp; apartments on map</string>
+
+    <string name="map_route_btn">Route</string>
+    <string name="map_route_locating">Locating…</string>
+    <string name="map_route_loading">Routing…</string>
+    <string name="map_route_eta_fmt">%1$s · %2$s</string>
+    <string name="map_route_direct_fmt">Direct line · %1$s</string>
+    <string name="map_route_to_fmt">From your location to %1$s</string>
+    <string name="map_route_navigate">Navigate</string>
+    <string name="map_route_clear_cd">Clear route</string>
+    <string name="map_route_no_app">No navigation app installed on this device.</string>
+    <string name="map_route_distance_km">%.1f km</string>
+    <string name="map_route_distance_m">%d m</string>
+    <string name="map_route_duration_min">%d min</string>
+    <string name="map_route_duration_hr_min">%1$d hr %2$d min</string>
+</resources>

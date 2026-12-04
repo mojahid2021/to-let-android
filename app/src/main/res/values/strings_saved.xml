@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved_hero_badge">SAVED SHORTLIST</string>
+    <string name="saved_hero_explore">Explore more</string>
+    <string name="saved_hero_metric_label">Your saved homes</string>
+    <plurals name="saved_hero_count">
+        <item quantity="one">%1$d home</item>
+        <item quantity="other">%1$d homes</item>
+    </plurals>
+    <string name="saved_hero_sub_areas">Across %1$s</string>
+    <string name="saved_hero_sub_default">Tap any property to inspect flats and request a tour</string>
+    <string name="saved_stat_available">Available flats</string>
+    <string name="saved_stat_lowest">Lowest rent</string>
+    <string name="saved_stat_areas">Locations</string>
+    <plurals name="saved_areas_count">
+        <item quantity="one">%1$d area</item>
+        <item quantity="other">%1$d areas</item>
+    </plurals>
+
+    <string name="saved_tab_cards">Cards</string>
+    <string name="saved_tab_compare">Compare</string>
+    <string name="saved_filter_available_only">Available only</string>
+    <string name="saved_clear_all">Clear all</string>
+    <string name="saved_clear_title">Clear saved homes?</string>
+    <string name="saved_clear_message">This will remove all %1$d saved homes from your shortlist.</string>
+    <string name="saved_clear_confirm">Clear all</string>
+
+    <string name="saved_filter_empty_title">No available homes in saved</string>
+    <string name="saved_filter_empty_body">None of your saved homes currently have vacant flats. Show all saved homes to view them.</string>
+    <string name="saved_filter_show_all">Show all saved</string>
+
+    <string name="saved_compare_title">Side-by-side comparison</string>
+    <string name="saved_compare_hint">Swipe horizontally</string>
+    <string name="saved_row_status">Status</string>
+    <string name="saved_row_furnishing">Furnishing</string>
+
+    <string name="saved_card_view_book">View &amp; book</string>
+    <string name="saved_showing_count">Showing %1$d of %2$d</string>
+    <string name="saved_load_error">Could not load some saved properties. Pull down to try again.</string>
+</resources>

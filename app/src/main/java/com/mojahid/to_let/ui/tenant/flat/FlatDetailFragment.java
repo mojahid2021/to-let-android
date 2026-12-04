@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -19,12 +20,16 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.widget.ViewPager2;
 
 import com.mojahid.to_let.R;
+import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.local.PermissionConstants;
+import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentFlatDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
@@ -160,7 +165,7 @@ public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
         );
         binding.tvStatusPill.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                available ? R.color.white : R.color.text_secondary
+                available ? R.color.text_on_brand : R.color.text_secondary
         ));
 
         List<String> photos = !flat.getImages().isEmpty() ? flat.getImages() : property.getImages();
@@ -276,6 +281,47 @@ public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
         binding.btnPrimaryAction.setText(state.ctaText);
         binding.btnPrimaryAction.setEnabled(state.ctaEnabled);
         binding.btnPrimaryAction.setOnClickListener(v -> handleAction(state));
+
+        if (state.actionMode == FlatDetailViewModel.ActionMode.OWN_BUILDING) {
+            renderLandlordActions();
+        }
+    }
+
+    /** Own flat: visit windows, the flat's visit requests and applications, and property documents. */
+    private void renderLandlordActions() {
+        if (navigator == null || property == null || flat == null) return;
+        SessionManager session = ((ToLetApplication) requireContext().getApplicationContext()).getSessionManager();
+        String label = property.getTitle() + " · " + getString(R.string.flat_title_format, flat.getFlatNumber());
+        LinearLayout box = binding.layoutLandlordActions;
+        box.removeAllViews();
+        if (session.hasPermission(PermissionConstants.TOUR_SLOT_VIEW)) {
+            addLandlordRow(box, R.drawable.ic_calendar, R.string.flat_action_slots, R.string.flat_action_slots_sub,
+                    () -> navigator.openVisitSlots(flat.getId(), label));
+        }
+        if (session.hasPermission(PermissionConstants.TOUR_FLAT_REQUESTS_VIEW)) {
+            addLandlordRow(box, R.drawable.ic_calendar_outline, R.string.flat_action_tours,
+                    R.string.flat_action_tours_sub,
+                    () -> navigator.openFlatActivity(flat.getId(), property.getId(), label, true));
+        }
+        if (session.hasPermission(PermissionConstants.BOOKING_FLAT_APPLICATIONS_VIEW)) {
+            addLandlordRow(box, R.drawable.ic_document_check, R.string.flat_action_applications,
+                    R.string.flat_action_applications_sub,
+                    () -> navigator.openFlatActivity(flat.getId(), property.getId(), label, false));
+        }
+        if (session.hasPermission(PermissionConstants.DOCUMENT_DOCUMENT_VIEW)) {
+            addLandlordRow(box, R.drawable.ic_document, R.string.flat_action_documents,
+                    R.string.flat_action_documents_sub, () -> navigator.openDocuments(property.getId(), null));
+        }
+        box.setVisibility(box.getChildCount() == 0 ? View.GONE : View.VISIBLE);
+    }
+
+    private void addLandlordRow(
+            @NonNull LinearLayout box, int icon, int titleRes, int subRes, @NonNull Runnable action) {
+        View row = UiKit.createRow(requireContext(), icon, getString(titleRes), getString(subRes), v -> action.run());
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.bottomMargin = UiKit.dp(requireContext(), 8);
+        box.addView(row, params);
     }
 
     private void applyStepVisual(
@@ -291,13 +337,13 @@ public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
         if (done) {
             badge.setBackgroundResource(R.drawable.bg_circle_mint);
             badge.setText("✓");
-            badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_brand));
             title.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
             sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.status_success_dark));
         } else if (active) {
             badge.setBackgroundResource(R.drawable.bg_circle_primary);
             badge.setText(number);
-            badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_on_primary));
             title.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
             sub.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary_pressed));
         } else {
@@ -313,7 +359,7 @@ public class FlatDetailFragment extends Fragment implements FullBleedStatusBar {
         if (navigator == null || property == null || flat == null) return;
         switch (state.actionMode) {
             case BOOK_VISIT:
-                navigator.openBookVisit(property);
+                navigator.openBookVisit(property, flat);
                 break;
             case VIEW_VISIT:
                 navigator.openTourRequests();

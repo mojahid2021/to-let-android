@@ -15,6 +15,10 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 
 import com.mojahid.to_let.R;
+import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.local.PermissionConstants;
+import com.mojahid.to_let.data.repository.ApiResult;
+import com.mojahid.to_let.ui.common.CustomToast;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentLandlordBuildingsBinding;
 import com.mojahid.to_let.ui.AppNavigator;
@@ -58,9 +62,19 @@ public class LandlordBuildingsFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(requireActivity()).get(LandlordDashboardViewModel.class);
 
-        adapter = new LandlordBuildingAdapter(property -> {
-            if (navigator != null) navigator.openBuildingEditor(property);
+        adapter = new LandlordBuildingAdapter(new LandlordBuildingAdapter.OnBuildingClickListener() {
+            @Override
+            public void onEditBuilding(@NonNull PropertyDto property) {
+                if (navigator != null) navigator.openBuildingEditor(property);
+            }
+
+            @Override
+            public void onToggleListing(@NonNull PropertyDto property) {
+                toggleListing(property);
+            }
         });
+        adapter.setCanToggleListing(((ToLetApplication) requireActivity().getApplication()).getSessionManager()
+                .hasPermission(PermissionConstants.PROPERTY_LISTING_UPDATE));
         binding.rvBuildings.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvBuildings.setAdapter(adapter);
 
@@ -98,6 +112,21 @@ public class LandlordBuildingsFragment extends Fragment {
         }
     }
 
+    private void toggleListing(@NonNull PropertyDto property) {
+        boolean pause = "AVAILABLE".equalsIgnoreCase(property.getStatus());
+        ((ToLetApplication) requireActivity().getApplication()).getPropertyRepository().setListingState(
+                property.getId(), pause ? "PAUSED" : "PUBLISHED", result -> {
+                    if (binding == null) return;
+                    if (result.isSuccess()) {
+                        CustomToast.showSuccess(requireContext(), getString(
+                                pause ? R.string.listing_paused_done : R.string.listing_published_done));
+                        viewModel.loadDashboard();
+                    } else if (result.getStatus() != ApiResult.Status.UNAUTHORIZED) {
+                        binding.alertBanner.showError(result.getMessage());
+                    }
+                });
+    }
+
     private void setFilter(boolean freeOnly) {
         freeOnlyFilter = freeOnly;
         applyChip(binding.chipAll, !freeOnly);
@@ -108,7 +137,7 @@ public class LandlordBuildingsFragment extends Fragment {
     private void applyChip(@NonNull TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
-                requireContext(), selected ? R.color.navy_primary : R.color.text_primary
+                requireContext(), selected ? R.color.brand_on_primary : R.color.text_primary
         ));
     }
 

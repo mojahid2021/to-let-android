@@ -5,6 +5,7 @@ import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.mojahid.to_let.R;
@@ -65,6 +66,10 @@ public class MessagesThreadAdapter extends RecyclerView.Adapter<MessagesThreadAd
 
         boolean isOwnerSide = currentUserId != null && currentUserId.equals(thread.getLandlordId());
         b.tvAvatar.setBackgroundResource(isOwnerSide ? R.drawable.bg_circle_mint : R.drawable.bg_circle_primary);
+        b.tvAvatar.setTextColor(ContextCompat.getColor(
+                b.tvAvatar.getContext(),
+                isOwnerSide ? R.color.text_on_brand : R.color.brand_on_primary
+        ));
         b.tvRoleHint.setText(isOwnerSide ? "Tenant inquiry" : "Landlord conversation");
 
         b.tvTime.setText(DateTimeUtils.formatRelativeTime(thread.getUpdatedAt()));
@@ -73,6 +78,12 @@ public class MessagesThreadAdapter extends RecyclerView.Adapter<MessagesThreadAd
                         ? thread.getLastMessage()
                         : "Open conversation"
         );
+
+        int unread = thread.getUnreadCount();
+        if (unread > 0) {
+            b.tvRoleHint.setText(b.tvRoleHint.getText() + " · " + b.getRoot().getContext()
+                    .getString(R.string.inquiry_unread_count, unread));
+        }
 
         b.getRoot().setOnClickListener(v -> listener.onThreadClick(thread));
     }

@@ -68,4 +68,42 @@ public final class BillRequests {
             this.note = note;
         }
     }
+
+    public static class Reversal {
+        final String note;
+
+        public Reversal(String note) {
+            this.note = note;
+        }
+    }
+
+    public static class MeterReading {
+        final String bookingId;
+        final String kind;
+        final double reading;
+        final String readingDate;
+
+        public MeterReading(String bookingId, String kind, double reading, String readingDate) {
+            this.bookingId = bookingId;
+            this.kind = kind;
+            this.reading = reading;
+            this.readingDate = readingDate;
+        }
+    }
+
+    public static class MeterBill {
+        final String bookingId;
+        final String kind;
+        final String billingMonth;
+        final double unitRate;
+        final String dueDate;
+
+        public MeterBill(String bookingId, String kind, String billingMonth, double unitRate, String dueDate) {
+            this.bookingId = bookingId;
+            this.kind = kind;
+            this.billingMonth = billingMonth;
+            this.unitRate = unitRate;
+            this.dueDate = dueDate;
+        }
+    }
 }

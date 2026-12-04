@@ -17,6 +17,7 @@ import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.FlatPayloadDto;
 import com.mojahid.to_let.data.remote.dto.MediaUploadItem;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
+import com.mojahid.to_let.data.remote.dto.UpdatePropertyRequest;
 import com.mojahid.to_let.data.repository.ApiResult;
 import com.mojahid.to_let.data.repository.MediaRepository;
 import com.mojahid.to_let.data.repository.PropertyRepository;
@@ -75,8 +76,16 @@ public class FlatEditorViewModel extends AndroidViewModel {
         return photos;
     }
 
+    public boolean canViewRentHistory() {
+        return sessionManager.hasPermission(PermissionConstants.PROPERTY_RENT_HISTORY_VIEW);
+    }
+
     public boolean canDeleteFlat() {
         return sessionManager.hasPermission(PermissionConstants.FLAT_DELETE);
+    }
+
+    public boolean canUpdateBuildingCoordinates() {
+        return sessionManager.hasPermission(PermissionConstants.PROPERTY_UPDATE);
     }
 
     public void initPhotos(@Nullable List<String> initialKeys) {
@@ -114,7 +123,11 @@ public class FlatEditorViewModel extends AndroidViewModel {
             int bathrooms,
             @NonNull String sizeRaw,
             @NonNull String rentRaw,
-            @Nullable String statusIfEditing
+            @NonNull String seatsRaw,
+            @Nullable String statusIfEditing,
+            double latitude,
+            double longitude,
+            boolean coordinatesChanged
     ) {
         if (Boolean.TRUE.equals(saving.getValue())) return;
 
@@ -168,6 +181,17 @@ public class FlatEditorViewModel extends AndroidViewModel {
             return;
         }
 
+        int seats;
+        try {
+            seats = Integer.parseInt(seatsRaw.trim());
+        } catch (NumberFormatException e) {
+            seats = 0;
+        }
+        if (seats < 1 || seats > 20) {
+            errorMessage.setValue("Seats must be a whole number from 1 to 20.");
+            return;
+        }
+
         if (photos.isEmpty()) {
             errorMessage.setValue("Add at least 1 photo of this flat.");
             return;
@@ -177,6 +201,7 @@ public class FlatEditorViewModel extends AndroidViewModel {
         errorMessage.setValue(null);
 
         final Integer finalSize = sizeSqFt;
+        final int finalSeats = seats;
         List<Uri> pendingUris = new ArrayList<>();
         List<Integer> pendingIndices = new ArrayList<>();
         for (int i = 0; i < photos.size(); i++) {
@@ -189,7 +214,7 @@ public class FlatEditorViewModel extends AndroidViewModel {
 
         if (pendingUris.isEmpty()) {
             finishSave(property, existingFlat, flatNumber.trim(), floorNumber, bedrooms, bathrooms,
-                    rentAmount, finalSize, statusIfEditing);
+                    rentAmount, finalSize, finalSeats, statusIfEditing, latitude, longitude, coordinatesChanged);
             return;
         }
 
@@ -211,7 +236,7 @@ public class FlatEditorViewModel extends AndroidViewModel {
                 photos.get(pendingIndices.get(i)).mediaKey = uploaded.get(i).getKey();
             }
             finishSave(property, existingFlat, flatNumber.trim(), floorNumber, bedrooms, bathrooms,
-                    rentAmount, finalSize, statusIfEditing);
+                    rentAmount, finalSize, finalSeats, statusIfEditing, latitude, longitude, coordinatesChanged);
         });
     }
 
@@ -224,7 +249,11 @@ public class FlatEditorViewModel extends AndroidViewModel {
             int bathrooms,
             double rentAmount,
             @Nullable Integer sizeSqFt,
-            @Nullable String statusIfEditing
+            int seats,
+            @Nullable String statusIfEditing,
+            double latitude,
+            double longitude,
+            boolean coordinatesChanged
     ) {
         Set<String> uniqueKeys = new LinkedHashSet<>();
         for (EditorPhotoAdapter.PhotoItem item : photos) {
@@ -241,18 +270,53 @@ public class FlatEditorViewModel extends AndroidViewModel {
 
         if (property == null) {
             FlatPayloadDto draft = new FlatPayloadDto(
-                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, null
+                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, null, seats
             );
             saving.postValue(false);
             draftReady.postValue(new Event<>(draft));
             return;
         }
 
+        if (coordinatesChanged && property.getId() != null && canUpdateBuildingCoordinates()) {
+            UpdatePropertyRequest coordReq = new UpdatePropertyRequest(
+                    null, null, null, null, null, latitude, longitude, null, null
+            );
+            propertyRepository.updateProperty(property.getId(), coordReq, coordRes -> {
+                if (!coordRes.isSuccess()) {
+                    saving.postValue(false);
+                    if (coordRes.getStatus() != ApiResult.Status.UNAUTHORIZED) {
+                        errorMessage.postValue(coordRes.getMessage());
+                    }
+                    return;
+                }
+                submitFlatMutation(property.getId(), existingFlat, flatNumber, floorNumber,
+                        bedrooms, bathrooms, rentAmount, sizeSqFt, keys, statusIfEditing, seats);
+            });
+            return;
+        }
+
+        submitFlatMutation(property.getId(), existingFlat, flatNumber, floorNumber,
+                bedrooms, bathrooms, rentAmount, sizeSqFt, keys, statusIfEditing, seats);
+    }
+
+    private void submitFlatMutation(
+            @NonNull String propertyId,
+            @Nullable FlatDto existingFlat,
+            @NonNull String flatNumber,
+            int floorNumber,
+            int bedrooms,
+            int bathrooms,
+            double rentAmount,
+            @Nullable Integer sizeSqFt,
+            @NonNull List<String> keys,
+            @Nullable String statusIfEditing,
+            int seats
+    ) {
         if (existingFlat == null) {
             FlatPayloadDto payload = new FlatPayloadDto(
-                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, null
+                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, null, seats
             );
-            propertyRepository.addFlat(property.getId(), payload, result -> {
+            propertyRepository.addFlat(propertyId, payload, result -> {
                 saving.postValue(false);
                 if (result.isSuccess()) {
                     savedSuccess.postValue(new Event<>("Flat " + flatNumber + " added."));
@@ -262,9 +326,9 @@ public class FlatEditorViewModel extends AndroidViewModel {
             });
         } else {
             FlatPayloadDto payload = new FlatPayloadDto(
-                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, statusIfEditing
+                    flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, keys, statusIfEditing, seats
             );
-            propertyRepository.updateFlat(property.getId(), existingFlat.getId(), payload, result -> {
+            propertyRepository.updateFlat(propertyId, existingFlat.getId(), payload, result -> {
                 saving.postValue(false);
                 if (result.isSuccess()) {
                     savedSuccess.postValue(new Event<>("Flat " + flatNumber + " updated."));

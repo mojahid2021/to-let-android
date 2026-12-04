@@ -9,6 +9,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.local.PermissionConstants;
 import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.dto.InquiryMessageDto;
 import com.mojahid.to_let.data.remote.dto.InquiryThreadDto;
@@ -116,6 +117,9 @@ public class ChatViewModel extends AndroidViewModel {
                 InquiryThreadDto data = result.getData();
                 thread.postValue(data);
                 messages.postValue(data.getMessages());
+                if (sessionManager.hasPermission(PermissionConstants.INQUIRY_THREAD_READ_UPDATE)) {
+                    inquiryRepository.markThreadRead(threadId, r -> { });
+                }
             } else if (result.getStatus() != ApiResult.Status.UNAUTHORIZED) {
                 errorMessage.postValue(result.getMessage());
             }

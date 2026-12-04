@@ -56,14 +56,17 @@ public class TenantApplicationsViewModel extends AndroidViewModel {
             boolean hasApproved = false;
             boolean hasPending = false;
             boolean hasRejected = false;
+            boolean hasEnded = false;
             for (BookingDto b : rows) {
                 String st = b.getStatus() != null ? b.getStatus().toUpperCase() : "";
-                if ("APPROVED".equals(st)) hasApproved = true;
+                if ("ENDED".equals(st)) hasEnded = true;
+                else if ("APPROVED".equals(st)) hasApproved = true;
                 else if ("PENDING".equals(st)) hasPending = true;
                 else if ("REJECTED".equals(st)) hasRejected = true;
             }
             if (hasApproved) return "APPROVED";
             if (hasPending) return "PENDING";
+            if (hasEnded) return "ENDED";
             if (hasRejected) return "REJECTED";
             return "CANCELLED";
         }

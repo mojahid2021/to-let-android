@@ -60,7 +60,7 @@
             android:paddingTop="10dp"
             android:paddingEnd="14dp"
             android:paddingBottom="10dp"
-            android:textColor="@color/white"
+            android:textColor="@color/brand_on_primary"
             android:textSize="14sp" />
 
         <TextView

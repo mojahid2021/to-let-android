@@ -30,6 +30,7 @@ public class BecomeLandlordViewModel extends AndroidViewModel {
     private final MediaRepository mediaRepository;
     private final AuthRepository authRepository;
     private final SessionManager sessionManager;
+    private boolean tenantMode;
 
     private final MutableLiveData<LandlordUpgradeRequestDto> latestRequest = new MutableLiveData<>();
     private final MutableLiveData<Boolean> loadingStatus = new MutableLiveData<>(false);
@@ -71,21 +72,33 @@ public class BecomeLandlordViewModel extends AndroidViewModel {
         return landlordPermissionsUnlocked;
     }
 
+    public void setTenantMode(boolean tenantMode) {
+        this.tenantMode = tenantMode;
+    }
+
     public void loadExistingStatus() {
-        if (!sessionManager.hasPermission(PermissionConstants.USER_UPGRADE_REQUEST_VIEW)) {
+        String viewPermission = tenantMode
+                ? PermissionConstants.USER_TENANT_VERIFICATION_VIEW
+                : PermissionConstants.USER_UPGRADE_REQUEST_VIEW;
+        if (!sessionManager.hasPermission(viewPermission)) {
             return;
         }
         loadingStatus.setValue(true);
-        userRepository.getMyUpgradeRequests(result -> {
+        UserRepository.ResultCallback<List<LandlordUpgradeRequestDto>> onLoaded = result -> {
             loadingStatus.setValue(false);
             if (result.isSuccess() && result.getData() != null && !result.getData().isEmpty()) {
                 LandlordUpgradeRequestDto latest = result.getData().get(0);
                 latestRequest.setValue(latest);
-                if ("APPROVED".equalsIgnoreCase(latest.getStatus())) {
+                if (!tenantMode && "APPROVED".equalsIgnoreCase(latest.getStatus())) {
                     refreshPermissionsAfterApproval();
                 }
             }
-        });
+        };
+        if (tenantMode) {
+            userRepository.getMyTenantVerifications(onLoaded);
+        } else {
+            userRepository.getMyUpgradeRequests(onLoaded);
+        }
     }
 
     private void refreshPermissionsAfterApproval() {
@@ -128,7 +141,7 @@ public class BecomeLandlordViewModel extends AndroidViewModel {
                 return;
             }
 
-            userRepository.createLandlordUpgradeRequest(keys, reason, submitResult -> {
+            UserRepository.ResultCallback<LandlordUpgradeRequestDto> onSubmitted = submitResult -> {
                 submitting.setValue(false);
                 if (submitResult.isSuccess() && submitResult.getData() != null) {
                     latestRequest.setValue(submitResult.getData());
@@ -136,7 +149,12 @@ public class BecomeLandlordViewModel extends AndroidViewModel {
                 } else if (!submitResult.getMessage().isEmpty()) {
                     errorMessage.setValue(submitResult.getMessage());
                 }
-            });
+            };
+            if (tenantMode) {
+                userRepository.createTenantVerification(keys, onSubmitted);
+            } else {
+                userRepository.createLandlordUpgradeRequest(keys, reason, onSubmitted);
+            }
         });
     }
 }

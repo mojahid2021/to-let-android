@@ -8,6 +8,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
 import com.mojahid.to_let.ToLetApplication;
+import com.mojahid.to_let.data.remote.dto.LegalDto;
 import com.mojahid.to_let.data.remote.dto.RegisterResponse;
 import com.mojahid.to_let.data.repository.AuthRepository;
 import com.mojahid.to_let.data.repository.AuthResult;
@@ -18,12 +19,22 @@ public class RegisterViewModel extends AndroidViewModel {
     private final AuthRepository repository;
 
     private final MutableLiveData<Boolean> loading = new MutableLiveData<>(false);
+    private final MutableLiveData<LegalDto> legal = new MutableLiveData<>();
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<Event<RegisterResponse>> registerSuccess = new MutableLiveData<>();
 
     public RegisterViewModel(@NonNull Application application) {
         super(application);
         this.repository = ((ToLetApplication) application).getAuthRepository();
+        ((ToLetApplication) application).getLegalRepository().getLegal(result -> {
+            if (result.isSuccess() && result.getData() != null) {
+                legal.setValue(result.getData());
+            }
+        });
+    }
+
+    public LiveData<LegalDto> getLegal() {
+        return legal;
     }
 
     public LiveData<Boolean> getLoading() {

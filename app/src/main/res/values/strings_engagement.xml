@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Saved searches, reviews and reports. -->
+<resources>
+    <string name="saved_searches_title">Saved searches</string>
+    <string name="saved_searches_subtitle">Get told when a new home matches</string>
+    <string name="saved_searches_empty">No saved searches yet. Search for a home, then tap Save search.</string>
+    <string name="saved_searches_run">Search</string>
+    <string name="saved_searches_delete">Delete</string>
+    <string name="saved_searches_all_listings">Every listing</string>
+    <string name="saved_searches_bedrooms">%1$d bed</string>
+    <string name="saved_searches_up_to">up to %1$s</string>
+    <string name="saved_searches_from">from %1$s</string>
+    <string name="search_save_action">Save search</string>
+    <string name="search_save_title">Save this search</string>
+    <string name="search_save_name_label">Name</string>
+    <string name="search_save_name_required">Enter a name for this search.</string>
+    <string name="search_save_done">Search saved. We will tell you about new matches.</string>
+    <string name="search_save_signin">Sign in to save a search.</string>
+
+    <string name="reviews_received_title">Reviews about me</string>
+    <string name="reviews_received_subtitle">What landlords and tenants said</string>
+    <string name="reviews_received_empty">No reviews about you yet.</string>
+    <string name="reviews_role_landlord">As a landlord</string>
+    <string name="reviews_role_tenant">As a tenant</string>
+    <string name="reviews_stars">%1$d of 5</string>
+    <string name="reviews_property_heading">Reviews</string>
+    <string name="reviews_property_summary">%1$s of 5 from %2$d reviews</string>
+    <string name="reviews_property_none">No reviews yet.</string>
+    <string name="reviews_write_title">Write a review</string>
+    <string name="reviews_write_rating_label">Rating</string>
+    <string name="reviews_write_comment_label">Comment (optional)</string>
+    <string name="reviews_write_submit">Submit review</string>
+    <string name="reviews_write_done">Thank you. Your review was posted.</string>
+    <string name="reviews_write_failed">Could not post your review.</string>
+
+    <string name="report_action_listing">Report this listing</string>
+    <string name="report_title">Report this listing</string>
+    <string name="report_reason_label">Reason</string>
+    <string name="report_details_label">Details (optional)</string>
+    <string name="report_reason_required">Enter a reason.</string>
+    <string name="report_submit">Send report</string>
+    <string name="report_done">Report sent. An administrator will review it.</string>
+    <string name="report_failed">Could not send the report.</string>
+
+    <string name="nav_saved_searches">Saved searches</string>
+    <string name="nav_reviews_received">Reviews about me</string>
+    <string name="common_cancel_dialog">Cancel</string>
+
+    <string name="flat_seats_label">Seats (1 to 20)</string>
+    <string name="rent_history_action">Rent history</string>
+    <string name="rent_history_empty">No rent changes yet.</string>
+    <string name="rent_history_line">%1$s to %2$s on %3$s</string>
+    <string name="listing_pause">Pause</string>
+    <string name="listing_publish">Publish</string>
+    <string name="listing_paused_done">Listing paused.</string>
+    <string name="listing_published_done">Listing published.</string>
+    <string name="managers_action">Managers</string>
+    <string name="managers_title">Managers</string>
+    <string name="managers_empty">No managers yet.</string>
+    <string name="managers_email_label">Manager email</string>
+    <string name="managers_add">Add manager</string>
+    <string name="managers_remove">Remove</string>
+    <string name="managers_close">Close</string>
+    <string name="batch_flats_action">+ Add many flats</string>
+    <string name="batch_flats_submit">Add %1$d flats</string>
+    <string name="batch_flats_done">Flats added.</string>
+    <string name="filter_division">Division</string>
+    <string name="filter_district">District</string>
+    <string name="filter_area">Area</string>
+    <string name="filter_furnishing">Furnishing</string>
+    <string name="filter_occupancy">Occupancy</string>
+    <string name="filter_pets">Pets</string>
+    <string name="filter_available_by">Available by</string>
+    <string name="filter_sort">Sort by</string>
+    <string name="filter_amenities">Amenities</string>
+    <string name="filter_available_by_invalid">Use the format YYYY-MM-DD.</string>
+</resources>

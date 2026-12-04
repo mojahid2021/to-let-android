@@ -45,6 +45,31 @@
         <item quantity="other">%1$d flats available</item>
     </plurals>
     <string name="home_per_month_short">/mo</string>
+    <string name="property_rent_from">From</string>
+    <string name="property_type_apartment">Apartment</string>
+    <string name="property_type_house">House</string>
+    <string name="property_type_penthouse">Penthouse</string>
+    <string name="property_type_studio">Studio</string>
+    <string name="property_type_villa">Villa</string>
+    <string name="property_status_rented">Rented</string>
+    <string name="property_status_paused">Paused</string>
+    <string name="property_studio">Studio</string>
+    <string name="property_pets_ok">Pets OK</string>
+    <string name="property_verified_tenant">Verified</string>
+    <string name="property_free_count">%1$d free</string>
+    <string name="property_sqft_fmt">%,d sqft</string>
+    <plurals name="property_floors_count">
+        <item quantity="one">%1$d Floor</item>
+        <item quantity="other">%1$d Floors</item>
+    </plurals>
+    <plurals name="property_beds_count">
+        <item quantity="one">%1$d Bed</item>
+        <item quantity="other">%1$d Beds</item>
+    </plurals>
+    <plurals name="property_baths_count">
+        <item quantity="one">%1$d Bath</item>
+        <item quantity="other">%1$d Baths</item>
+    </plurals>
 
     <string name="home_neighborhoods_title">Explore neighborhoods</string>
     <string name="home_neighborhoods_all">All areas</string>

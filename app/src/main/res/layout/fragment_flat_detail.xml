@@ -82,7 +82,7 @@
                         android:paddingEnd="14dp"
                         android:paddingBottom="6dp"
                         android:text="@string/status_available"
-                        android:textColor="@color/white"
+                        android:textColor="@color/text_on_brand"
                         android:textSize="12sp" />
 
                     <ImageView
@@ -221,6 +221,14 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp" />
+
+                <LinearLayout
+                    android:id="@+id/layout_landlord_actions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="vertical"
+                    android:visibility="gone" />
 
                 <!-- Horizontal Soft-Gray Spec Pills (3 Beds, 3 Baths, 600 Sqft, Floor) -->
                 <HorizontalScrollView
@@ -383,7 +391,7 @@
                             android:fontFamily="@font/archivo_bold"
                             android:gravity="center"
                             android:text="1"
-                            android:textColor="@color/white"
+                            android:textColor="@color/brand_on_primary"
                             android:textSize="12sp" />
 
                         <LinearLayout

@@ -35,6 +35,10 @@ public class FlatPayloadDto implements Serializable {
     @SerializedName("status")
     private String status;
 
+    @Nullable
+    @SerializedName("seats")
+    private Integer seats;
+
     public FlatPayloadDto() {
     }
 
@@ -56,6 +60,26 @@ public class FlatPayloadDto implements Serializable {
         this.sizeSqFt = sizeSqFt;
         this.images = images != null ? new ArrayList<>(images) : new ArrayList<>();
         this.status = status;
+    }
+
+    public FlatPayloadDto(
+            String flatNumber,
+            Integer floorNumber,
+            Integer bedrooms,
+            Integer bathrooms,
+            Double rentAmount,
+            @Nullable Integer sizeSqFt,
+            List<String> images,
+            @Nullable String status,
+            @Nullable Integer seats
+    ) {
+        this(flatNumber, floorNumber, bedrooms, bathrooms, rentAmount, sizeSqFt, images, status);
+        this.seats = seats;
+    }
+
+    @Nullable
+    public Integer getSeats() {
+        return seats;
     }
 
     public String getFlatNumber() {

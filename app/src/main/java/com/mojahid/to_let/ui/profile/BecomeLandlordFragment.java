@@ -49,8 +49,22 @@ public class BecomeLandlordFragment extends Fragment {
                 }
             });
 
+    private static final String ARG_TENANT = "tenant";
+
     public static BecomeLandlordFragment newInstance() {
         return new BecomeLandlordFragment();
+    }
+
+    public static BecomeLandlordFragment newTenantInstance() {
+        BecomeLandlordFragment fragment = new BecomeLandlordFragment();
+        Bundle args = new Bundle();
+        args.putBoolean(ARG_TENANT, true);
+        fragment.setArguments(args);
+        return fragment;
+    }
+
+    private boolean isTenantMode() {
+        return getArguments() != null && getArguments().getBoolean(ARG_TENANT);
     }
 
     @Override
@@ -76,13 +90,19 @@ public class BecomeLandlordFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         viewModel = new ViewModelProvider(this).get(BecomeLandlordViewModel.class);
+        boolean tenantMode = isTenantMode();
+        viewModel.setTenantMode(tenantMode);
 
         PageHeaderView.bindBack(
                 binding.pageHeader,
                 this,
-                getString(R.string.become_landlord_title),
+                getString(tenantMode ? R.string.tenant_verification_title : R.string.become_landlord_title),
                 getString(R.string.account_title)
         );
+        if (tenantMode) {
+            binding.tvSubtitle.setText(R.string.tenant_verification_subtitle);
+            binding.layoutReason.setVisibility(View.GONE);
+        }
         binding.btnPickFront.setOnClickListener(v -> launchPicker(true));
         binding.btnPickBack.setOnClickListener(v -> launchPicker(false));
         binding.btnSubmit.setOnClickListener(v -> submit());
@@ -104,7 +124,7 @@ public class BecomeLandlordFragment extends Fragment {
                 CustomToast.showSuccess(
                         requireContext(),
                         "Request sent",
-                        "Your National ID has been submitted for review."
+                        getString(tenantMode ? R.string.tenant_verification_submitted : R.string.become_landlord_submitted)
                 );
             }
         });
@@ -180,7 +200,7 @@ public class BecomeLandlordFragment extends Fragment {
             binding.tvExistingStatusDetail.setText(
                     req.getReviewNote() != null && !req.getReviewNote().isEmpty()
                             ? req.getReviewNote()
-                            : "Your landlord account has been approved."
+                            : getString(isTenantMode() ? R.string.tenant_verification_approved : R.string.become_landlord_approved)
             );
             binding.layoutKycForm.setVisibility(View.GONE);
             binding.footerSubmit.setVisibility(View.GONE);

@@ -21,13 +21,20 @@ public class LandlordBuildingAdapter extends RecyclerView.Adapter<LandlordBuildi
 
     public interface OnBuildingClickListener {
         void onEditBuilding(@NonNull PropertyDto property);
+
+        void onToggleListing(@NonNull PropertyDto property);
     }
 
     private final List<PropertyDto> items = new ArrayList<>();
     private final OnBuildingClickListener listener;
+    private boolean canToggleListing = false;
 
     public LandlordBuildingAdapter(@NonNull OnBuildingClickListener listener) {
         this.listener = listener;
+    }
+
+    public void setCanToggleListing(boolean canToggleListing) {
+        this.canToggleListing = canToggleListing;
     }
 
     public void submitList(@NonNull List<PropertyDto> newItems) {
@@ -85,6 +92,10 @@ public class LandlordBuildingAdapter extends RecyclerView.Adapter<LandlordBuildi
             holder.binding.tvFreeFlatsPill.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary));
         }
 
+        holder.binding.btnListingState.setVisibility(canToggleListing ? android.view.View.VISIBLE : android.view.View.GONE);
+        holder.binding.btnListingState.setText("AVAILABLE".equalsIgnoreCase(item.getStatus())
+                ? R.string.listing_pause : R.string.listing_publish);
+        holder.binding.btnListingState.setOnClickListener(v -> listener.onToggleListing(item));
         holder.binding.btnEditBuilding.setOnClickListener(v -> listener.onEditBuilding(item));
         holder.itemView.setOnClickListener(v -> listener.onEditBuilding(item));
     }

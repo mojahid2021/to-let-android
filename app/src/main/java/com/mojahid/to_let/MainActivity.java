@@ -31,17 +31,24 @@ import com.mojahid.to_let.ui.auth.VerifyOtpFragment;
 import com.mojahid.to_let.ui.common.CustomToast;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.NavDrawerView;
+import com.mojahid.to_let.ui.dashboard.DashboardFragment;
 import com.mojahid.to_let.ui.dashboard.SectionFragment;
+import com.mojahid.to_let.ui.engagement.ReviewsReceivedFragment;
+import com.mojahid.to_let.ui.engagement.SavedSearchesFragment;
 import com.mojahid.to_let.ui.info.ContactFragment;
 import com.mojahid.to_let.ui.info.InfoPage;
 import com.mojahid.to_let.ui.info.InfoPageFragment;
 import com.mojahid.to_let.ui.landlord.ApplicationReviewFragment;
 import com.mojahid.to_let.ui.landlord.BuildingEditorFragment;
 import com.mojahid.to_let.ui.landlord.FlatEditorFragment;
+import com.mojahid.to_let.ui.landlord.LandlordSummaryFragment;
+import com.mojahid.to_let.ui.announcements.AnnouncementsFragment;
+import com.mojahid.to_let.ui.notifications.NotificationsFragment;
 import com.mojahid.to_let.ui.listing.ListYourHomeFragment;
 import com.mojahid.to_let.ui.messages.ChatFragment;
 import com.mojahid.to_let.ui.neighborhoods.NeighborhoodDetailFragment;
 import com.mojahid.to_let.ui.neighborhoods.NeighborhoodsFragment;
+import com.mojahid.to_let.ui.profile.AccountDataFragment;
 import com.mojahid.to_let.ui.profile.BecomeLandlordFragment;
 import com.mojahid.to_let.ui.profile.ChangePasswordFragment;
 import com.mojahid.to_let.ui.profile.EditProfileFragment;
@@ -342,6 +349,18 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openSearchResults(
+            @Nullable String city,
+            @Nullable String propertyType,
+            @Nullable Double minRent,
+            @Nullable Double maxRent,
+            @Nullable Integer bedrooms,
+            @Nullable java.util.Map<String, String> extras
+    ) {
+        pushFragment(SearchResultsFragment.newInstance(city, propertyType, minRent, maxRent, bedrooms, extras));
+    }
+
+    @Override
     public void openBuildingDetail(@NonNull String propertyId) {
         pushFragment(BuildingDetailFragment.newInstance(propertyId));
     }
@@ -377,8 +396,8 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
-    public void openBookVisit(@NonNull PropertyDto property) {
-        pushFragment(BookVisitFragment.newInstance(property));
+    public void openBookVisit(@NonNull PropertyDto property, @NonNull FlatDto flat) {
+        pushFragment(BookVisitFragment.newInstance(property, flat));
     }
 
     @Override
@@ -389,6 +408,11 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     @Override
     public void openApplicationDetail(@NonNull List<BookingDto> applicationRows) {
         pushFragment(ApplicationDetailFragment.newInstance(applicationRows));
+    }
+
+    @Override
+    public void openDashboard() {
+        pushFragment(DashboardFragment.newInstance());
     }
 
     @Override
@@ -412,8 +436,33 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openNotifications() {
+        pushFragment(NotificationsFragment.newInstance());
+    }
+
+    @Override
+    public void openAnnouncements() {
+        pushFragment(AnnouncementsFragment.newInstance());
+    }
+
+    @Override
+    public void openLandlordSummary() {
+        pushFragment(LandlordSummaryFragment.newInstance());
+    }
+
+    @Override
     public void openBills() {
         openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_BILLS));
+    }
+
+    @Override
+    public void openDeposits() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_DEPOSITS));
+    }
+
+    @Override
+    public void openMaintenance() {
+        openDashboardPage(SectionFragment.newInstance(SectionFragment.SECTION_MAINTENANCE));
     }
 
     @Override
@@ -444,8 +493,28 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openSavedSearches() {
+        pushFragment(SavedSearchesFragment.newInstance());
+    }
+
+    @Override
+    public void openReviewsReceived() {
+        pushFragment(ReviewsReceivedFragment.newInstance());
+    }
+
+    @Override
     public void openBecomeLandlord() {
         pushFragment(BecomeLandlordFragment.newInstance());
+    }
+
+    @Override
+    public void openTenantVerification() {
+        pushFragment(BecomeLandlordFragment.newTenantInstance());
+    }
+
+    @Override
+    public void openAccountData() {
+        pushFragment(AccountDataFragment.newInstance());
     }
 
     @Override
@@ -464,8 +533,39 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
     }
 
     @Override
+    public void openFlatEditorForDraft(
+            int totalFloors,
+            @Nullable FlatPayloadDto existingDraft,
+            @Nullable Double initialLat,
+            @Nullable Double initialLng
+    ) {
+        pushFragment(FlatEditorFragment.newInstanceForDraft(totalFloors, existingDraft, initialLat, initialLng));
+    }
+
+    @Override
     public void openApplicationReview(@NonNull BookingDto booking) {
         pushFragment(ApplicationReviewFragment.newInstance(booking));
+    }
+
+    @Override
+    public void openVisitSlots(@NonNull String flatId, @Nullable String label) {
+        pushFragment(com.mojahid.to_let.ui.rental.VisitSlotsFragment.newInstance(flatId, label));
+    }
+
+    @Override
+    public void openFlatActivity(
+            @NonNull String flatId, @NonNull String propertyId, @Nullable String label, boolean tours) {
+        pushFragment(com.mojahid.to_let.ui.rental.FlatActivityFragment.newInstance(flatId, propertyId, label, tours));
+    }
+
+    @Override
+    public void openInspections(@NonNull String bookingId, boolean asLandlord) {
+        pushFragment(com.mojahid.to_let.ui.rental.InspectionsFragment.newInstance(bookingId, asLandlord));
+    }
+
+    @Override
+    public void openDocuments(@Nullable String propertyId, @Nullable String bookingId) {
+        pushFragment(com.mojahid.to_let.ui.rental.DocumentsFragment.newInstance(propertyId, bookingId));
     }
 
     @Override
@@ -478,10 +578,8 @@ public class MainActivity extends AppCompatActivity implements AppNavigator {
         }
     }
 
-    /** Dashboard sub-pages start from a clean stack: the Dashboard tab sits underneath, Back returns to it. */
+    /** Pushes a dashboard sub-page onto the navigation stack. */
     private void openDashboardPage(@NonNull Fragment page) {
-        clearBackStack();
-        findOrAttachMainShell().selectTab(MainShellFragment.TAB_DASHBOARD);
         pushFragment(page);
     }
 

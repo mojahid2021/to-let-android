@@ -125,6 +125,23 @@
                 android:text="View building"
                 android:textColor="@color/brand_primary"
                 android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btn_reschedule"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_marginStart="8dp"
+                android:background="@drawable/bg_pill_blue"
+                android:clickable="true"
+                android:focusable="true"
+                android:fontFamily="@font/archivo_bold"
+                android:gravity="center"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:text="@string/tour_reschedule"
+                android:textColor="@color/brand_primary"
+                android:textSize="12sp"
+                android:visibility="gone" />
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>

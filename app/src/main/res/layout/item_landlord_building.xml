@@ -82,6 +82,22 @@
             android:layout_weight="1" />
 
         <TextView
+            android:id="@+id/btn_listing_state"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_button_secondary"
+            android:clickable="true"
+            android:focusable="true"
+            android:fontFamily="@font/archivo_bold"
+            android:gravity="center"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:textColor="@color/text_primary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <TextView
             android:id="@+id/btn_edit_building"
             android:layout_width="wrap_content"
             android:layout_height="36dp"

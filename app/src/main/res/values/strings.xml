@@ -116,12 +116,10 @@
     <string name="profile_settings_cd">Account settings</string>
     <string name="profile_section_details">Account Details</string>
     <string name="profile_section_activity">My Activity</string>
-    <string name="profile_section_support">Support &amp; Legal</string>
     <string name="profile_row_email_verified">Email &amp; Verification</string>
     <string name="profile_row_phone_missing">Tap to update your profile info</string>
     <string name="profile_row_password_sub">Update your sign-in password</string>
     <string name="profile_row_upgrade_sub">Verify your NID to list buildings</string>
-    <string name="profile_role_admin">Admin</string>
     <string name="profile_status_active">Active</string>
     <string name="profile_status_inactive">Inactive</string>
     <string name="profile_member_since_status">%1$s · %2$s</string>
@@ -136,13 +134,6 @@
     </plurals>
     <string name="profile_row_explore_sub">Browse buildings &amp; flats in Dhaka</string>
     <string name="profile_row_list_home_sub">Publish properties on To-Let</string>
-    <string name="profile_row_how_sub">Tour first, apply online</string>
-    <string name="profile_row_faq_sub">Common renting questions</string>
-    <string name="profile_row_about_sub">Learn about To-Let</string>
-    <string name="profile_row_contact_sub">Send a message to our team</string>
-    <string name="profile_row_terms_sub">Rules &amp; rental guidelines</string>
-    <string name="profile_row_privacy_sub">How we protect your data</string>
-    <string name="profile_row_email_sub">hello@tolet.example</string>
     <string name="profile_header_title">Account</string>
     <string name="verified_badge">Verified</string>
     <string name="unverified_badge">Unverified</string>
@@ -252,4 +243,27 @@
     <string name="landlord_applications_title">Applications</string>
     <string name="application_review_title">Review application</string>
     <string name="landlord_visits_title">Visit requests</string>
+
+    <!-- Building & Flat Location Picker -->
+    <string name="location_section_label">Building location</string>
+    <string name="location_use_current">Use current location</string>
+    <string name="location_fetching">Locating…</string>
+    <string name="location_choose_map">Choose on map</string>
+    <string name="location_map_picker_title">Choose building location</string>
+    <string name="location_map_picker_hint">Tap anywhere on the map to pin the exact building location.</string>
+    <string name="location_confirm">Confirm location</string>
+    <string name="location_coordinates_value">Lat %.5f, Lng %.5f</string>
+    <string name="location_coordinates_inline">Lat %.5f, Lng %.5f · Tap map, choose on map, or use current location.</string>
+    <string name="location_building_pin_note">Coordinates are saved to this building\'s map pin.</string>
+    <string name="location_building_pin_readonly">Coordinates are inherited from the building\'s map pin.</string>
+    <string name="location_updated_toast">Location updated from GPS</string>
+    <string name="location_permission_title">Location permission needed</string>
+    <string name="location_permission_body">Allow location access to pin your current position, or choose directly on the map.</string>
+    <string name="location_disabled_title">Location is turned off</string>
+    <string name="location_disabled_body">Turn on device location in settings, or pick the spot directly on the map.</string>
+    <string name="location_open_settings">Open settings</string>
+    <string name="location_fetch_failed">Could not get a current GPS fix. Try again or choose on the map.</string>
+    <string name="location_zoom_in_cd">Zoom in</string>
+    <string name="location_zoom_out_cd">Zoom out</string>
+    <string name="location_my_location_cd">My location</string>
 </resources>

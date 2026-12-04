@@ -12,11 +12,14 @@ import com.mojahid.to_let.ToLetApplication;
 import com.mojahid.to_let.data.remote.dto.PagedResponse;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.repository.ApiResult;
+import com.mojahid.to_let.data.repository.BaseRepository;
 import com.mojahid.to_let.data.repository.PropertyRepository;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class SearchResultsViewModel extends AndroidViewModel {
 
@@ -39,6 +42,9 @@ public class SearchResultsViewModel extends AndroidViewModel {
     private Double maxRent;
     @Nullable
     private Integer bedrooms;
+
+    /** Filters beyond the basics (division, amenities, sort...), keyed like the query parameters. */
+    private Map<String, String> extras = new HashMap<>();
 
     private int currentPage = 1;
     private int totalPages = 1;
@@ -91,6 +97,15 @@ public class SearchResultsViewModel extends AndroidViewModel {
         return bedrooms;
     }
 
+    @NonNull
+    public Map<String, String> getExtras() {
+        return extras;
+    }
+
+    public void setExtras(@NonNull Map<String, String> extras) {
+        this.extras = new HashMap<>(extras);
+    }
+
     public void setInitialFilters(
             @Nullable String city,
             @Nullable String propertyType,
@@ -121,6 +136,7 @@ public class SearchResultsViewModel extends AndroidViewModel {
         this.minRent = null;
         this.maxRent = null;
         this.bedrooms = null;
+        this.extras = new HashMap<>();
     }
 
     public void searchFirstPage() {
@@ -141,14 +157,7 @@ public class SearchResultsViewModel extends AndroidViewModel {
         loading.setValue(true);
         errorMessage.setValue(null);
 
-        propertyRepository.searchProperties(
-                city,
-                propertyType,
-                minRent,
-                maxRent,
-                bedrooms,
-                page,
-                PAGE_SIZE,
+        BaseRepository.ResultCallback<PagedResponse<PropertyDto>> onResult =
                 result -> {
                     if (token != requestSeq) {
                         return;
@@ -167,7 +176,20 @@ public class SearchResultsViewModel extends AndroidViewModel {
                     } else if (result.getStatus() != ApiResult.Status.UNAUTHORIZED) {
                         errorMessage.postValue(result.getMessage());
                     }
-                }
-        );
+                };
+
+        if (extras.isEmpty()) {
+            propertyRepository.searchProperties(city, propertyType, minRent, maxRent, bedrooms, page, PAGE_SIZE, onResult);
+            return;
+        }
+        Map<String, String> query = new HashMap<>(extras);
+        if (city != null) query.put("city", city);
+        if (propertyType != null) query.put("propertyType", propertyType);
+        if (minRent != null) query.put("minRent", String.valueOf(minRent));
+        if (maxRent != null) query.put("maxRent", String.valueOf(maxRent));
+        if (bedrooms != null) query.put("bedrooms", String.valueOf(bedrooms));
+        query.put("page", String.valueOf(page));
+        query.put("limit", String.valueOf(PAGE_SIZE));
+        propertyRepository.searchPropertiesBy(query, onResult);
     }
 }

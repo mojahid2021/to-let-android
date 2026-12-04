@@ -3,7 +3,7 @@
 <resources>
     <string name="tab_explore">Explore</string>
     <string name="tab_saved">Saved</string>
-    <string name="tab_dashboard">Dashboard</string>
+    <string name="tab_maps">Maps</string>
     <string name="tab_account">Account</string>
 
     <!-- Account tab -->
@@ -24,33 +24,100 @@
     <string name="account_row_saved">Saved homes</string>
     <string name="account_row_list_home">List your home</string>
     <string name="account_row_faq">Renting FAQ</string>
-    <string name="account_row_about">About</string>
     <string name="account_row_contact">Contact</string>
-    <string name="account_row_terms">Terms of use</string>
-    <string name="account_row_privacy">Privacy policy</string>
-    <string name="account_row_email">Email us</string>
     <string name="account_btn_login">Log in</string>
     <string name="account_btn_register">Register</string>
 
     <!-- Dashboard (website DashboardShell and overview) -->
     <string name="dashboard_title">Dashboard</string>
-    <string name="dashboard_signed_out_body">Sign in to open your dashboard.</string>
+    <string name="dashboard_signed_out_title">Your rental hub</string>
+    <string name="dashboard_signed_out_body">Sign in to track tours, applications, bills, inquiries, and portfolio analytics.</string>
     <string name="dashboard_tile_saved">Saved homes</string>
     <string name="dashboard_tile_tours">Tour requests</string>
     <string name="dashboard_tile_applications">Applications</string>
     <string name="dashboard_tile_properties">My properties</string>
-    <string name="dashboard_tile_bills">Bills and payments</string>
+    <string name="dashboard_tile_bills">Bills &amp; payments</string>
     <string name="dashboard_tile_inquiries">Inquiries</string>
     <string name="dashboard_tile_open">Open</string>
     <string name="dashboard_figure_empty">–</string>
-    <string name="dashboard_section_title">Sections</string>
+    <string name="dashboard_section_overview">Overview</string>
+    <string name="dashboard_section_title">Workspace &amp; services</string>
     <string name="dashboard_landlord_title">Have a home to let?</string>
-    <string name="dashboard_landlord_body_create">You can create and manage property listings directly from your dashboard.</string>
+    <string name="dashboard_landlord_add_title">Grow your portfolio</string>
+    <string name="dashboard_landlord_body_create">Add a building, publish vacant flats, and manage tour or rental approvals.</string>
     <string name="dashboard_landlord_body_upgrade">Request a landlord account upgrade to list and manage rental properties.</string>
-    <string name="dashboard_landlord_btn_create">Manage properties</string>
+    <string name="dashboard_landlord_btn_create">Add a building</string>
+    <string name="dashboard_landlord_btn_manage">Manage properties</string>
     <string name="dashboard_landlord_btn_upgrade">Request landlord upgrade</string>
     <string name="dashboard_browse">Browse homes</string>
     <string name="dashboard_btn_login">Log in</string>
+
+    <!-- Redesigned Dashboard API context strings -->
+    <string name="dashboard_hero_portfolio_badge">Portfolio pulse</string>
+    <string name="dashboard_hero_tenant_badge">Rental pulse</string>
+    <string name="dashboard_hero_analytics_cta">Analytics</string>
+    <string name="dashboard_hero_explore_cta">Explore</string>
+    <string name="dashboard_hero_alerts_cta">%1$d alerts</string>
+    <string name="dashboard_hero_income_label">Income · %1$s</string>
+    <string name="dashboard_hero_income_default">Income this month</string>
+    <string name="dashboard_hero_occupancy_sub">%1$d of %2$d flats rented (%3$s%%) · %4$d vacant</string>
+    <string name="dashboard_hero_portfolio_empty">Add buildings and flats to track live occupancy &amp; rent.</string>
+    <string name="dashboard_hero_stat_arrears">Arrears</string>
+    <string name="dashboard_hero_stat_arrears_val">%1$d · %2$s</string>
+    <string name="dashboard_hero_stat_arrears_none">None</string>
+    <string name="dashboard_hero_stat_leases">Leases (60d)</string>
+    <string name="dashboard_hero_stat_leases_val">%1$d ending</string>
+    <string name="dashboard_hero_stat_inbox">Inbox</string>
+    <string name="dashboard_hero_stat_pending_val">%1$d pending</string>
+    <string name="dashboard_hero_balance_label">Total balance due</string>
+    <string name="dashboard_hero_caught_up">All caught up</string>
+    <string name="dashboard_hero_tenant_sub_counts">%1$d active rental · %2$d pending apps</string>
+    <string name="dashboard_hero_tenant_sub_simple">Track your tours, applications, and bills in one place.</string>
+    <string name="dashboard_hero_stat_tours">Upcoming</string>
+    <string name="dashboard_hero_stat_apps">Applications</string>
+    <string name="dashboard_hero_stat_unread">Messages</string>
+    <string name="dashboard_hero_tours_val">%1$d scheduled</string>
+    <string name="dashboard_hero_active_val">%1$d active</string>
+    <string name="dashboard_hero_unread_val">%1$d unread</string>
+    <string name="dashboard_callout_next_tour">Next tour: %1$s · %2$s</string>
+    <string name="dashboard_callout_vacant_arrears">%1$d vacant flats · %2$d overdue bills — view report</string>
+    <string name="dashboard_callout_vacant_only">%1$d vacant flats ready to list or review</string>
+    <string name="dashboard_chip_overdue_bills">%1$d overdue</string>
+    <string name="dashboard_chip_unpaid_bills">%1$d unpaid bills</string>
+    <string name="dashboard_chip_pending_inbox">%1$d awaiting review</string>
+    <string name="dashboard_chip_unread_msgs">%1$d unread chats</string>
+    <string name="dashboard_chip_unread_alerts">%1$d notifications</string>
+    <string name="dashboard_chip_open_repairs">%1$d open repairs</string>
+    <string name="dashboard_badge_due">%1$d due</string>
+    <string name="dashboard_badge_new">%1$d new</string>
+    <string name="dashboard_badge_free">%1$d free</string>
+    <string name="dashboard_sub_tours_upcoming">%1$d upcoming</string>
+    <string name="dashboard_sub_tours_pending">%1$d awaiting reply</string>
+    <string name="dashboard_sub_tours_default">Scheduled property visits</string>
+    <string name="dashboard_sub_apps_active">%1$d active · %2$d pending</string>
+    <string name="dashboard_sub_apps_pending">%1$d awaiting review</string>
+    <string name="dashboard_sub_apps_default">Rental applications</string>
+    <string name="dashboard_sub_bills_unpaid">%1$d unpaid · %2$d overdue</string>
+    <string name="dashboard_sub_bills_unpaid_simple">%1$d unpaid bill(s)</string>
+    <string name="dashboard_sub_bills_collected">Collected · %1$s</string>
+    <string name="dashboard_sub_bills_paid">No balance due</string>
+    <string name="dashboard_sub_inquiries_unread">%1$d unread messages</string>
+    <string name="dashboard_sub_inquiries_default">Landlord &amp; tenant chats</string>
+    <string name="dashboard_sub_properties_flats">%1$d of %2$d flats free</string>
+    <string name="dashboard_sub_properties_default">Buildings &amp; flat listings</string>
+    <string name="dashboard_sub_saved">Compare side by side</string>
+    <string name="dashboard_row_landlord_sub">%1$s%% occupied · %2$d vacant</string>
+    <string name="dashboard_row_landlord_default">Occupancy, arrears &amp; 6-month trend</string>
+    <string name="dashboard_row_deposits_sub">%1$d active · %2$s held</string>
+    <string name="dashboard_row_deposits_default">Security deposits &amp; advance rent</string>
+    <string name="dashboard_row_maintenance_open">%1$d open repair request(s)</string>
+    <string name="dashboard_row_maintenance_default">Report &amp; track property repairs</string>
+    <string name="dashboard_row_notifications_unread">%1$d unread notifications</string>
+    <string name="dashboard_row_notifications_default">All caught up</string>
+    <string name="dashboard_row_announcements_sub">Platform updates &amp; notices</string>
+    <string name="dashboard_row_saved_searches_sub">Saved filter alerts</string>
+    <string name="dashboard_row_reviews_sub">Feedback from tenants</string>
+    <string name="dashboard_row_settings_sub">Profile &amp; account preferences</string>
 
     <!-- Dashboard sections (website tabs and titles) -->
     <string name="section_title_tours">Tour requests</string>
@@ -64,7 +131,6 @@
 
     <!-- Saved homes and compare (website /saved) -->
     <string name="saved_title">Saved homes</string>
-    <string name="saved_intro">Everything you\'ve hearted, side by side. Your list is kept on this device.</string>
     <string name="saved_empty_title">Nothing saved yet</string>
     <string name="saved_empty_body">Tap the heart on any property and it will appear here, side by side, so you can compare buildings, flats, and rents.</string>
     <string name="saved_btn_browse">Browse homes</string>

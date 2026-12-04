@@ -21,12 +21,13 @@
             android:background="@drawable/bg_badge_navy">
 
             <ImageView
+                android:id="@+id/iv_status_icon"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_buildings"
-                app:tint="@color/white" />
+                app:tint="@color/text_on_ink" />
         </FrameLayout>
 
         <LinearLayout

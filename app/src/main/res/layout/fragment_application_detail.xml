@@ -91,7 +91,7 @@
                         android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="✓"
-                        android:textColor="@color/white"
+                        android:textColor="@color/text_on_brand"
                         android:textSize="12sp" />
 
                     <LinearLayout
@@ -139,7 +139,7 @@
                         android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="✓"
-                        android:textColor="@color/white"
+                        android:textColor="@color/text_on_brand"
                         android:textSize="12sp" />
 
                     <LinearLayout
@@ -189,7 +189,7 @@
                         android:fontFamily="@font/archivo_bold"
                         android:gravity="center"
                         android:text="3"
-                        android:textColor="@color/white"
+                        android:textColor="@color/brand_on_primary"
                         android:textSize="12sp" />
 
                     <LinearLayout
@@ -273,6 +273,14 @@
             <!-- Multi-Flat Breakdown (visible when group > 1 flat) -->
             <LinearLayout
                 android:id="@+id/layout_flats_breakdown"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/layout_rental_actions"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"

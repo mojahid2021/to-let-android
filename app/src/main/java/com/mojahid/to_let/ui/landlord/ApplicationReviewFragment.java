@@ -17,7 +17,9 @@ import com.mojahid.to_let.data.remote.dto.BookingDto;
 import com.mojahid.to_let.data.remote.dto.ParticipantDto;
 import com.mojahid.to_let.databinding.FragmentApplicationReviewBinding;
 import com.mojahid.to_let.ui.AppNavigator;
+import com.mojahid.to_let.ui.bills.FormSheet;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.rental.RentalActions;
 import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
 import com.mojahid.to_let.util.InputValidator;
@@ -84,9 +86,20 @@ public class ApplicationReviewFragment extends Fragment {
         );
 
         binding.btnApprove.setOnClickListener(v -> {
-            if (booking.getId() != null) {
-                viewModel.decide(booking.getId(), "APPROVED");
-            }
+            if (booking.getId() == null) return;
+            FormSheet sheet = new FormSheet(requireContext(), getString(R.string.rental_approve_submit), null);
+            sheet.date("end", getString(R.string.rental_approve_end_label), "");
+            sheet.submit(getString(R.string.rental_approve_submit), s -> {
+                s.clearErrors();
+                String end = s.text("end");
+                if (!end.isEmpty() && !end.matches("\\d{4}-\\d{2}-\\d{2}")) {
+                    s.error("end", getString(R.string.rental_date_invalid));
+                    return;
+                }
+                s.dismiss();
+                viewModel.decide(booking.getId(), "APPROVED", end.isEmpty() ? null : end + "T00:00:00.000Z");
+            });
+            sheet.show();
         });
 
         binding.btnReject.setOnClickListener(v -> {
@@ -169,6 +182,12 @@ public class ApplicationReviewFragment extends Fragment {
         boolean canDecide = isPending && viewModel.canUpdateStatus();
         binding.layoutDecisionFooter.setVisibility(canDecide ? View.VISIBLE : View.GONE);
         binding.btnMessageApplicant.setText("Message " + firstName);
+
+        binding.layoutRentalActions.removeAllViews();
+        binding.layoutRentalActions.setVisibility(View.GONE);
+        RentalActions.render(requireContext(), binding.layoutRentalActions, b, true, updated -> {
+            if (navigator != null) navigator.navigateBack();
+        });
     }
 
     private void openChatWithApplicant() {
@@ -199,6 +218,8 @@ public class ApplicationReviewFragment extends Fragment {
                 return "Rejected";
             case "CANCELLED":
                 return "Cancelled";
+            case "ENDED":
+                return "Ended";
             default:
                 return "Pending review";
         }

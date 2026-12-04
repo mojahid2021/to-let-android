@@ -12,6 +12,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.ItemTenantVisitBinding;
+import com.mojahid.to_let.ui.rental.TourActions;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.util.ArrayList;
@@ -24,6 +25,8 @@ public class TenantVisitsAdapter extends RecyclerView.Adapter<TenantVisitsAdapte
         void onCancelTour(@NonNull TourDto tour);
 
         void onOpenBuilding(@NonNull TourDto tour);
+
+        void onRescheduleTour(@NonNull TourDto tour);
     }
 
     private final List<TourDto> items = new ArrayList<>();
@@ -67,7 +70,9 @@ public class TenantVisitsAdapter extends RecyclerView.Adapter<TenantVisitsAdapte
             b.tvDateMonth.setText("");
         }
 
-        String title = tour.getProperty() != null ? tour.getProperty().getTitle() : "Building visit";
+        String title = tour.getFlat() != null && tour.getFlat().getFlatNumber() != null
+                ? "Flat " + tour.getFlat().getFlatNumber()
+                : "Flat visit";
         b.tvPropertyTitle.setText(title);
         b.tvVisitTime.setText(DateTimeUtils.formatTimeOnly(tour.getScheduledAt()));
 
@@ -118,6 +123,8 @@ public class TenantVisitsAdapter extends RecyclerView.Adapter<TenantVisitsAdapte
         }
 
         b.btnSecondaryAction.setOnClickListener(v -> listener.onOpenBuilding(tour));
+        b.btnReschedule.setVisibility(future && TourActions.canReschedule(ctx, tour) ? View.VISIBLE : View.GONE);
+        b.btnReschedule.setOnClickListener(v -> listener.onRescheduleTour(tour));
     }
 
     private void setDateBadgeColors(

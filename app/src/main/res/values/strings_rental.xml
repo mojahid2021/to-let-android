@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Visit windows -->
+    <string name="slots_title">Visit windows</string>
+    <string name="slots_empty">No open visit windows for this flat.</string>
+    <string name="slots_add">Open a visit window</string>
+    <string name="slots_start_label">Starts</string>
+    <string name="slots_end_label">Ends</string>
+    <string name="slots_pick_hint">Tap to choose</string>
+    <string name="slots_save">Open window</string>
+    <string name="slots_pick_both">Choose a start and an end time.</string>
+    <string name="slots_created">Visit window opened.</string>
+    <string name="slots_remove">Remove</string>
+    <string name="slots_removed">Visit window removed.</string>
+    <string name="slots_remove_confirm">Remove this visit window?</string>
+    <string name="slots_choose_title">Choose an open visit window</string>
+    <string name="slots_choose_cta">Pick an open visit window instead</string>
+    <string name="slots_choose_none">The landlord has no open visit windows for this flat.</string>
+    <string name="slots_dropped">That visit window is no longer open. Pick another one.</string>
+
+    <!-- Tour reschedule -->
+    <string name="tour_reschedule">Change time</string>
+    <string name="tour_reschedule_past">Please pick a future date and time.</string>
+    <string name="tour_rescheduled">Visit time updated.</string>
+
+    <!-- Flat actions (landlord) -->
+    <string name="flat_actions_title">Manage this flat</string>
+    <string name="flat_action_slots">Visit windows</string>
+    <string name="flat_action_slots_sub">Open times tenants can pick for a visit</string>
+    <string name="flat_title_format">Flat %1$s</string>
+    <string name="flat_action_tours">Visit requests</string>
+    <string name="flat_action_tours_sub">Every visit request for this flat</string>
+    <string name="flat_action_applications">Applications</string>
+    <string name="flat_action_applications_sub">Every rental application for this flat</string>
+    <string name="flat_action_documents">Property documents</string>
+    <string name="flat_action_documents_sub">Ownership proof and other private files</string>
+    <string name="flat_tours_title">Visit requests</string>
+    <string name="flat_tours_empty">No visit requests for this flat yet.</string>
+    <string name="flat_applications_title">Applications</string>
+    <string name="flat_applications_empty">No applications for this flat yet.</string>
+    <string name="flat_visit_updated">Visit updated.</string>
+    <string name="flat_no_chat">This tenant has not started an inquiry thread yet.</string>
+
+    <!-- Application extras -->
+    <string name="apply_extra_title">About you (optional)</string>
+    <string name="apply_extra_occupants">Number of occupants (1 to 20)</string>
+    <string name="apply_extra_occupation">Occupation</string>
+    <string name="apply_extra_income">Monthly income (BDT)</string>
+    <string name="apply_extra_pets">Pets</string>
+    <string name="apply_extra_pets_yes">Yes, I have pets</string>
+    <string name="apply_extra_pets_no">No pets</string>
+    <string name="apply_extra_pets_skip">Prefer not to say</string>
+    <string name="apply_extra_stay">Planned stay in months (1 to 120)</string>
+    <string name="apply_extra_references">References</string>
+    <string name="apply_extra_invalid_occupants">Occupants must be a whole number from 1 to 20.</string>
+    <string name="apply_extra_invalid_stay">Stay must be a whole number from 1 to 120.</string>
+    <string name="apply_extra_invalid_income">Income must be 0 or more.</string>
+    <string name="apply_extra_invalid_text">Occupation is at most 100 characters and references at most 500.</string>
+
+    <!-- Rental actions -->
+    <string name="rental_actions_title">Rental</string>
+    <string name="rental_sign_lease">Sign lease agreement</string>
+    <string name="rental_sign_lease_sub">The landlord has to upload the lease first</string>
+    <string name="rental_lease_signed">Lease signed %1$s</string>
+    <string name="rental_sign_done">Lease agreement signed.</string>
+    <string name="rental_renew">Renew lease</string>
+    <string name="rental_renew_sub">Move the lease end date later</string>
+    <string name="rental_renew_end_label">New lease end</string>
+    <string name="rental_renew_submit">Renew</string>
+    <string name="rental_renewed">Lease renewed.</string>
+    <string name="rental_end">End tenancy</string>
+    <string name="rental_end_sub">Frees the seat. Unpaid bills stay payable</string>
+    <string name="rental_end_confirm">End this tenancy?</string>
+    <string name="rental_end_done">Tenancy ended.</string>
+    <string name="rental_end_outstanding">Tenancy ended. Outstanding: %1$s %2$s</string>
+    <string name="rental_inspections">Inspections</string>
+    <string name="rental_inspections_sub">Move-in and move-out checks</string>
+    <string name="rental_documents">Documents</string>
+    <string name="rental_documents_sub">Lease and other private files</string>
+    <string name="rental_write_review">Write review</string>
+    <string name="rental_write_review_sub">Review this ended rental</string>
+    <string name="rental_approve_end_label">Lease end (optional)</string>
+    <string name="rental_approve_submit">Approve</string>
+    <string name="rental_date_invalid">Use a date as yyyy-mm-dd.</string>
+
+    <!-- Inspections -->
+    <string name="inspections_title">Inspections</string>
+    <string name="inspections_empty">No inspections recorded for this rental yet.</string>
+    <string name="inspections_type_move_in">Move-in</string>
+    <string name="inspections_type_move_out">Move-out</string>
+    <string name="inspections_tenant_signed">Tenant signed %1$s</string>
+    <string name="inspections_landlord_signed">Landlord signed %1$s</string>
+    <string name="inspections_unsigned">Not signed yet</string>
+    <string name="inspections_sign">Sign</string>
+    <string name="inspections_signed_done">Inspection signed.</string>
+    <string name="inspections_new">Record an inspection</string>
+    <string name="inspections_draft_title">New inspection</string>
+    <string name="inspections_add_area">Add an area</string>
+    <string name="inspections_area_label">Room or area</string>
+    <string name="inspections_condition_label">Condition</string>
+    <string name="inspections_note_label">Note (optional)</string>
+    <string name="inspections_area_required">Name the room or area.</string>
+    <string name="inspections_condition_good">Good</string>
+    <string name="inspections_condition_fair">Fair</string>
+    <string name="inspections_condition_damaged">Damaged</string>
+    <string name="inspections_save">Save inspection</string>
+    <string name="inspections_type_label">Type</string>
+    <string name="inspections_notes_label">Notes (optional)</string>
+    <string name="inspections_need_item">Add at least one area first.</string>
+    <string name="inspections_max_items">An inspection holds at most 30 areas.</string>
+    <string name="inspections_created">Inspection recorded.</string>
+    <string name="inspections_discard">Discard draft</string>
+
+    <!-- Documents -->
+    <string name="documents_title">Documents</string>
+    <string name="documents_empty">No documents yet.</string>
+    <string name="documents_upload">Upload a document</string>
+    <string name="documents_kind_label">Kind</string>
+    <string name="documents_title_label">Title</string>
+    <string name="documents_file_label">File (PDF or image)</string>
+    <string name="documents_file_pick">Tap to choose a file</string>
+    <string name="documents_file_chosen">File chosen</string>
+    <string name="documents_title_required">Give the document a title of up to 120 characters.</string>
+    <string name="documents_file_required">Choose a file first.</string>
+    <string name="documents_save">Upload</string>
+    <string name="documents_created">Document saved.</string>
+    <string name="documents_downloading">Opening the file…</string>
+    <string name="documents_open_failed">Could not open the file.</string>
+    <string name="documents_kind_ownership">Ownership proof</string>
+    <string name="documents_kind_lease">Lease agreement</string>
+    <string name="documents_kind_utility">Utility bill</string>
+    <string name="documents_kind_other">Other</string>
+</resources>

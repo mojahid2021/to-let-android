@@ -76,24 +76,35 @@ public class TenantApplicationsAdapter extends RecyclerView.Adapter<TenantApplic
         String agg = group.getAggregateStatus();
         if ("APPROVED".equals(agg)) {
             b.iconContainer.setBackgroundResource(R.drawable.bg_circle_mint);
+            b.ivStatusIcon.setImageTintList(ContextCompat.getColorStateList(ctx, R.color.text_on_brand));
             b.tvStatusPill.setText("Approved");
             b.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_mint);
             b.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.status_success_dark));
             b.tvStatusHint.setText("Reserved for you");
         } else if ("PENDING".equals(agg)) {
             b.iconContainer.setBackgroundResource(R.drawable.bg_badge_navy);
+            b.ivStatusIcon.setImageTintList(ContextCompat.getColorStateList(ctx, R.color.text_on_ink));
             b.tvStatusPill.setText("Under review");
             b.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_amber);
             b.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.status_warning_dark));
             b.tvStatusHint.setText("Waiting for landlord");
         } else if ("REJECTED".equals(agg)) {
             b.iconContainer.setBackgroundResource(R.drawable.bg_badge_grey);
+            b.ivStatusIcon.setImageTintList(ContextCompat.getColorStateList(ctx, R.color.text_secondary));
             b.tvStatusPill.setText("Not approved");
             b.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_red);
             b.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.status_error_dark));
             b.tvStatusHint.setText("Flat is free again");
+        } else if ("ENDED".equals(agg)) {
+            b.iconContainer.setBackgroundResource(R.drawable.bg_badge_grey);
+            b.ivStatusIcon.setImageTintList(ContextCompat.getColorStateList(ctx, R.color.text_secondary));
+            b.tvStatusPill.setText("Ended");
+            b.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_grey);
+            b.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary));
+            b.tvStatusHint.setText("Tenancy ended");
         } else {
             b.iconContainer.setBackgroundResource(R.drawable.bg_badge_grey);
+            b.ivStatusIcon.setImageTintList(ContextCompat.getColorStateList(ctx, R.color.text_secondary));
             b.tvStatusPill.setText("Cancelled");
             b.tvStatusPill.setBackgroundResource(R.drawable.bg_pill_grey);
             b.tvStatusPill.setTextColor(ContextCompat.getColor(ctx, R.color.text_secondary));

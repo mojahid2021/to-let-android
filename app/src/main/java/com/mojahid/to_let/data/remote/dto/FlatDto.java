@@ -31,6 +31,9 @@ public class FlatDto implements Serializable {
     @SerializedName("sizeSqFt")
     private Integer sizeSqFt;
 
+    @SerializedName("seats")
+    private Integer seats;
+
     @SerializedName("status")
     private String status;
 
@@ -79,6 +82,10 @@ public class FlatDto implements Serializable {
 
     public Integer getSizeSqFt() {
         return sizeSqFt;
+    }
+
+    public int getSeats() {
+        return seats != null ? seats : 1;
     }
 
     public String getStatus() {

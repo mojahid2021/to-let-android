@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bills: tenant view, reversals, PDFs, CSV export and meter readings. -->
+<resources>
+    <string name="bills_section_mine">My bills</string>
+    <string name="bills_btn_invoice">Invoice PDF</string>
+    <string name="bills_reversal_prefix">Reversal</string>
+    <string name="bills_pay_receipt">Receipt (PDF)</string>
+    <string name="bills_pay_reverse">Reverse payment</string>
+    <string name="bills_reverse_hint">The payment amount is taken back out of the bill. This cannot be undone.</string>
+    <string name="bills_reverse_submit">Reverse</string>
+    <string name="bills_fb_reversed">Payment on %1$s reversed.</string>
+    <string name="bills_void_confirm_title">Void bill?</string>
+    <string name="bills_void_confirm_body">Voiding \"%1$s\" cancels the bill and prevents future payments. This cannot be undone.</string>
+
+    <string name="bills_tool_reading">Meter reading</string>
+    <string name="bills_tool_readings">Readings</string>
+    <string name="bills_tool_meter_bill">Meter bill</string>
+    <string name="bills_tool_export">Export CSV</string>
+    <string name="bills_reading_value">Reading</string>
+    <string name="bills_reading_date">Reading date</string>
+    <string name="bills_reading_submit">Save reading</string>
+    <string name="bills_readings_submit">Show readings</string>
+    <string name="bills_readings_empty">No readings yet.</string>
+    <string name="bills_err_reading">Enter a reading of 0 or more.</string>
+    <string name="bills_fb_reading">%1$s reading saved.</string>
+    <string name="bills_unit_rate">Rate per unit (BDT)</string>
+    <string name="bills_unit_rate_hint">Billed on the last two readings</string>
+    <string name="bills_err_rate">Enter a rate above 0.</string>
+    <string name="bills_meter_bill_submit">Create bill</string>
+</resources>

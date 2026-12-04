@@ -18,6 +18,9 @@ public class RegisterRequest {
     @SerializedName("password")
     private final String password;
 
+    @SerializedName("acceptTerms")
+    private boolean acceptTerms = true;
+
     public RegisterRequest(String firstName, String lastName, String email, String phone, String password) {
         this.firstName = firstName;
         this.lastName = lastName;

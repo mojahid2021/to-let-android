@@ -109,7 +109,7 @@ public class LandlordApplicationAdapter extends RecyclerView.Adapter<LandlordApp
                 holder.binding.btnAction.setVisibility(View.VISIBLE);
                 holder.binding.btnAction.setText("Review application");
                 holder.binding.btnAction.setBackgroundResource(R.drawable.bg_button_primary);
-                holder.binding.btnAction.setTextColor(ContextCompat.getColor(ctx, R.color.white));
+                holder.binding.btnAction.setTextColor(ContextCompat.getColor(ctx, R.color.brand_on_primary));
                 break;
         }
 

@@ -22,18 +22,18 @@ import com.mojahid.to_let.databinding.FragmentMainShellBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.account.AccountFragment;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
-import com.mojahid.to_let.ui.dashboard.DashboardFragment;
+import com.mojahid.to_let.ui.map.PropertyMapFragment;
 import com.mojahid.to_let.ui.saved.SavedHomesFragment;
 import com.mojahid.to_let.ui.tenant.home.TenantHomeFragment;
 import com.mojahid.to_let.ui.tenant.search.SearchResultsFragment;
 
-/** Five-tab shell that mirrors the website header: Home, Explore, Saved, Dashboard, Account. */
+/** Five-tab shell: Home, Explore, Saved, Maps, Account. */
 public class MainShellFragment extends Fragment {
 
     public static final int TAB_HOME = 0;
     public static final int TAB_EXPLORE = 1;
     public static final int TAB_SAVED = 2;
-    public static final int TAB_DASHBOARD = 3;
+    public static final int TAB_MAPS = 3;
     public static final int TAB_ACCOUNT = 4;
 
     private static final String STATE_TAB_INDEX = "state_tab_index";
@@ -96,8 +96,8 @@ public class MainShellFragment extends Fragment {
         fontRegular = ResourcesCompat.getFont(requireContext(), R.font.archivo);
         fontBold = ResourcesCompat.getFont(requireContext(), R.font.archivo_bold);
 
-        navItems = new View[]{binding.navHome, binding.navExplore, binding.navSaved, binding.navDashboard, binding.navAccount};
-        navLabels = new TextView[]{binding.tvNavHome, binding.tvNavExplore, binding.tvNavSaved, binding.tvNavDashboard, binding.tvNavAccount};
+        navItems = new View[]{binding.navHome, binding.navExplore, binding.navSaved, binding.navMaps, binding.navAccount};
+        navLabels = new TextView[]{binding.tvNavHome, binding.tvNavExplore, binding.tvNavSaved, binding.tvNavMaps, binding.tvNavAccount};
         for (int i = 0; i < navItems.length; i++) {
             final int tab = i;
             navItems[i].setOnClickListener(v -> selectTab(tab));
@@ -171,8 +171,8 @@ public class MainShellFragment extends Fragment {
             fragment = SearchResultsFragment.newInstance(null, null, null, null, null, focusExploreSearch);
         } else if (tab == TAB_SAVED) {
             fragment = SavedHomesFragment.newInstance();
-        } else if (tab == TAB_DASHBOARD) {
-            fragment = DashboardFragment.newInstance();
+        } else if (tab == TAB_MAPS) {
+            fragment = PropertyMapFragment.newInstance();
         } else if (tab == TAB_ACCOUNT) {
             fragment = AccountFragment.newInstance();
         } else {

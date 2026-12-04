@@ -2,24 +2,25 @@ package com.mojahid.to_let.ui.bills;
 
 import android.content.Context;
 import android.graphics.Paint;
-import android.graphics.drawable.GradientDrawable;
 import android.widget.TextView;
 
+import androidx.annotation.DrawableRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
 import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.BillDto;
-import com.mojahid.to_let.ui.common.UiKit;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
 import java.util.regex.Pattern;
 
-/** Bill rules shared by the list, the forms and the summary (mirrors website bills page helpers). */
+/** Bill rules shared by the list, forms, and summary (mirrors website bills page helpers). */
 final class BillFormat {
 
     static final Pattern MONTH = Pattern.compile("\\d{4}-(0[1-9]|1[0-2])");
@@ -32,9 +33,48 @@ final class BillFormat {
         return new SimpleDateFormat("yyyy-MM", Locale.US).format(new Date());
     }
 
+    static String today() {
+        return new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
+    }
+
     /** Website default: the 7th of the billing month. */
     static String defaultDueDate(String month) {
         return month + "-07";
+    }
+
+    /** Formats YYYY-MM as "Dec 2026" for display. */
+    @NonNull
+    static String formatMonthDisplay(@Nullable String month) {
+        if (month == null || !MONTH.matcher(month).matches()) {
+            return month != null ? month : "";
+        }
+        try {
+            SimpleDateFormat in = new SimpleDateFormat("yyyy-MM", Locale.US);
+            Date d = in.parse(month);
+            if (d != null) {
+                return new SimpleDateFormat("MMM yyyy", Locale.getDefault()).format(d);
+            }
+        } catch (ParseException ignored) {
+        }
+        return month;
+    }
+
+    /** Shifts YYYY-MM by delta months; falls back to current month when null/invalid. */
+    @NonNull
+    static String shiftMonth(@Nullable String month, int deltaMonths) {
+        String base = (month != null && MONTH.matcher(month).matches()) ? month : currentBillingMonth();
+        try {
+            SimpleDateFormat fmt = new SimpleDateFormat("yyyy-MM", Locale.US);
+            Date d = fmt.parse(base);
+            if (d != null) {
+                Calendar cal = Calendar.getInstance();
+                cal.setTime(d);
+                cal.add(Calendar.MONTH, deltaMonths);
+                return fmt.format(cal.getTime());
+            }
+        } catch (ParseException ignored) {
+        }
+        return currentBillingMonth();
     }
 
     /** First ten characters of an ISO timestamp, which is the calendar date in UTC. */
@@ -52,6 +92,17 @@ final class BillFormat {
         SimpleDateFormat format = new SimpleDateFormat("yyyy-MM-dd", Locale.US);
         format.setTimeZone(TimeZone.getTimeZone("UTC"));
         return datePart(bill.getDueDate()).compareTo(format.format(new Date())) < 0;
+    }
+
+    @DrawableRes
+    static int kindIcon(@Nullable String kind) {
+        if ("RENT".equals(kind)) {
+            return R.drawable.ic_home_filled;
+        }
+        if ("SERVICE_CHARGE".equals(kind)) {
+            return R.drawable.ic_settings;
+        }
+        return R.drawable.ic_document_check;
     }
 
     static String kindLabel(@NonNull Context ctx, @Nullable String kind) {
@@ -87,25 +138,29 @@ final class BillFormat {
         }
     }
 
-    /** Pill badge: mint when paid, tinted while partly paid, struck through when void, outlined when unpaid. */
-    static void applyStatusStyle(@NonNull TextView badge, @Nullable String status) {
+    /** Semantic pill badge consistent with DayNight tokens. */
+    static void applyStatusStyle(@NonNull TextView badge, @Nullable String status, boolean overdue) {
         Context ctx = badge.getContext();
-        GradientDrawable pill = new GradientDrawable();
-        pill.setCornerRadius(UiKit.dp(ctx, 999));
-        int text = R.color.text_primary;
+        int bgRes;
+        int textColorRes;
         if ("PAID".equals(status)) {
-            pill.setColor(ContextCompat.getColor(ctx, R.color.cta_mint));
+            bgRes = R.drawable.bg_pill_mint;
+            textColorRes = R.color.status_success_dark;
         } else if ("PARTIALLY_PAID".equals(status)) {
-            pill.setColor(ContextCompat.getColor(ctx, R.color.bg_surface_subtle));
-            text = R.color.brand_primary;
+            bgRes = R.drawable.bg_pill_amber;
+            textColorRes = R.color.status_warning_dark;
         } else if ("VOID".equals(status)) {
-            pill.setColor(ContextCompat.getColor(ctx, R.color.bg_surface_subtle));
-            text = R.color.text_muted;
+            bgRes = R.drawable.bg_pill_grey;
+            textColorRes = R.color.text_muted;
+        } else if (overdue) {
+            bgRes = R.drawable.bg_pill_red;
+            textColorRes = R.color.status_error_dark;
         } else {
-            pill.setColor(ContextCompat.getColor(ctx, R.color.brand_primary_soft));
+            bgRes = R.drawable.bg_pill_blue;
+            textColorRes = R.color.status_info;
         }
-        badge.setBackground(pill);
-        badge.setTextColor(ContextCompat.getColor(ctx, text));
+        badge.setBackgroundResource(bgRes);
+        badge.setTextColor(ContextCompat.getColor(ctx, textColorRes));
         if ("VOID".equals(status)) {
             badge.setPaintFlags(badge.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         } else {

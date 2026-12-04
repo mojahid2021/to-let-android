@@ -1,354 +1,449 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.swiperefreshlayout.widget.SwipeRefreshLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/swipe_refresh"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:fillViewport="true">
+    android:layout_height="match_parent">
 
-    <LinearLayout
+    <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:overScrollMode="ifContentScrolls">
 
         <LinearLayout
-            android:id="@+id/layout_no_permission"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/bg_tile"
             android:orientation="vertical"
-            android:padding="18dp"
-            android:visibility="gone">
+            android:paddingStart="18dp"
+            android:paddingTop="12dp"
+            android:paddingEnd="18dp"
+            android:paddingBottom="32dp">
 
-            <TextView
-                android:id="@+id/tv_no_perm_title"
-                style="@style/ToLetTextSectionLabel"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/bills_no_permission_title" />
-
-            <TextView
-                android:id="@+id/tv_no_perm_body"
-                style="@style/ToLetTextBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="@string/bills_no_permission_body" />
-        </LinearLayout>
-
-        <LinearLayout
-            android:id="@+id/layout_bills_content"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
+            <!-- Permission Guard Card -->
             <LinearLayout
-                android:id="@+id/toggle_tabs"
+                android:id="@+id/layout_no_permission"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_dashboard_card_outlined"
+                android:orientation="vertical"
+                android:padding="20dp"
+                android:visibility="gone">
+
+                <ImageView
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:background="@drawable/bg_icon_disc"
+                    android:contentDescription="@null"
+                    android:padding="10dp"
+                    android:src="@drawable/ic_document_check"
+                    app:tint="@color/text_primary" />
 
                 <TextView
-                    android:id="@+id/btn_tab_bills"
-                    style="@style/ToLetSegmentedButton"
-                    android:layout_width="0dp"
+                    android:id="@+id/tv_no_perm_title"
+                    style="@style/ToLetTextSectionLabel"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/bills_tab_bills" />
+                    android:layout_marginTop="12dp"
+                    android:text="@string/bills_no_permission_title"
+                    android:textSize="16sp" />
 
                 <TextView
-                    android:id="@+id/btn_tab_rentals"
-                    style="@style/ToLetSegmentedButton"
-                    android:layout_width="0dp"
+                    android:id="@+id/tv_no_perm_body"
+                    style="@style/ToLetTextBody"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="@string/bills_tab_rentals" />
+                    android:layout_marginTop="6dp"
+                    android:text="@string/bills_no_permission_body" />
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/actions_row"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:id="@+id/slot_generate"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical" />
-
-                <LinearLayout
-                    android:id="@+id/slot_add"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="8dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_bills_feedback"
-                style="@style/ToLetTextCaption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:background="@drawable/bg_tile"
-                android:padding="12dp"
-                android:textColor="@color/brand_primary"
-                android:visibility="gone" />
-
-            <TextView
-                android:id="@+id/tv_bills_error"
-                style="@style/ToLetTextCaption"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="@color/status_error"
-                android:visibility="gone" />
-
-            <LinearLayout
-                android:id="@+id/panel_bills"
+                android:id="@+id/layout_bills_content"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
+                <!-- Segmented Switcher (Bills / Active rentals) -->
                 <LinearLayout
-                    android:id="@+id/card_filters"
+                    android:id="@+id/toggle_tabs"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:background="@drawable/bg_tile"
-                    android:orientation="vertical"
-                    android:padding="12dp">
-
-                    <com.mojahid.to_let.ui.common.CustomTextField
-                        android:id="@+id/til_filter_month"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        app:fieldLabel="@string/bills_filter_month"
-                        app:fieldMaxLength="7" />
-
-                    <com.mojahid.to_let.ui.common.CustomTextField
-                        android:id="@+id/til_filter_building"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        app:fieldLabel="@string/bills_filter_building" />
-
-                    <com.mojahid.to_let.ui.common.CustomTextField
-                        android:id="@+id/til_filter_status"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        app:fieldLabel="@string/bills_filter_status" />
-
-                    <com.mojahid.to_let.ui.common.CustomTextField
-                        android:id="@+id/til_filter_kind"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        app:fieldLabel="@string/bills_filter_kind" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:id="@+id/section_summary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="16dp"
-                    android:orientation="vertical"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_seg_track"
+                    android:orientation="horizontal"
+                    android:padding="4dp"
                     android:visibility="gone">
 
+                    <TextView
+                        android:id="@+id/btn_tab_bills"
+                        style="@style/ToLetSegmentedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:text="@string/bills_tab_bills" />
+
+                    <TextView
+                        android:id="@+id/btn_tab_rentals"
+                        style="@style/ToLetSegmentedButton"
+                        android:layout_width="0dp"
+                        android:layout_height="36dp"
+                        android:layout_weight="1"
+                        android:text="@string/bills_tab_rentals" />
+                </LinearLayout>
+
+                <!-- Feedback & Error Banner -->
+                <com.mojahid.to_let.ui.common.AlertBannerView
+                    android:id="@+id/alert_banner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:visibility="gone" />
+
+                <!-- Bills Panel -->
+                <LinearLayout
+                    android:id="@+id/panel_bills"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <!-- Month Stepper + Filter Pill Bar -->
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:baselineAligned="false"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                        <LinearLayout
+                        <RelativeLayout
                             android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:layout_height="40dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_tile"
-                            android:orientation="vertical"
-                            android:padding="14dp">
+                            android:background="@drawable/bg_bill_chip_outlined"
+                            android:paddingStart="4dp"
+                            android:paddingEnd="4dp">
 
-                            <TextView
-                                style="@style/ToLetTextCaption"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/bills_sum_billed" />
+                            <ImageView
+                                android:id="@+id/btn_month_prev"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:layout_alignParentStart="true"
+                                android:layout_centerVertical="true"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@null"
+                                android:focusable="true"
+                                android:padding="8dp"
+                                android:src="@drawable/ic_chevron_back"
+                                app:tint="@color/text_primary" />
 
-                            <TextView
-                                android:id="@+id/tv_sum_billed"
-                                style="@style/ToLetTextSubheading"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
+                            <ImageView
+                                android:id="@+id/btn_month_next"
+                                android:layout_width="34dp"
+                                android:layout_height="34dp"
+                                android:layout_alignParentEnd="true"
+                                android:layout_centerVertical="true"
+                                android:background="?attr/selectableItemBackgroundBorderless"
+                                android:clickable="true"
+                                android:contentDescription="@null"
+                                android:focusable="true"
+                                android:padding="8dp"
+                                android:rotation="180"
+                                android:src="@drawable/ic_chevron_back"
+                                app:tint="@color/text_primary" />
+
+                            <LinearLayout
+                                android:id="@+id/btn_month_picker"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:layout_toStartOf="@id/btn_month_next"
+                                android:layout_toEndOf="@id/btn_month_prev"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:gravity="center"
+                                android:orientation="horizontal"
+                                android:paddingStart="4dp"
+                                android:paddingEnd="4dp"
+                                tools:ignore="UseCompoundDrawables">
+
+                                <ImageView
+                                    android:layout_width="15dp"
+                                    android:layout_height="15dp"
+                                    android:contentDescription="@null"
+                                    android:src="@drawable/ic_calendar_outline"
+                                    app:tint="@color/brand_primary" />
+
+                                <TextView
+                                    android:id="@+id/tv_month_label"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="6dp"
+                                    android:ellipsize="end"
+                                    android:fontFamily="@font/archivo_bold"
+                                    android:maxLines="1"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="13sp" />
+                            </LinearLayout>
+                        </RelativeLayout>
 
                         <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
+                            android:id="@+id/btn_open_filters"
+                            android:layout_width="wrap_content"
+                            android:layout_height="40dp"
                             android:layout_marginStart="8dp"
-                            android:layout_weight="1"
-                            android:background="@drawable/bg_tile"
-                            android:orientation="vertical"
-                            android:padding="14dp">
+                            android:background="@drawable/bg_bill_chip_outlined"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:paddingStart="12dp"
+                            android:paddingEnd="14dp">
+
+                            <ImageView
+                                android:id="@+id/iv_filter_icon"
+                                android:layout_width="16dp"
+                                android:layout_height="16dp"
+                                android:contentDescription="@null"
+                                android:src="@drawable/ic_filter_lines"
+                                app:tint="@color/text_primary" />
 
                             <TextView
-                                style="@style/ToLetTextCaption"
+                                android:id="@+id/tv_filter_btn"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/bills_sum_collected" />
-
-                            <TextView
-                                android:id="@+id/tv_sum_collected"
-                                style="@style/ToLetTextSubheading"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
+                                android:layout_marginStart="6dp"
+                                android:fontFamily="@font/archivo_bold"
+                                android:maxLines="1"
+                                android:text="@string/bills_filter_btn"
+                                android:textColor="@color/text_primary"
+                                android:textSize="13sp" />
                         </LinearLayout>
                     </LinearLayout>
 
-                    <LinearLayout
+                    <!-- Quick 1-Tap Status Chips -->
+                    <HorizontalScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:clipToPadding="false"
+                        android:scrollbars="none">
+
+                        <LinearLayout
+                            android:id="@+id/status_chips_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Active Building / Kind Filter Tags -->
+                    <HorizontalScrollView
+                        android:id="@+id/active_filters_row"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:orientation="horizontal">
+                        android:scrollbars="none"
+                        android:visibility="gone">
 
                         <LinearLayout
+                            android:id="@+id/active_filters_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Role-Adaptive Hero Summary Card -->
+                    <include
+                        android:id="@+id/hero_card"
+                        layout="@layout/view_bills_hero"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:visibility="gone" />
+
+                    <!-- Primary Landlord Actions (Generate Rent / Add Utility Bill) -->
+                    <LinearLayout
+                        android:id="@+id/actions_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:baselineAligned="false"
+                        android:orientation="horizontal"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/slot_generate"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_tile"
-                            android:orientation="vertical"
-                            android:padding="14dp">
-
-                            <TextView
-                                style="@style/ToLetTextCaption"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/bills_sum_outstanding" />
-
-                            <TextView
-                                android:id="@+id/tv_sum_outstanding"
-                                style="@style/ToLetTextSubheading"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
+                            android:orientation="vertical" />
 
                         <LinearLayout
+                            android:id="@+id/slot_add"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:layout_weight="1"
-                            android:background="@drawable/bg_tile"
-                            android:orientation="vertical"
-                            android:padding="14dp">
-
-                            <TextView
-                                style="@style/ToLetTextCaption"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:text="@string/bills_sum_overdue" />
-
-                            <TextView
-                                android:id="@+id/tv_sum_overdue"
-                                style="@style/ToLetTextSubheading"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content" />
-                        </LinearLayout>
+                            android:orientation="vertical" />
                     </LinearLayout>
 
+                    <!-- Meter & Export Tools Strip -->
+                    <HorizontalScrollView
+                        android:id="@+id/tools_row"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:scrollbars="none"
+                        android:visibility="gone">
+
+                        <LinearLayout
+                            android:id="@+id/tools_container"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal" />
+                    </HorizontalScrollView>
+
+                    <!-- Building Breakdown Section -->
+                    <LinearLayout
+                        android:id="@+id/section_summary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <TextView
+                            android:id="@+id/tv_sum_building_header"
+                            style="@style/ToLetTextOverline"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+
+                        <LinearLayout
+                            android:id="@+id/summary_buildings"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <!-- Bills List Header -->
                     <TextView
-                        android:id="@+id/tv_sum_building_header"
+                        android:id="@+id/tv_bills_list_header"
                         style="@style/ToLetTextOverline"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp" />
+                        android:layout_marginTop="18dp"
+                        android:visibility="gone" />
 
-                    <LinearLayout
-                        android:id="@+id/summary_buildings"
+                    <ProgressBar
+                        android:id="@+id/progress_bills"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="16dp"
+                        android:visibility="gone" />
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_bills"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:orientation="vertical" />
-                </LinearLayout>
+                        android:layout_marginTop="10dp"
+                        android:nestedScrollingEnabled="false" />
 
-                <ProgressBar
-                    android:id="@+id/progress_bills"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_gravity="center_horizontal"
-                    android:layout_marginTop="16dp"
-                    android:visibility="gone" />
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recycler_bills"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:nestedScrollingEnabled="false" />
-
-                <LinearLayout
-                    android:id="@+id/layout_bills_empty"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <TextView
-                        style="@style/ToLetTextSectionLabel"
-                        android:layout_width="wrap_content"
+                    <!-- Empty State Card -->
+                    <LinearLayout
+                        android:id="@+id/layout_bills_empty"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="@string/bills_empty_title" />
-
-                    <TextView
-                        android:id="@+id/tv_bills_empty_body"
-                        style="@style/ToLetTextCaption"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:gravity="center" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/panel_rentals"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:visibility="gone">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/recycler_rentals"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp"
-                    android:nestedScrollingEnabled="false" />
-
-                <LinearLayout
-                    android:id="@+id/layout_rentals_empty"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="24dp"
-                    android:gravity="center"
-                    android:orientation="vertical"
-                    android:visibility="gone">
-
-                    <TextView
-                        style="@style/ToLetTextSectionLabel"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/bills_rentals_empty_title" />
-
-                    <TextView
-                        style="@style/ToLetTextCaption"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_dashboard_card_outlined"
                         android:gravity="center"
-                        android:text="@string/bills_rentals_empty_body" />
+                        android:orientation="vertical"
+                        android:padding="24dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_icon_disc"
+                            android:contentDescription="@null"
+                            android:padding="11dp"
+                            android:src="@drawable/ic_document_check"
+                            app:tint="@color/text_primary" />
+
+                        <TextView
+                            style="@style/ToLetTextSectionLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/bills_empty_title"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            android:id="@+id/tv_bills_empty_body"
+                            style="@style/ToLetTextCaption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center"
+                            android:textSize="13sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Active Rentals Panel -->
+                <LinearLayout
+                    android:id="@+id/panel_rentals"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/recycler_rentals"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:nestedScrollingEnabled="false" />
+
+                    <LinearLayout
+                        android:id="@+id/layout_rentals_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:background="@drawable/bg_dashboard_card_outlined"
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:padding="24dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_icon_disc"
+                            android:contentDescription="@null"
+                            android:padding="11dp"
+                            android:src="@drawable/ic_key"
+                            app:tint="@color/text_primary" />
+
+                        <TextView
+                            style="@style/ToLetTextSectionLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/bills_rentals_empty_title"
+                            android:textSize="16sp" />
+
+                        <TextView
+                            style="@style/ToLetTextCaption"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:gravity="center"
+                            android:text="@string/bills_rentals_empty_body"
+                            android:textSize="13sp" />
+                    </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </LinearLayout>
-    </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+    </androidx.core.widget.NestedScrollView>
+</androidx.swiperefreshlayout.widget.SwipeRefreshLayout>

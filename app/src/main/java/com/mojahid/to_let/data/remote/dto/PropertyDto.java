@@ -79,6 +79,12 @@ public class PropertyDto implements Serializable {
     @SerializedName("virtualTourUrl")
     private String virtualTourUrl;
 
+    @SerializedName("slug")
+    private String slug;
+
+    @SerializedName("expiresAt")
+    private String expiresAt;
+
     @SerializedName("minRent")
     private Double minRent;
 
@@ -210,6 +216,14 @@ public class PropertyDto implements Serializable {
 
     public String getVirtualTourUrl() {
         return virtualTourUrl;
+    }
+
+    public String getSlug() {
+        return slug;
+    }
+
+    public String getExpiresAt() {
+        return expiresAt;
     }
 
     public Double getMinRent() {

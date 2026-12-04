@@ -3,6 +3,7 @@ package com.mojahid.to_let.data.remote;
 import androidx.annotation.Nullable;
 
 import com.mojahid.to_let.data.remote.dto.InquiryMessageDto;
+import com.mojahid.to_let.data.remote.dto.InquiryReadDto;
 import com.mojahid.to_let.data.remote.dto.InquiryThreadDto;
 import com.mojahid.to_let.data.remote.dto.ReplyInquiryRequest;
 import com.mojahid.to_let.data.remote.dto.StartInquiryRequest;
@@ -33,6 +34,9 @@ public interface InquiryApiService {
             @Nullable @Query("page") Integer page,
             @Nullable @Query("limit") Integer limit
     );
+
+    @POST("api/v1/inquiries/thread/{threadId}/read")
+    Call<InquiryReadDto> markThreadRead(@Path("threadId") String threadId);
 
     @POST("api/v1/inquiries/thread/{threadId}/messages")
     Call<InquiryMessageDto> replyToThread(

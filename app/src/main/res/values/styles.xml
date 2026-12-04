@@ -198,6 +198,15 @@
         <item name="android:statusBarColor">@android:color/transparent</item>
     </style>
 
+    <style name="ToLetAlertDialog" parent="Theme.AppCompat.DayNight.Dialog.Alert">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorAccent">@color/brand_primary</item>
+        <item name="android:colorBackground">@color/bg_surface</item>
+        <item name="colorBackgroundFloating">@color/bg_surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+    </style>
+
     <!-- Painted-sign lettering: condensed black caps in royal blue (web .type-sign and Sign.tsx) -->
     <style name="ToLetSignTitle">
         <item name="android:fontFamily">@font/archivo_sign</item>

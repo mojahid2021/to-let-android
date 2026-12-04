@@ -56,10 +56,15 @@ public class ApplicationReviewViewModel extends AndroidViewModel {
     }
 
     public void decide(@NonNull String bookingId, @NonNull String targetStatus) {
+        decide(bookingId, targetStatus, null);
+    }
+
+    /** endDateIsoUtc is only valid with APPROVED. */
+    public void decide(@NonNull String bookingId, @NonNull String targetStatus, @Nullable String endDateIsoUtc) {
         if (Boolean.TRUE.equals(submitting.getValue())) return;
         submitting.setValue(true);
         errorMessage.setValue(null);
-        bookingRepository.updateBookingStatus(bookingId, targetStatus, result -> {
+        bookingRepository.updateBookingStatus(bookingId, targetStatus, endDateIsoUtc, result -> {
             submitting.postValue(false);
             if (result.isSuccess()) {
                 String msg = "APPROVED".equalsIgnoreCase(targetStatus)

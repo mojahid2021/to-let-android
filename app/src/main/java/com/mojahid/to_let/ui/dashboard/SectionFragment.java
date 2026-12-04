@@ -19,6 +19,8 @@ import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.databinding.FragmentSectionBinding;
 import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.ui.bills.BillsFragment;
+import com.mojahid.to_let.ui.deposits.DepositsFragment;
+import com.mojahid.to_let.ui.maintenance.MaintenanceFragment;
 import com.mojahid.to_let.ui.landlord.LandlordApplicationsFragment;
 import com.mojahid.to_let.ui.landlord.LandlordBuildingsFragment;
 import com.mojahid.to_let.ui.landlord.LandlordVisitsFragment;
@@ -40,6 +42,8 @@ public class SectionFragment extends Fragment {
     public static final int SECTION_PROPERTIES = 3;
     public static final int SECTION_INQUIRIES = 4;
     public static final int SECTION_BILLS = 5;
+    public static final int SECTION_DEPOSITS = 6;
+    public static final int SECTION_MAINTENANCE = 7;
 
     private static final String ARG_SECTION = "arg_section";
 
@@ -109,7 +113,7 @@ public class SectionFragment extends Fragment {
                 if (sessionManager.hasAnyPermission(PermissionConstants.TOUR_MY_REQUESTS_VIEW)) {
                     pages.add(new Page(R.string.section_tab_my_tours, TenantVisitsFragment::newInstance));
                 }
-                if (sessionManager.hasAnyPermission(PermissionConstants.TOUR_PROPERTY_REQUESTS_VIEW)) {
+                if (sessionManager.hasAnyPermission(PermissionConstants.TOUR_LANDLORD_INBOX_VIEW)) {
                     pages.add(new Page(R.string.section_tab_for_my_properties, LandlordVisitsFragment::newInstance));
                 }
                 break;
@@ -117,7 +121,7 @@ public class SectionFragment extends Fragment {
                 if (sessionManager.hasAnyPermission(PermissionConstants.BOOKING_MY_APPLICATIONS_VIEW)) {
                     pages.add(new Page(R.string.section_tab_my_applications, TenantApplicationsFragment::newInstance));
                 }
-                if (sessionManager.hasAnyPermission(PermissionConstants.BOOKING_PROPERTY_APPLICATIONS_VIEW)) {
+                if (sessionManager.hasAnyPermission(PermissionConstants.BOOKING_LANDLORD_INBOX_VIEW)) {
                     pages.add(new Page(R.string.section_tab_for_my_properties, LandlordApplicationsFragment::newInstance));
                 }
                 break;
@@ -127,8 +131,34 @@ public class SectionFragment extends Fragment {
             case SECTION_INQUIRIES:
                 pages.add(new Page(R.string.section_title_inquiries, MessagesFragment::newInstance));
                 break;
+            case SECTION_DEPOSITS:
+                if (sessionManager.hasPermission(PermissionConstants.DEPOSIT_MY_VIEW)) {
+                    pages.add(new Page(R.string.deposits_tab_mine, DepositsFragment::newMine));
+                }
+                if (sessionManager.hasAnyPermission(PermissionConstants.DEPOSIT_VIEW, PermissionConstants.DEPOSIT_CREATE)) {
+                    pages.add(new Page(R.string.section_tab_for_my_properties, DepositsFragment::newInstance));
+                }
+                break;
+            case SECTION_MAINTENANCE:
+                if (sessionManager.hasAnyPermission(PermissionConstants.MAINTENANCE_MY_REQUESTS_VIEW,
+                        PermissionConstants.MAINTENANCE_REQUEST_CREATE)) {
+                    pages.add(new Page(R.string.maintenance_tab_mine, MaintenanceFragment::newMine));
+                }
+                if (sessionManager.hasPermission(PermissionConstants.MAINTENANCE_PROPERTY_REQUESTS_VIEW)) {
+                    pages.add(new Page(R.string.section_tab_for_my_properties, MaintenanceFragment::newInstance));
+                }
+                break;
             default:
-                pages.add(new Page(R.string.section_title_bills, BillsFragment::newInstance));
+                if (sessionManager.hasPermission(PermissionConstants.BILL_MY_BILLS_VIEW)) {
+                    pages.add(new Page(R.string.bills_section_mine, BillsFragment::newMine));
+                }
+                if (pages.isEmpty() || sessionManager.hasAnyPermission(
+                        PermissionConstants.BILL_BILL_VIEW,
+                        PermissionConstants.BILL_SUMMARY_VIEW,
+                        PermissionConstants.BILL_RENTAL_VIEW,
+                        PermissionConstants.BILL_BILL_CREATE)) {
+                    pages.add(new Page(R.string.section_tab_for_my_properties, BillsFragment::newInstance));
+                }
                 break;
         }
     }
@@ -152,6 +182,10 @@ public class SectionFragment extends Fragment {
                 return R.string.section_title_inquiries;
             case SECTION_BILLS:
                 return R.string.section_title_bills;
+            case SECTION_DEPOSITS:
+                return R.string.deposits_title;
+            case SECTION_MAINTENANCE:
+                return R.string.maintenance_title;
             default:
                 return R.string.section_title_tours;
         }

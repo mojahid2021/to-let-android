@@ -32,6 +32,16 @@ public interface AppNavigator extends AuthNavigator {
             @Nullable Integer bedrooms
     );
 
+    /** Opens search results with the extra filters of a saved search (division, amenities, sort...). */
+    void openSearchResults(
+            @Nullable String city,
+            @Nullable String propertyType,
+            @Nullable Double minRent,
+            @Nullable Double maxRent,
+            @Nullable Integer bedrooms,
+            @Nullable java.util.Map<String, String> extras
+    );
+
     void openBuildingDetail(@NonNull String propertyId);
 
     void openFlatDetail(@NonNull PropertyDto property, @NonNull FlatDto flat);
@@ -47,13 +57,15 @@ public interface AppNavigator extends AuthNavigator {
     void openListYourHome();
 
     // Tenant visits and applications
-    void openBookVisit(@NonNull PropertyDto property);
+    void openBookVisit(@NonNull PropertyDto property, @NonNull FlatDto flat);
 
     void openApplyFlat(@NonNull PropertyDto property, @NonNull FlatDto initialFlat);
 
     void openApplicationDetail(@NonNull List<BookingDto> applicationRows);
 
     // Dashboard sections (website: DashboardShell)
+    void openDashboard();
+
     void openTourRequests();
 
     void openApplications();
@@ -63,6 +75,16 @@ public interface AppNavigator extends AuthNavigator {
     void openInquiries();
 
     void openBills();
+
+    void openDeposits();
+
+    void openMaintenance();
+
+    void openNotifications();
+
+    void openAnnouncements();
+
+    void openLandlordSummary();
 
     // Messaging
     void openChatByThread(
@@ -83,6 +105,14 @@ public interface AppNavigator extends AuthNavigator {
 
     void openBecomeLandlord();
 
+    void openSavedSearches();
+
+    void openReviewsReceived();
+
+    void openTenantVerification();
+
+    void openAccountData();
+
     // Landlord workspace
     void openBuildingEditor(@Nullable PropertyDto existingProperty);
 
@@ -90,5 +120,23 @@ public interface AppNavigator extends AuthNavigator {
 
     void openFlatEditorForDraft(int totalFloors, @Nullable FlatPayloadDto existingDraft);
 
+    void openFlatEditorForDraft(
+            int totalFloors,
+            @Nullable FlatPayloadDto existingDraft,
+            @Nullable Double initialLat,
+            @Nullable Double initialLng
+    );
+
     void openApplicationReview(@NonNull BookingDto booking);
+
+    // Visit windows, flat-scoped lists, inspections and documents
+    void openVisitSlots(@NonNull String flatId, @Nullable String label);
+
+    void openFlatActivity(
+            @NonNull String flatId, @NonNull String propertyId, @Nullable String label, boolean tours);
+
+    void openInspections(@NonNull String bookingId, boolean asLandlord);
+
+    /** Give a propertyId or a bookingId. */
+    void openDocuments(@Nullable String propertyId, @Nullable String bookingId);
 }

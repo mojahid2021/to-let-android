@@ -69,7 +69,9 @@ public class BuildingDetailViewModel extends AndroidViewModel {
     }
 
     public boolean toggleSaved(@NonNull String propertyId) {
-        return sessionManager.toggleSavedProperty(propertyId);
+        boolean saved = sessionManager.toggleSavedProperty(propertyId);
+        ((ToLetApplication) getApplication()).getEngagementRepository().syncFavorite(propertyId, saved);
+        return saved;
     }
 
     public boolean isOwnBuilding(@Nullable PropertyDto prop) {

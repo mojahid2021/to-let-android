@@ -7,6 +7,7 @@ import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.ApiErrorParser;
 import com.mojahid.to_let.data.remote.InquiryApiService;
 import com.mojahid.to_let.data.remote.dto.InquiryMessageDto;
+import com.mojahid.to_let.data.remote.dto.InquiryReadDto;
 import com.mojahid.to_let.data.remote.dto.InquiryThreadDto;
 import com.mojahid.to_let.data.remote.dto.ReplyInquiryRequest;
 import com.mojahid.to_let.data.remote.dto.StartInquiryRequest;
@@ -46,6 +47,10 @@ public class InquiryRepository extends BaseRepository {
             @NonNull ResultCallback<InquiryThreadDto> callback
     ) {
         enqueue(api.getThreadMessages(threadId, page, limit), true, callback);
+    }
+
+    public void markThreadRead(@NonNull String threadId, @NonNull ResultCallback<InquiryReadDto> callback) {
+        enqueue(api.markThreadRead(threadId), true, callback);
     }
 
     public void replyToThread(

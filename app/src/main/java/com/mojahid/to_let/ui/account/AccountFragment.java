@@ -1,10 +1,7 @@
 package com.mojahid.to_let.ui.account;
 
-import android.content.ActivityNotFoundException;
 import android.content.Context;
-import android.content.Intent;
 import android.graphics.Typeface;
-import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -40,11 +37,9 @@ import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.UiKit;
-import com.mojahid.to_let.ui.info.InfoPage;
 import com.mojahid.to_let.ui.shell.MainShellFragment;
 import com.mojahid.to_let.util.DateTimeUtils;
 
-import java.util.Locale;
 import java.util.Objects;
 
 /**
@@ -52,8 +47,6 @@ import java.util.Objects;
  * rounded section cards with tinted inner tiles, and gradient action pill.
  */
 public class AccountFragment extends Fragment implements FullBleedStatusBar {
-
-    private static final String SUPPORT_EMAIL = "hello@tolet.example";
 
     private FragmentAccountBinding binding;
     private AccountViewModel viewModel;
@@ -280,6 +273,36 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
             );
         }
 
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.USER_TENANT_VERIFICATION_CREATE,
+                PermissionConstants.USER_TENANT_VERIFICATION_VIEW)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_shield_check,
+                    getString(R.string.account_row_tenant_verification),
+                    getString(R.string.profile_row_tenant_verification_sub),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openTenantVerification()
+            );
+        }
+
+        if (sessionManager.hasAnyPermission(
+                PermissionConstants.USER_DATA_EXPORT,
+                PermissionConstants.USER_ACCOUNT_DELETE)) {
+            addRowCard(
+                    container,
+                    R.drawable.ic_document,
+                    getString(R.string.account_row_data),
+                    getString(R.string.profile_row_data_sub),
+                    R.drawable.ic_chevron_right,
+                    R.color.text_muted,
+                    true,
+                    v -> navigator().openAccountData()
+            );
+        }
+
         boolean isLandlord = isLandlordUser(user);
         boolean canUpgradeLandlord = !isLandlord && sessionManager.hasAnyPermission(
                 PermissionConstants.USER_UPGRADE_REQUEST_CREATE,
@@ -319,7 +342,7 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 R.drawable.ic_chevron_right,
                 R.color.text_muted,
                 false,
-                v -> navigator().switchShellTab(MainShellFragment.TAB_DASHBOARD)
+                v -> navigator().openDashboard()
         );
         String savedSub = savedCount > 0
                 ? getResources().getQuantityString(R.plurals.profile_saved_count_sub, savedCount, savedCount)
@@ -333,6 +356,16 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 R.color.text_muted,
                 true,
                 v -> navigator().switchShellTab(MainShellFragment.TAB_SAVED)
+        );
+        addRowCard(
+                container,
+                R.drawable.ic_map,
+                getString(R.string.account_row_map),
+                getString(R.string.profile_row_map_sub),
+                R.drawable.ic_chevron_right,
+                R.color.text_muted,
+                true,
+                v -> navigator().switchShellTab(MainShellFragment.TAB_MAPS)
         );
         addRowCard(
                 container,
@@ -353,79 +386,6 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
                 R.color.text_muted,
                 true,
                 v -> navigator().openListYourHome()
-        );
-
-        // Section 3: Support & Legal
-        addSectionHeader(container, R.string.profile_section_support, true);
-        addRowCard(
-                container,
-                R.drawable.ic_info_circle,
-                getString(R.string.account_row_how),
-                getString(R.string.profile_row_how_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                false,
-                v -> navigator().openInfoPage(InfoPage.HOW_IT_WORKS)
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_document_check,
-                getString(R.string.account_row_faq),
-                getString(R.string.profile_row_faq_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openInfoPage(InfoPage.FAQ)
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_brand_home,
-                getString(R.string.account_row_about),
-                getString(R.string.profile_row_about_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openInfoPage(InfoPage.ABOUT)
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_sms,
-                getString(R.string.account_row_contact),
-                getString(R.string.profile_row_contact_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openContact()
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_document,
-                getString(R.string.account_row_terms),
-                getString(R.string.profile_row_terms_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openInfoPage(InfoPage.TERMS)
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_shield_check,
-                getString(R.string.account_row_privacy),
-                getString(R.string.profile_row_privacy_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> navigator().openInfoPage(InfoPage.PRIVACY)
-        );
-        addRowCard(
-                container,
-                R.drawable.ic_email,
-                getString(R.string.account_row_email),
-                getString(R.string.profile_row_email_sub),
-                R.drawable.ic_chevron_right,
-                R.color.text_muted,
-                true,
-                v -> openSupportEmail()
         );
 
         // Sign out button below cards
@@ -512,15 +472,10 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         binding.tvBadgeVerified.setBackgroundResource(verified ? R.drawable.bg_pill_mint : R.drawable.bg_pill_amber);
         binding.tvBadgeVerified.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                verified ? R.color.status_success : R.color.status_warning
+                verified ? R.color.status_success_dark : R.color.status_warning_dark
         ));
 
-        String rawRole = user != null && user.getRole() != null
-                ? user.getRole().trim().toUpperCase(Locale.US)
-                : "";
-        if ("ADMIN".equals(rawRole)) {
-            binding.tvBadgeRole.setText(R.string.profile_role_admin);
-        } else if (isLandlordUser(user)) {
+        if (isLandlordUser(user)) {
             binding.tvBadgeRole.setText(R.string.drawer_role_landlord);
         } else {
             binding.tvBadgeRole.setText(R.string.drawer_role_tenant);
@@ -665,7 +620,7 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         cta.setText(labelRes);
         cta.setAllCaps(false);
         cta.setTextSize(14);
-        cta.setTextColor(ContextCompat.getColor(ctx, R.color.white));
+        cta.setTextColor(ContextCompat.getColor(ctx, R.color.text_on_brand));
         cta.setBackgroundResource(R.drawable.bg_profile_cta_pill);
         cta.setGravity(Gravity.CENTER);
         cta.setStateListAnimator(null);
@@ -679,15 +634,6 @@ public class AccountFragment extends Fragment implements FullBleedStatusBar {
         );
         params.topMargin = UiKit.dp(ctx, 14);
         container.addView(cta, params);
-    }
-
-    private void openSupportEmail() {
-        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:" + SUPPORT_EMAIL));
-        try {
-            startActivity(intent);
-        } catch (ActivityNotFoundException e) {
-            CustomToast.showError(requireContext(), SUPPORT_EMAIL);
-        }
     }
 
     @Override

@@ -17,14 +17,17 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.res.ResourcesCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.mojahid.to_let.R;
+import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
+import com.mojahid.to_let.data.remote.dto.VisitSlotDto;
 import com.mojahid.to_let.databinding.FragmentBookVisitBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
@@ -34,17 +37,20 @@ import com.mojahid.to_let.util.DateTimeUtils;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import java.util.Locale;
 
 public class BookVisitFragment extends Fragment {
 
     private static final String ARG_PROPERTY = "arg_property";
+    private static final String ARG_FLAT = "arg_flat";
     private static final int MAX_MONTHS_AHEAD = 12;
 
     private FragmentBookVisitBinding binding;
     private BookVisitViewModel viewModel;
     private AppNavigator navigator;
     private PropertyDto property;
+    private FlatDto flat;
 
     private final Calendar today = Calendar.getInstance();
     private final Calendar displayedMonth = Calendar.getInstance();
@@ -53,10 +59,11 @@ public class BookVisitFragment extends Fragment {
     private int selectedHour24 = 11;
     private int selectedMinute = 0;
 
-    public static BookVisitFragment newInstance(@NonNull PropertyDto property) {
+    public static BookVisitFragment newInstance(@NonNull PropertyDto property, @NonNull FlatDto flat) {
         BookVisitFragment fragment = new BookVisitFragment();
         Bundle args = new Bundle();
         args.putSerializable(ARG_PROPERTY, property);
+        args.putSerializable(ARG_FLAT, flat);
         fragment.setArguments(args);
         return fragment;
     }
@@ -74,6 +81,7 @@ public class BookVisitFragment extends Fragment {
         super.onCreate(savedInstanceState);
         if (getArguments() != null) {
             property = (PropertyDto) getArguments().getSerializable(ARG_PROPERTY);
+            flat = (FlatDto) getArguments().getSerializable(ARG_FLAT);
         }
         initDefaultDateTime();
     }
@@ -138,8 +146,8 @@ public class BookVisitFragment extends Fragment {
                 subtitle
         );
 
-        if (property != null) {
-            viewModel.checkActiveTour(property.getId());
+        if (property != null && flat != null) {
+            viewModel.checkActiveTour(property.getId(), flat.getId());
         }
 
         setupCalendar();
@@ -147,7 +155,7 @@ public class BookVisitFragment extends Fragment {
         updateSummaryAndCta();
 
         binding.btnRequestVisit.setOnClickListener(v -> {
-            if (property == null) return;
+            if (property == null || flat == null) return;
             TourDto existing = viewModel.getExistingActiveTour().getValue();
             if (existing != null) {
                 if (navigator != null) {
@@ -161,13 +169,41 @@ public class BookVisitFragment extends Fragment {
                 return;
             }
             viewModel.submitVisitRequest(
-                    property.getId(),
+                    flat.getId(),
                     chosen,
                     binding.etNote.getText().toString()
             );
         });
 
+        binding.btnPickSlot.setOnClickListener(v -> {
+            if (flat == null) return;
+            if (viewModel.getExistingActiveTour().getValue() != null) {
+                if (navigator != null) navigator.openTourRequests();
+                return;
+            }
+            viewModel.loadOpenSlots(flat.getId(), this::showSlotChooser);
+        });
+
         observeViewModel();
+    }
+
+    private void showSlotChooser(@NonNull List<VisitSlotDto> slots) {
+        if (binding == null) return;
+        if (slots.isEmpty()) {
+            CustomToast.showInfo(requireContext(), getString(R.string.slots_choose_none));
+            return;
+        }
+        String[] labels = new String[slots.size()];
+        for (int i = 0; i < labels.length; i++) {
+            labels[i] = DateTimeUtils.formatDateTimeShort(slots.get(i).getStartsAt())
+                    + " - " + DateTimeUtils.formatTimeOnly(slots.get(i).getEndsAt());
+        }
+        new AlertDialog.Builder(requireContext())
+                .setTitle(R.string.slots_choose_title)
+                .setItems(labels, (d, which) -> viewModel.submitSlotRequest(
+                        flat.getId(), slots.get(which), binding.etNote.getText().toString()))
+                .setNegativeButton(R.string.common_cancel_dialog, null)
+                .show();
     }
 
     private void setupCalendar() {

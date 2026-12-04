@@ -53,7 +53,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_menu_minimal"
-                        app:tint="@color/white" />
+                        app:tint="@color/text_on_ink" />
                 </FrameLayout>
 
                 <TextView
@@ -66,7 +66,7 @@
                     android:paddingStart="10dp"
                     android:paddingEnd="10dp"
                     android:text="@string/profile_my_title"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_on_ink"
                     android:textSize="18sp" />
 
                 <FrameLayout
@@ -84,7 +84,7 @@
                         android:layout_gravity="center"
                         android:contentDescription="@null"
                         android:src="@drawable/ic_settings"
-                        app:tint="@color/white" />
+                        app:tint="@color/text_on_ink" />
                 </FrameLayout>
             </LinearLayout>
         </LinearLayout>
@@ -220,7 +220,7 @@
                 android:background="@drawable/bg_profile_avatar_circle"
                 android:fontFamily="@font/archivo_bold"
                 android:gravity="center"
-                android:textColor="@color/white"
+                android:textColor="@color/text_on_brand"
                 android:textSize="26sp" />
         </FrameLayout>
 
@@ -235,7 +235,7 @@
             android:paddingTop="3dp"
             android:paddingEnd="10dp"
             android:paddingBottom="3dp"
-            android:textColor="@color/white"
+            android:textColor="@color/text_on_brand"
             android:textSize="11sp"
             app:layout_constraintBottom_toBottomOf="@id/avatar_ring_container"
             app:layout_constraintEnd_toEndOf="@id/avatar_ring_container"

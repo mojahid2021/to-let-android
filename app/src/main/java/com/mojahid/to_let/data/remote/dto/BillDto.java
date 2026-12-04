@@ -60,6 +60,12 @@ public class BillDto {
     public static class Payment {
         @SerializedName("id")
         private String id;
+        @SerializedName("entryType")
+        private String entryType;
+        @SerializedName("reversesId")
+        private String reversesId;
+        @SerializedName("receiptNo")
+        private String receiptNo;
         @SerializedName("amount")
         private double amount;
         @SerializedName("paidAt")
@@ -70,6 +76,10 @@ public class BillDto {
         private String note;
 
         public String getId() { return id; }
+        public String getEntryType() { return entryType; }
+        public String getReversesId() { return reversesId; }
+        public String getReceiptNo() { return receiptNo; }
+        public boolean isReversal() { return "REVERSAL".equals(entryType); }
         public double getAmount() { return amount; }
         public String getPaidAt() { return paidAt; }
         public String getMethod() { return method; }

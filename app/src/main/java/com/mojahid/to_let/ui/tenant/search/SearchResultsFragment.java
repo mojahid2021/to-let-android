@@ -29,12 +29,19 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.mojahid.to_let.R;
 import com.mojahid.to_let.ToLetApplication;
+import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
+import com.mojahid.to_let.data.local.PermissionConstants;
+import com.mojahid.to_let.data.remote.dto.SavedSearchDto;
+import com.mojahid.to_let.ui.engagement.EngagementDialogs;
 import com.mojahid.to_let.data.local.SessionManager;
 import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentSearchResultsBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.PageHeaderView;
+import com.mojahid.to_let.ui.common.PropertyCardBinder;
 import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.ui.shell.MainShellFragment;
 import com.mojahid.to_let.util.DateTimeUtils;
@@ -56,6 +63,7 @@ public class SearchResultsFragment extends Fragment {
     private static final String ARG_MAX_RENT = "arg_max_rent";
     private static final String ARG_BEDROOMS = "arg_bedrooms";
     private static final String ARG_FOCUS_SEARCH = "arg_focus_search";
+    private static final String ARG_EXTRAS = "arg_extras";
     private static final long SEARCH_DEBOUNCE_MS = 350L;
 
     private FragmentSearchResultsBinding binding;
@@ -81,6 +89,21 @@ public class SearchResultsFragment extends Fragment {
             @Nullable Integer bedrooms
     ) {
         return newInstance(city, propertyType, minRent, maxRent, bedrooms, false);
+    }
+
+    public static SearchResultsFragment newInstance(
+            @Nullable String city,
+            @Nullable String propertyType,
+            @Nullable Double minRent,
+            @Nullable Double maxRent,
+            @Nullable Integer bedrooms,
+            @Nullable Map<String, String> extras
+    ) {
+        SearchResultsFragment fragment = newInstance(city, propertyType, minRent, maxRent, bedrooms, false);
+        if (extras != null && !extras.isEmpty()) {
+            fragment.requireArguments().putSerializable(ARG_EXTRAS, new HashMap<>(extras));
+        }
+        return fragment;
     }
 
     public static SearchResultsFragment newInstance(
@@ -137,6 +160,14 @@ public class SearchResultsFragment extends Fragment {
                     args.containsKey(ARG_MAX_RENT) ? args.getDouble(ARG_MAX_RENT) : null,
                     args.containsKey(ARG_BEDROOMS) ? args.getInt(ARG_BEDROOMS) : null
             );
+            Serializable savedExtras = args.getSerializable(ARG_EXTRAS);
+            if (savedExtras instanceof Map) {
+                Map<String, String> restored = new HashMap<>();
+                for (Map.Entry<?, ?> entry : ((Map<?, ?>) savedExtras).entrySet()) {
+                    restored.put(String.valueOf(entry.getKey()), String.valueOf(entry.getValue()));
+                }
+                viewModel.setExtras(restored);
+            }
         }
 
         setupMap();
@@ -217,6 +248,20 @@ public class SearchResultsFragment extends Fragment {
             openFilterSheet();
         });
 
+        boolean canSaveSearch = sessionManager.hasToken()
+                && sessionManager.hasPermission(PermissionConstants.SEARCH_SAVED_SEARCH_CREATE);
+        binding.btnSaveSearch.setVisibility(canSaveSearch ? View.VISIBLE : View.GONE);
+        binding.btnSaveSearch.setOnClickListener(v -> {
+            SavedSearchDto.Criteria criteria = new SavedSearchDto.Criteria();
+            criteria.city = viewModel.getCity();
+            criteria.propertyType = viewModel.getPropertyType();
+            criteria.minRent = viewModel.getMinRent();
+            criteria.maxRent = viewModel.getMaxRent();
+            criteria.bedrooms = viewModel.getBedrooms();
+            criteria.setExtras(viewModel.getExtras());
+            EngagementDialogs.showSaveSearch(requireContext(), criteria);
+        });
+
         binding.btnToggleLayout.setOnClickListener(v -> toggleGridListLayout());
         binding.btnModeMap.setOnClickListener(v -> setMapMode(true));
         binding.btnOverlayList.setOnClickListener(v -> setMapMode(false));
@@ -229,7 +274,9 @@ public class SearchResultsFragment extends Fragment {
         });
         binding.btnMapFavorite.setOnClickListener(v -> {
             if (selectedMapProperty != null && selectedMapProperty.getId() != null) {
-                sessionManager.toggleSavedProperty(selectedMapProperty.getId());
+                boolean saved = sessionManager.toggleSavedProperty(selectedMapProperty.getId());
+                ((ToLetApplication) requireActivity().getApplication()).getEngagementRepository()
+                        .syncFavorite(selectedMapProperty.getId(), saved);
                 updateMapFavoriteIcon(selectedMapProperty.getId());
             }
         });
@@ -387,9 +434,11 @@ public class SearchResultsFragment extends Fragment {
         SearchFiltersBottomSheet sheet = SearchFiltersBottomSheet.newInstance(
                 viewModel.getPropertyType(),
                 viewModel.getMaxRent(),
-                viewModel.getBedrooms()
+                viewModel.getBedrooms(),
+                viewModel.getExtras()
         );
-        sheet.setOnApplyListener((propertyType, maxRent, bedrooms) -> {
+        sheet.setOnApplyListener((propertyType, maxRent, bedrooms, extras) -> {
+            viewModel.setExtras(extras);
             String queryText = binding.etSearch.getText() != null ? binding.etSearch.getText().toString() : null;
             viewModel.setCity(queryText);
             viewModel.setFilters(propertyType, maxRent, bedrooms);
@@ -485,7 +534,7 @@ public class SearchResultsFragment extends Fragment {
         chip.setText(label);
         chip.setTextSize(12.5f);
         chip.setTypeface(chip.getTypeface(), Typeface.BOLD);
-        chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+        chip.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_on_primary));
         chip.setBackgroundResource(R.drawable.bg_chip_selected);
         int hPad = dp(13);
         int vPad = dp(7);
@@ -596,36 +645,38 @@ public class SearchResultsFragment extends Fragment {
         binding.cardMapPreview.setVisibility(View.VISIBLE);
         binding.tvMapPreviewTitle.setText(prop.getTitle());
 
-        String addr = prop.getAddress() != null ? prop.getAddress().trim() : "";
-        String city = prop.getCity() != null ? prop.getCity().trim() : "";
-        binding.tvMapPreviewAddress.setText(city.isEmpty() ? addr : (addr.isEmpty() ? city : addr + ", " + city));
+        String location = PropertyCardBinder.formatLocation(prop);
+        binding.tvMapPreviewAddress.setText(location);
 
         String cover = prop.getImages().isEmpty() ? null : prop.getImages().get(0);
         ImageLoader.loadMediaKey(binding.ivMapPreview, cover);
 
-        FlatDto flat = pickRepresentativeFlat(prop.getFlats());
+        FlatDto flat = PropertyCardBinder.pickRepresentativeFlat(prop.getFlats());
         if (flat != null) {
             if (flat.getRentAmount() > 0) {
+                String currency = flat.getCurrency() != null && !flat.getCurrency().trim().isEmpty()
+                        ? flat.getCurrency() : prop.getCurrency();
                 binding.layoutMapPreviewPrice.setVisibility(View.VISIBLE);
-                binding.tvMapPreviewPrice.setText(DateTimeUtils.formatCurrencyBdt(flat.getRentAmount()));
+                binding.tvMapPreviewPrice.setText(DateTimeUtils.formatCurrency(flat.getRentAmount(), currency));
             } else {
                 binding.layoutMapPreviewPrice.setVisibility(View.GONE);
             }
             binding.ivMapPreviewSpec.setImageResource(R.drawable.ic_bed);
             int beds = flat.getBedrooms();
             binding.tvMapPreviewSpec.setText(beds <= 0
-                    ? "Studio"
-                    : String.format(Locale.getDefault(), "%d %s", beds, beds == 1 ? "Bed" : "Beds"));
+                    ? getString(R.string.property_studio)
+                    : getResources().getQuantityString(R.plurals.property_beds_count, beds, beds));
         } else {
-            binding.layoutMapPreviewPrice.setVisibility(View.GONE);
+            if (prop.getMinRent() != null && prop.getMinRent() > 0) {
+                binding.layoutMapPreviewPrice.setVisibility(View.VISIBLE);
+                binding.tvMapPreviewPrice.setText(DateTimeUtils.formatCurrency(prop.getMinRent(), prop.getCurrency()));
+            } else {
+                binding.layoutMapPreviewPrice.setVisibility(View.GONE);
+            }
             binding.ivMapPreviewSpec.setImageResource(R.drawable.ic_cat_apartment);
             int floors = prop.getTotalFloors();
-            binding.tvMapPreviewSpec.setText(String.format(
-                    Locale.getDefault(),
-                    "%d %s",
-                    floors,
-                    floors == 1 ? "Floor" : "Floors"
-            ));
+            binding.tvMapPreviewSpec.setText(getResources().getQuantityString(
+                    R.plurals.property_floors_count, floors, floors));
         }
 
         binding.tvMapPreviewType.setText(formatType(prop.getPropertyType()));
@@ -642,20 +693,6 @@ public class SearchResultsFragment extends Fragment {
         binding.ivMapFavorite.setColorFilter(
                 ContextCompat.getColor(requireContext(), R.color.favorite_heart)
         );
-    }
-
-    @Nullable
-    private static FlatDto pickRepresentativeFlat(@NonNull List<FlatDto> flats) {
-        if (flats.isEmpty()) return null;
-        FlatDto best = null;
-        for (FlatDto flat : flats) {
-            if (flat.isAvailable()) {
-                if (best == null || (flat.getRentAmount() > 0 && flat.getRentAmount() < best.getRentAmount())) {
-                    best = flat;
-                }
-            }
-        }
-        return best != null ? best : flats.get(0);
     }
 
     @NonNull

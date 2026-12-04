@@ -147,4 +147,23 @@ public final class DateTimeUtils {
         long rounded = Math.round(amount);
         return String.format(Locale.US, "৳ %,d", rounded);
     }
+
+    @NonNull
+    public static String formatCurrency(double amount, @Nullable String currency) {
+        if (currency == null || currency.trim().isEmpty() || "BDT".equalsIgnoreCase(currency.trim())) {
+            return formatCurrencyBdt(amount);
+        }
+        long rounded = Math.round(amount);
+        String code = currency.trim().toUpperCase(Locale.US);
+        switch (code) {
+            case "USD":
+                return String.format(Locale.US, "$ %,d", rounded);
+            case "EUR":
+                return String.format(Locale.US, "€ %,d", rounded);
+            case "GBP":
+                return String.format(Locale.US, "£ %,d", rounded);
+            default:
+                return String.format(Locale.US, "%s %,d", code, rounded);
+        }
+    }
 }

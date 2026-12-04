@@ -62,9 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/bg_tile"
-            android:orientation="vertical"
-            android:padding="18dp">
+            android:orientation="vertical">
 
             <com.mojahid.to_let.ui.common.CustomTextField
                 android:id="@+id/til_list_name"
@@ -153,9 +151,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
-            android:background="@drawable/bg_tile"
             android:orientation="vertical"
-            android:padding="18dp"
             android:visibility="gone">
 
             <TextView

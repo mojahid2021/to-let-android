@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tenant_verification_title">Verify your identity</string>
+    <string name="tenant_verification_subtitle">Upload your National ID (front and back). Some landlords require a verified tenant before approving an application.</string>
+    <string name="tenant_verification_submitted">Your National ID has been submitted for verification.</string>
+    <string name="tenant_verification_approved">Your identity is verified.</string>
+    <string name="become_landlord_submitted">Your National ID has been submitted for review.</string>
+    <string name="become_landlord_approved">Your landlord account has been approved.</string>
+    <string name="account_row_tenant_verification">Identity verification</string>
+    <string name="profile_row_tenant_verification_sub">Verify your NID for landlords</string>
+    <string name="account_row_data">Your data</string>
+    <string name="profile_row_data_sub">Export your data or delete your account</string>
+    <string name="account_data_title">Your data</string>
+    <string name="account_data_export_title">Export my data</string>
+    <string name="account_data_export_body">Get a copy of everything we store about you, including your profile, rentals, bills and reviews.</string>
+    <string name="account_data_export_button">Export my data</string>
+    <string name="account_data_delete_title">Delete my account</string>
+    <string name="account_data_delete_body">Your name, email and phone are removed and you are signed out everywhere. You cannot delete the account while you have an active rental, a pending application or an unpaid bill.</string>
+    <string name="account_data_delete_button">Delete my account</string>
+    <string name="account_data_delete_confirm_title">Delete your account?</string>
+    <string name="account_data_delete_confirm_message">This cannot be undone.</string>
+    <string name="account_data_delete_confirm_action">Delete</string>
+    <string name="account_data_deleted">Your account has been deleted.</string>
+    <string name="account_data_export_share">Share your data</string>
+    <string name="account_data_password_required">Enter your password to delete the account</string>
+</resources>

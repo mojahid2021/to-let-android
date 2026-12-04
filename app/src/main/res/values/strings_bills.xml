@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Bills and payments (website /dashboard/bills). Copy matches the web page. -->
+<!-- Bills and payments (website /dashboard/bills). -->
 <resources>
     <string name="bills_tab_bills">Bills</string>
     <string name="bills_tab_rentals">Active rentals (%1$d)</string>
@@ -11,28 +11,63 @@
     <string name="bills_filter_status">Status</string>
     <string name="bills_filter_kind">Kind</string>
     <string name="bills_all_buildings">All buildings</string>
-    <string name="bills_all_statuses">All statuses</string>
+    <string name="bills_all_statuses">All</string>
     <string name="bills_all_kinds">All kinds</string>
     <string name="bills_status_unpaid">Unpaid</string>
-    <string name="bills_status_partial">Partially paid</string>
+    <string name="bills_status_partial">Partial</string>
     <string name="bills_status_paid">Paid</string>
     <string name="bills_status_void">Void</string>
+
+    <string name="bills_filter_btn">Filters</string>
+    <string name="bills_filter_btn_active">Filters (%1$d)</string>
+    <string name="bills_filter_sheet_title">Filter bills</string>
+    <string name="bills_filter_month_hint">Format YYYY-MM, or leave blank for all months</string>
+    <string name="bills_filter_apply">Apply filters</string>
+    <string name="bills_filter_clear">Clear filters</string>
+    <string name="bills_month_all">All months</string>
+    <string name="bills_month_picker_title">Billing month</string>
+    <string name="bills_month_reset_current">Current month</string>
+
+    <string name="bills_hero_badge_landlord">Collection · %1$s</string>
+    <string name="bills_hero_badge_tenant">My Bills · %1$s</string>
+    <string name="bills_hero_collected_label">Collected this month</string>
+    <string name="bills_hero_due_label">Remaining balance due</string>
+    <string name="bills_hero_caught_up">All caught up</string>
+    <string name="bills_hero_billed_sub">%1$s%% of %2$s billed</string>
+    <string name="bills_hero_tenant_sub">%1$s paid of %2$s billed</string>
+    <string name="bills_hero_stat_billed">Total billed</string>
+    <string name="bills_hero_stat_paid">Paid</string>
+    <string name="bills_hero_stat_outstanding">Outstanding</string>
+    <string name="bills_hero_stat_overdue">Overdue</string>
+    <string name="bills_hero_stat_open">Open bills</string>
+    <string name="bills_hero_overdue_val">%1$d bills</string>
+    <string name="bills_hero_callout_overdue">%1$d overdue bill(s) need follow-up · Tap to view unpaid</string>
+    <string name="bills_hero_callout_unpaid">%1$s outstanding · Tap to filter unpaid bills</string>
+    <string name="bills_hero_callout_tenant_overdue">%1$d overdue bill(s) · Tap to view unpaid</string>
+    <string name="bills_hero_callout_tenant_unpaid">%1$d unpaid bill(s) remaining · Tap to filter</string>
 
     <string name="bills_sum_billed">Total billed</string>
     <string name="bills_sum_collected">Collected</string>
     <string name="bills_sum_outstanding">Outstanding</string>
-    <string name="bills_sum_overdue">Overdue bills</string>
-    <string name="bills_sum_building_header">Building (%1$s)</string>
+    <string name="bills_sum_overdue">Overdue</string>
+    <string name="bills_sum_building_header">By building (%1$s)</string>
     <string name="bills_sum_row">Billed %1$s · Collected %2$s · Outstanding %3$s · Overdue %4$d</string>
+    <string name="bills_building_rate">%1$d%% collected</string>
+    <string name="bills_building_filtered_tag">Filtered</string>
+    <string name="bills_list_header">Bills (%1$d)</string>
 
     <string name="bills_empty_title">No bills found</string>
     <string name="bills_empty_body">Adjust your filters or generate rent bills for %1$s.</string>
+    <string name="bills_empty_body_all">No bills match the current filters.</string>
     <string name="bills_no_permission_title">No billing permissions</string>
     <string name="bills_no_permission_body">Bills, rent generation, and payment recording are available to landlord accounts with billing permissions.</string>
 
-    <string name="bills_meta_flat">Flat %1$s (Floor %2$d)</string>
+    <string name="bills_meta_flat">Flat %1$s (Fl %2$d)</string>
     <string name="bills_meta_tenant">%1$s %2$s (%3$s)</string>
-    <string name="bills_meta_line">Month %1$s · Due %2$s</string>
+    <string name="bills_meta_line">Due %1$s</string>
+    <string name="bills_label_total">Total</string>
+    <string name="bills_label_paid">Paid</string>
+    <string name="bills_label_balance">Balance</string>
     <string name="bills_paid_balance">Paid %1$s · Balance %2$s</string>
     <string name="bills_overdue">Overdue</string>
     <string name="bills_btn_pay">Record payment</string>
@@ -41,6 +76,7 @@
     <string name="bills_btn_payments_show">Payments (%1$d)</string>
     <string name="bills_btn_payments_hide">Hide payments</string>
     <string name="bills_payments_empty">No payments recorded yet.</string>
+    <string name="bills_payment_receipt_hint">Tap for options</string>
 
     <string name="bills_rentals_empty_title">No active approved rentals</string>
     <string name="bills_rentals_empty_body">Approved booking applications appear here once a tenant is assigned to a flat.</string>

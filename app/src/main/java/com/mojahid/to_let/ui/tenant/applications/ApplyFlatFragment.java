@@ -3,6 +3,7 @@ package com.mojahid.to_let.ui.tenant.applications;
 import android.app.DatePickerDialog;
 import android.content.Context;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,6 +22,7 @@ import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.databinding.FragmentApplyFlatBinding;
 import com.mojahid.to_let.ui.AppNavigator;
+import com.mojahid.to_let.ui.common.CustomTextField;
 import com.mojahid.to_let.ui.common.CustomToast;
 import com.mojahid.to_let.ui.common.PageHeaderView;
 import com.mojahid.to_let.util.DateTimeUtils;
@@ -44,6 +46,12 @@ public class ApplyFlatFragment extends Fragment {
     private AppNavigator navigator;
     private PropertyDto property;
     private FlatDto initialFlat;
+    private CustomTextField occupants;
+    private CustomTextField occupation;
+    private CustomTextField income;
+    private CustomTextField pets;
+    private CustomTextField stay;
+    private CustomTextField references;
 
     private final Set<String> selectedFlatIds = new LinkedHashSet<>();
     private final Calendar moveInCal = Calendar.getInstance();
@@ -110,19 +118,99 @@ public class ApplyFlatFragment extends Fragment {
         }
 
         updateMoveInLabel();
+        buildApplicantFields();
         binding.btnPickStartDate.setOnClickListener(v -> openDatePicker());
 
         binding.btnSubmit.setOnClickListener(v -> {
-            if (property == null) return;
+            if (property == null || !validateApplicantFields()) return;
+            String occupationText = occupation.getTrimmedText();
+            String referencesText = references.getTrimmedText();
+            String petsText = pets.getTrimmedText();
             viewModel.submitApplication(
                     property.getId(),
                     new ArrayList<>(selectedFlatIds),
                     moveInCal.getTime(),
-                    binding.etNote.getText().toString()
+                    binding.etNote.getText().toString(),
+                    occupants.getTrimmedText().isEmpty() ? null : Integer.valueOf(occupants.getTrimmedText()),
+                    occupationText.isEmpty() ? null : occupationText,
+                    income.getTrimmedText().isEmpty() ? null : Double.valueOf(income.getTrimmedText()),
+                    petsText.equals(getString(R.string.apply_extra_pets_yes)) ? Boolean.TRUE
+                            : petsText.equals(getString(R.string.apply_extra_pets_no)) ? Boolean.FALSE : null,
+                    stay.getTrimmedText().isEmpty() ? null : Integer.valueOf(stay.getTrimmedText()),
+                    referencesText.isEmpty() ? null : referencesText
             );
         });
 
         observeViewModel();
+    }
+
+    private CustomTextField applicantField(int labelRes, int inputType) {
+        CustomTextField field = new CustomTextField(requireContext());
+        field.setLabel(getString(labelRes));
+        field.setInputType(inputType);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        params.topMargin = Math.round(8 * getResources().getDisplayMetrics().density);
+        binding.layoutApplicantExtra.addView(field, params);
+        return field;
+    }
+
+    private void buildApplicantFields() {
+        occupants = applicantField(R.string.apply_extra_occupants, InputType.TYPE_CLASS_NUMBER);
+        occupation = applicantField(R.string.apply_extra_occupation, InputType.TYPE_CLASS_TEXT);
+        income = applicantField(R.string.apply_extra_income,
+                InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        pets = applicantField(R.string.apply_extra_pets, InputType.TYPE_CLASS_TEXT);
+        pets.setDropdownItems(new String[]{
+                getString(R.string.apply_extra_pets_skip),
+                getString(R.string.apply_extra_pets_yes),
+                getString(R.string.apply_extra_pets_no)});
+        stay = applicantField(R.string.apply_extra_stay, InputType.TYPE_CLASS_NUMBER);
+        references = applicantField(R.string.apply_extra_references, InputType.TYPE_CLASS_TEXT);
+    }
+
+    /** Every field is optional; a filled one must respect the documented range. */
+    private boolean validateApplicantFields() {
+        boolean ok = true;
+        for (CustomTextField f : new CustomTextField[]{occupants, occupation, income, stay, references}) {
+            f.clearError();
+        }
+        if (!inRange(occupants.getTrimmedText(), 1, 20)) {
+            occupants.setErrorMessage(getString(R.string.apply_extra_invalid_occupants));
+            ok = false;
+        }
+        if (!inRange(stay.getTrimmedText(), 1, 120)) {
+            stay.setErrorMessage(getString(R.string.apply_extra_invalid_stay));
+            ok = false;
+        }
+        String incomeText = income.getTrimmedText();
+        if (!incomeText.isEmpty()) {
+            try {
+                if (Double.parseDouble(incomeText) < 0) throw new NumberFormatException();
+            } catch (NumberFormatException e) {
+                income.setErrorMessage(getString(R.string.apply_extra_invalid_income));
+                ok = false;
+            }
+        }
+        if (occupation.getTrimmedText().length() > 100) {
+            occupation.setErrorMessage(getString(R.string.apply_extra_invalid_text));
+            ok = false;
+        }
+        if (references.getTrimmedText().length() > 500) {
+            references.setErrorMessage(getString(R.string.apply_extra_invalid_text));
+            ok = false;
+        }
+        return ok;
+    }
+
+    private static boolean inRange(@NonNull String text, int min, int max) {
+        if (text.isEmpty()) return true;
+        try {
+            int value = Integer.parseInt(text);
+            return value >= min && value <= max;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     private void bindFlatHeader() {
@@ -200,7 +288,7 @@ public class ApplyFlatFragment extends Fragment {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
                 requireContext(),
-                selected ? R.color.navy_primary : R.color.text_primary
+                selected ? R.color.brand_on_primary : R.color.text_primary
         ));
     }
 

@@ -41,6 +41,7 @@ public class BuildingEditorViewModel extends AndroidViewModel {
     private final MutableLiveData<String> errorMessage = new MutableLiveData<>();
     private final MutableLiveData<Event<String>> savedSuccess = new MutableLiveData<>();
     private final MutableLiveData<Event<String>> deletedSuccess = new MutableLiveData<>();
+    private final MutableLiveData<Event<String>> batchDone = new MutableLiveData<>();
 
     private final List<EditorPhotoAdapter.PhotoItem> photos = new ArrayList<>();
     private final List<FlatPayloadDto> draftFlats = new ArrayList<>();
@@ -71,6 +72,38 @@ public class BuildingEditorViewModel extends AndroidViewModel {
 
     public LiveData<Event<String>> getDeletedSuccess() {
         return deletedSuccess;
+    }
+
+    public LiveData<Event<String>> getBatchDone() {
+        return batchDone;
+    }
+
+    public boolean canBatchFlats() {
+        return sessionManager.hasPermission(PermissionConstants.PROPERTY_FLAT_BATCH_CREATE);
+    }
+
+    public boolean canViewManagers() {
+        return sessionManager.hasAnyPermission(
+                PermissionConstants.PROPERTY_MANAGER_VIEW, PermissionConstants.PROPERTY_MANAGER_CREATE);
+    }
+
+    /** Sends the queued draft flats of an existing building in one all-or-nothing request. */
+    public void submitBatch() {
+        PropertyDto editing = existingProperty.getValue();
+        if (editing == null || editing.getId() == null || draftFlats.isEmpty()
+                || Boolean.TRUE.equals(saving.getValue())) return;
+        saving.setValue(true);
+        errorMessage.setValue(null);
+        propertyRepository.addFlatsBatch(editing.getId(), new ArrayList<>(draftFlats), result -> {
+            saving.postValue(false);
+            if (result.isSuccess()) {
+                draftFlats.clear();
+                batchDone.postValue(new Event<>("done"));
+                refreshProperty(editing.getId());
+            } else if (result.getStatus() != ApiResult.Status.UNAUTHORIZED) {
+                errorMessage.postValue(result.getMessage());
+            }
+        });
     }
 
     public boolean canDeleteProperty() {

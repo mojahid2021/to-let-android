@@ -22,7 +22,7 @@
             style="@style/ToLetChip"
             android:background="@drawable/bg_chip_selected"
             android:text="All"
-            android:textColor="@color/white" />
+            android:textColor="@color/brand_on_primary" />
 
         <TextView
             android:id="@+id/chip_open"
@@ -63,7 +63,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:clipToPadding="false"
-                android:paddingBottom="104dp" />
+                android:paddingBottom="24dp" />
         </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
 
         <TextView

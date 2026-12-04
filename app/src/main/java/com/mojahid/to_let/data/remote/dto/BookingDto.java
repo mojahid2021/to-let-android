@@ -23,6 +23,21 @@ public class BookingDto implements Serializable {
     @SerializedName("startDate")
     private String startDate;
 
+    @SerializedName("endDate")
+    private String endDate;
+
+    @SerializedName("endedAt")
+    private String endedAt;
+
+    @SerializedName("agreementSignedAt")
+    private String agreementSignedAt;
+
+    @SerializedName("outstandingAmount")
+    private Double outstandingAmount;
+
+    @SerializedName("currency")
+    private String currency;
+
     @SerializedName("note")
     private String note;
 
@@ -66,6 +81,26 @@ public class BookingDto implements Serializable {
 
     public String getStartDate() {
         return startDate;
+    }
+
+    public String getEndDate() {
+        return endDate;
+    }
+
+    public String getEndedAt() {
+        return endedAt;
+    }
+
+    public String getAgreementSignedAt() {
+        return agreementSignedAt;
+    }
+
+    public Double getOutstandingAmount() {
+        return outstandingAmount;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 
     public String getNote() {

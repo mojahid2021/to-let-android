@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/bg_canvas"
@@ -15,96 +16,285 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
-        <ScrollView
+        <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+            android:id="@+id/swipe_refresh"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:fillViewport="true">
+            android:layout_height="match_parent">
 
-            <LinearLayout
+            <androidx.core.widget.NestedScrollView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:paddingStart="20dp"
-                android:paddingTop="20dp"
-                android:paddingEnd="20dp"
-                android:paddingBottom="32dp">
-
-            <TextView
-                android:id="@+id/tv_saved_intro"
-                style="@style/ToLetTextBody"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/saved_intro"
-                android:textColor="@color/text_secondary" />
-
-            <ProgressBar
-                android:id="@+id/progress_saved"
-                style="?android:attr/progressBarStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="32dp"
-                android:visibility="gone" />
-
-            <!-- Empty state: clean centered card -->
-            <LinearLayout
-                android:id="@+id/layout_saved_empty"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:background="@drawable/bg_home_property_card"
-                android:orientation="vertical"
-                android:padding="22dp"
-                android:visibility="gone">
-
-                <ImageView
-                    android:layout_width="wrap_content"
-                    android:layout_height="48dp"
-                    android:layout_marginBottom="12dp"
-                    android:adjustViewBounds="true"
-                    android:contentDescription="@string/app_name"
-                    android:scaleType="fitStart"
-                    android:src="@drawable/to_let_logo" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/archivo_bold"
-                    android:text="@string/saved_empty_title"
-                    android:textColor="@color/text_primary"
-                    android:textSize="17sp" />
-
-                <TextView
-                    style="@style/ToLetTextBody"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/saved_empty_body"
-                    android:textColor="@color/text_secondary" />
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fillViewport="true"
+                android:overScrollMode="ifContentScrolls">
 
                 <LinearLayout
-                    android:id="@+id/saved_browse_slot"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:orientation="vertical" />
-            </LinearLayout>
+                    android:orientation="vertical"
+                    android:paddingStart="18dp"
+                    android:paddingTop="14dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="32dp">
 
-            <!-- Comparison table: one column per saved home, rows aligned -->
-            <HorizontalScrollView
-                android:id="@+id/scroll_saved_table"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:visibility="gone">
+                    <com.mojahid.to_let.ui.common.AlertBannerView
+                        android:id="@+id/alert_banner"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:visibility="gone" />
 
-                <LinearLayout
-                    android:id="@+id/saved_table"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-            </HorizontalScrollView>
-            </LinearLayout>
-        </ScrollView>
+                    <ProgressBar
+                        android:id="@+id/progress_saved"
+                        style="?android:attr/progressBarStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center_horizontal"
+                        android:layout_marginTop="40dp"
+                        android:visibility="gone" />
+
+                    <!-- Empty State Card -->
+                    <LinearLayout
+                        android:id="@+id/layout_saved_empty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:background="@drawable/bg_dashboard_card_outlined"
+                        android:gravity="center_horizontal"
+                        android:orientation="vertical"
+                        android:padding="26dp"
+                        android:visibility="gone">
+
+                        <ImageView
+                            android:layout_width="56dp"
+                            android:layout_height="56dp"
+                            android:background="@drawable/bg_icon_disc"
+                            android:contentDescription="@null"
+                            android:padding="15dp"
+                            android:src="@drawable/ic_heart_outline"
+                            app:tint="@color/home_heart_saved" />
+
+                        <TextView
+                            style="@style/ToLetTextSectionLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:gravity="center"
+                            android:text="@string/saved_empty_title"
+                            android:textSize="17sp" />
+
+                        <TextView
+                            style="@style/ToLetTextBody"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:gravity="center"
+                            android:text="@string/saved_empty_body"
+                            android:textColor="@color/text_secondary" />
+
+                        <LinearLayout
+                            android:id="@+id/saved_browse_slot"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:orientation="vertical" />
+                    </LinearLayout>
+
+                    <!-- Saved Content -->
+                    <LinearLayout
+                        android:id="@+id/layout_saved_content"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone">
+
+                        <include
+                            android:id="@+id/hero_saved"
+                            layout="@layout/view_saved_hero" />
+
+                        <!-- Segmented View Switcher: Cards / Compare -->
+                        <LinearLayout
+                            android:id="@+id/toggle_view_mode"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/bg_seg_track"
+                            android:orientation="horizontal"
+                            android:padding="4dp">
+
+                            <TextView
+                                android:id="@+id/btn_tab_cards"
+                                style="@style/ToLetSegmentedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:text="@string/saved_tab_cards" />
+
+                            <TextView
+                                android:id="@+id/btn_tab_compare"
+                                style="@style/ToLetSegmentedButton"
+                                android:layout_width="0dp"
+                                android:layout_height="36dp"
+                                android:layout_weight="1"
+                                android:text="@string/saved_tab_compare" />
+                        </LinearLayout>
+
+                        <!-- Quick Filter + Clear All Row -->
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:id="@+id/chip_available_only"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_bill_chip_outlined"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/archivo_bold"
+                                android:gravity="center"
+                                android:paddingStart="13dp"
+                                android:paddingEnd="13dp"
+                                android:text="@string/saved_filter_available_only"
+                                android:textColor="@color/text_primary"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tv_filter_count"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:fontFamily="@font/archivo"
+                                android:maxLines="1"
+                                android:textColor="@color/text_muted"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/btn_clear_all"
+                                android:layout_width="wrap_content"
+                                android:layout_height="34dp"
+                                android:background="@drawable/bg_pill_red"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/archivo_bold"
+                                android:gravity="center"
+                                android:paddingStart="13dp"
+                                android:paddingEnd="13dp"
+                                android:text="@string/saved_clear_all"
+                                android:textColor="@color/status_error"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <!-- Filtered-Empty State -->
+                        <LinearLayout
+                            android:id="@+id/layout_filter_empty"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_dashboard_card_outlined"
+                            android:gravity="center_horizontal"
+                            android:orientation="vertical"
+                            android:padding="22dp"
+                            android:visibility="gone">
+
+                            <TextView
+                                style="@style/ToLetTextSectionLabel"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:gravity="center"
+                                android:text="@string/saved_filter_empty_title"
+                                android:textSize="15.5sp" />
+
+                            <TextView
+                                style="@style/ToLetTextCaption"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="6dp"
+                                android:gravity="center"
+                                android:text="@string/saved_filter_empty_body"
+                                android:textSize="12.5sp" />
+
+                            <TextView
+                                android:id="@+id/btn_show_all_saved"
+                                android:layout_width="wrap_content"
+                                android:layout_height="36dp"
+                                android:layout_marginTop="14dp"
+                                android:background="@drawable/bg_pill_blue"
+                                android:clickable="true"
+                                android:focusable="true"
+                                android:fontFamily="@font/archivo_bold"
+                                android:gravity="center"
+                                android:paddingStart="16dp"
+                                android:paddingEnd="16dp"
+                                android:text="@string/saved_filter_show_all"
+                                android:textColor="@color/brand_primary"
+                                android:textSize="12.5sp" />
+                        </LinearLayout>
+
+                        <!-- Cards View -->
+                        <androidx.recyclerview.widget.RecyclerView
+                            android:id="@+id/recycler_saved"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:nestedScrollingEnabled="false" />
+
+                        <!-- Compare Table View -->
+                        <LinearLayout
+                            android:id="@+id/card_compare_table"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:background="@drawable/bg_dashboard_card_outlined"
+                            android:orientation="vertical"
+                            android:padding="14dp"
+                            android:visibility="gone">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    style="@style/ToLetTextSectionLabel"
+                                    android:layout_width="0dp"
+                                    android:layout_height="wrap_content"
+                                    android:layout_weight="1"
+                                    android:text="@string/saved_compare_title"
+                                    android:textSize="14sp" />
+
+                                <TextView
+                                    style="@style/ToLetTextCaption"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/saved_compare_hint"
+                                    android:textColor="@color/text_muted"
+                                    android:textSize="11.5sp" />
+                            </LinearLayout>
+
+                            <HorizontalScrollView
+                                android:id="@+id/scroll_saved_table"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="12dp"
+                                android:scrollbars="none">
+
+                                <LinearLayout
+                                    android:id="@+id/saved_table"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:orientation="vertical" />
+                            </HorizontalScrollView>
+                        </LinearLayout>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.core.widget.NestedScrollView>
+        </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
     </com.mojahid.to_let.ui.common.MainSheetView>
 </LinearLayout>

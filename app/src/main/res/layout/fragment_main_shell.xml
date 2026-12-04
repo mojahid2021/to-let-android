@@ -117,7 +117,7 @@
         </LinearLayout>
 
         <LinearLayout
-            android:id="@+id/nav_dashboard"
+            android:id="@+id/nav_maps"
             style="@style/ToLetNavTab">
 
             <FrameLayout
@@ -132,17 +132,17 @@
                     android:layout_gravity="center"
                     android:contentDescription="@null"
                     android:duplicateParentState="true"
-                    android:src="@drawable/ic_dashboard"
+                    android:src="@drawable/ic_map"
                     app:tint="@color/nav_item_color" />
             </FrameLayout>
 
             <TextView
-                android:id="@+id/tv_nav_dashboard"
+                android:id="@+id/tv_nav_maps"
                 style="@style/ToLetNavLabel"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="@string/tab_dashboard" />
+                android:text="@string/tab_maps" />
         </LinearLayout>
 
         <LinearLayout

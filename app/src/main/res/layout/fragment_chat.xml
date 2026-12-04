@@ -179,7 +179,7 @@
                     android:layout_gravity="center"
                     android:contentDescription="Send message"
                     android:src="@drawable/ic_send"
-                    app:tint="@color/white" />
+                    app:tint="@color/brand_on_primary" />
                 </FrameLayout>
             </LinearLayout>
         </LinearLayout>

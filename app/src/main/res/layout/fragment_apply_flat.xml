@@ -59,7 +59,7 @@
                     android:fontFamily="@font/archivo_bold"
                     android:gravity="center"
                     android:text="✓"
-                    android:textColor="@color/white"
+                    android:textColor="@color/text_on_brand"
                     android:textSize="14sp" />
 
                 <LinearLayout
@@ -243,6 +243,19 @@
                 android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_muted"
                 android:textSize="14sp" />
+
+            <TextView
+                style="@style/ToLetTextSectionLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:text="@string/apply_extra_title" />
+
+            <LinearLayout
+                android:id="@+id/layout_applicant_extra"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
 
             <TextView
                 style="@style/ToLetTextCaption"

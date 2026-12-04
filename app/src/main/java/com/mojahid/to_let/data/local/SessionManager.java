@@ -13,6 +13,7 @@ import com.mojahid.to_let.data.remote.dto.UserDto;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
@@ -194,6 +195,13 @@ public class SessionManager {
         synchronized (lock) {
             Set<String> saved = prefs.getStringSet(KEY_SAVED_PROPERTIES, Collections.emptySet());
             return new ArrayList<>(saved);
+        }
+    }
+
+    /** Replaces the local hearts with the server's favorites. */
+    public void replaceSavedProperties(@NonNull Collection<String> propertyIds) {
+        synchronized (lock) {
+            prefs.edit().putStringSet(KEY_SAVED_PROPERTIES, new HashSet<>(propertyIds)).commit();
         }
     }
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="inquiry_unread_count">%1$d new</string>
+
+    <string name="notifications_title">Notifications</string>
+    <string name="notifications_subtitle_unread">%1$d unread</string>
+    <string name="notifications_mark_all_read">Mark all as read</string>
+    <string name="notifications_empty">No notifications yet.</string>
+
+    <string name="announcements_title">Announcements</string>
+    <string name="announcements_empty">No announcements right now.</string>
+
+    <string name="landlord_dashboard_title">Landlord summary</string>
+    <string name="landlord_dashboard_flats">%1$d of %2$d flats rented (%3$s%%), %4$d vacant</string>
+    <string name="landlord_dashboard_income_month">Income %1$s</string>
+    <string name="landlord_dashboard_arrears">Arrears: %1$d bills, %2$s</string>
+    <string name="landlord_dashboard_arrear_row">%1$s, %2$s: %3$s</string>
+    <string name="landlord_dashboard_arrear_sub">%1$s, due %2$s</string>
+    <string name="landlord_dashboard_vacant">Vacant flats</string>
+    <string name="landlord_dashboard_vacant_sub">Vacant %1$d days</string>
+    <string name="landlord_dashboard_leases">Leases ending in 60 days: %1$d</string>
+    <string name="landlord_dashboard_lease_sub">%1$s, ends %2$s</string>
+    <string name="landlord_dashboard_trend">Income, last 6 months</string>
+</resources>

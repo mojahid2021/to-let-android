@@ -13,6 +13,7 @@ import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.ParticipantDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.ItemLandlordVisitBinding;
+import com.mojahid.to_let.ui.rental.TourActions;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class LandlordVisitAdapter extends RecyclerView.Adapter<LandlordVisitAdap
         void onConfirmVisit(@NonNull TourDto tour);
         void onDeclineVisit(@NonNull TourDto tour);
         void onMessageTenant(@NonNull TourDto tour);
+        void onRescheduleTour(@NonNull TourDto tour);
         @NonNull String resolvePropertyTitle(@NonNull String propertyId);
     }
 
@@ -82,9 +84,10 @@ public class LandlordVisitAdapter extends RecyclerView.Adapter<LandlordVisitAdap
         String tenantFirstName = tenant != null && tenant.getFirstName() != null && !tenant.getFirstName().isEmpty()
                 ? tenant.getFirstName()
                 : tenantFullName;
-        String propTitle = tour.getProperty() != null && tour.getProperty().getTitle() != null
-                ? tour.getProperty().getTitle()
-                : listener.resolvePropertyTitle(tour.getPropertyId() != null ? tour.getPropertyId() : "");
+        String propTitle = listener.resolvePropertyTitle(tour.getPropertyId() != null ? tour.getPropertyId() : "");
+        if (tour.getFlat() != null && tour.getFlat().getFlatNumber() != null) {
+            propTitle += " · Flat " + tour.getFlat().getFlatNumber();
+        }
         holder.binding.tvTenantBuilding.setText(tenantFullName + " · " + propTitle);
 
         String note = tour.getNote();
@@ -132,6 +135,9 @@ public class LandlordVisitAdapter extends RecyclerView.Adapter<LandlordVisitAdap
                 break;
         }
 
+        holder.binding.btnReschedule.setVisibility(
+                TourActions.canReschedule(ctx, tour) ? View.VISIBLE : View.GONE);
+        holder.binding.btnReschedule.setOnClickListener(v -> listener.onRescheduleTour(tour));
         holder.binding.btnConfirm.setOnClickListener(v -> listener.onConfirmVisit(tour));
         holder.binding.btnDecline.setOnClickListener(v -> listener.onDeclineVisit(tour));
         holder.binding.btnMessageTenant.setOnClickListener(v -> listener.onMessageTenant(tour));

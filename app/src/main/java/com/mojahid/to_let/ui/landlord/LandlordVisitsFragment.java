@@ -19,6 +19,7 @@ import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.FragmentLandlordVisitsBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
+import com.mojahid.to_let.ui.rental.TourActions;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -115,7 +116,7 @@ public class LandlordVisitsFragment extends Fragment implements LandlordVisitAda
     private void applyChip(@NonNull TextView chip, boolean selected) {
         chip.setBackgroundResource(selected ? R.drawable.bg_chip_selected : R.drawable.bg_chip_normal);
         chip.setTextColor(ContextCompat.getColor(
-                requireContext(), selected ? R.color.navy_primary : R.color.text_primary
+                requireContext(), selected ? R.color.brand_on_primary : R.color.text_primary
         ));
     }
 
@@ -150,6 +151,11 @@ public class LandlordVisitsFragment extends Fragment implements LandlordVisitAda
         if (tour.getId() != null) {
             viewModel.updateTourStatus(tour.getId(), "DECLINED");
         }
+    }
+
+    @Override
+    public void onRescheduleTour(@NonNull TourDto tour) {
+        TourActions.reschedule(requireContext(), tour, viewModel::loadDashboard);
     }
 
     @Override

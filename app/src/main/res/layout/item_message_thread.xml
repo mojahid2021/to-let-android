@@ -18,7 +18,7 @@
         android:background="@drawable/bg_circle_primary"
         android:fontFamily="@font/archivo_bold"
         android:gravity="center"
-        android:textColor="@color/white"
+        android:textColor="@color/brand_on_primary"
         android:textSize="14sp" />
 
     <LinearLayout

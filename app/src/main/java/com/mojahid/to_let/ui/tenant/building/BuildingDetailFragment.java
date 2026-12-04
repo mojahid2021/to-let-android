@@ -31,6 +31,7 @@ import com.mojahid.to_let.data.remote.dto.FlatDto;
 import com.mojahid.to_let.data.remote.dto.PropertyDto;
 import com.mojahid.to_let.data.remote.dto.TourDto;
 import com.mojahid.to_let.databinding.FragmentBuildingDetailBinding;
+import com.mojahid.to_let.ui.engagement.PropertyReviewsSection;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.FullBleedStatusBar;
 import com.mojahid.to_let.ui.common.PhotoSlideAdapter;
@@ -161,6 +162,7 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         if (propertyId != null && !propertyId.isEmpty()) {
             updateBookmarkIcon();
             viewModel.loadBuilding(propertyId);
+            PropertyReviewsSection.attach(this, binding.slotReviews, propertyId);
         }
     }
 
@@ -691,6 +693,7 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         PropertyDto prop = viewModel.getProperty().getValue();
         binding.slotApplyFlats.removeAllViews();
         if (prop == null || available == 0 || viewModel.isOwnBuilding(prop) || !viewModel.canApplyForFlats()) {
+            binding.layoutApplyFlatsSection.setVisibility(View.GONE);
             return;
         }
         FlatDto firstAvailable = null;
@@ -701,6 +704,7 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
             }
         }
         final FlatDto initial = firstAvailable;
+        binding.layoutApplyFlatsSection.setVisibility(View.VISIBLE);
         binding.slotApplyFlats.addView(UiKit.createButton(requireContext(),
                 getString(R.string.building_apply_flats), UiKit.ButtonStyle.PRIMARY,
                 v -> navigator.openApplyFlat(prop, initial)));
@@ -711,10 +715,10 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
         if (prop == null) return;
 
         if (viewModel.isOwnBuilding(prop)) {
-            binding.btnBookVisit.setVisibility(View.GONE);
+            binding.layoutBottomBar.setVisibility(View.GONE);
             return;
         }
-        binding.btnBookVisit.setVisibility(View.VISIBLE);
+        binding.layoutBottomBar.setVisibility(View.VISIBLE);
         TourDto activeTour = viewModel.getActiveTour().getValue();
         if (activeTour != null) {
             binding.btnBookVisit.setText("View scheduled visit");
@@ -731,8 +735,12 @@ public class BuildingDetailFragment extends Fragment implements FullBleedStatusB
             return;
         }
         PropertyDto prop = viewModel.getProperty().getValue();
-        if (prop != null) {
-            navigator.openBookVisit(prop);
+        if (prop == null) return;
+        for (FlatDto f : prop.getFlats()) {
+            if (f.isAvailable()) {
+                navigator.openBookVisit(prop, f);
+                return;
+            }
         }
     }
 

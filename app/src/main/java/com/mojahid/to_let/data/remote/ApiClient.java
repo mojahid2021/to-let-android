@@ -21,8 +21,17 @@ public class ApiClient {
     private final PropertyApiService propertyApiService;
     private final TourApiService tourApiService;
     private final BookingApiService bookingApiService;
+    private final InspectionApiService inspectionApiService;
+    private final DocumentApiService documentApiService;
     private final InquiryApiService inquiryApiService;
     private final BillApiService billApiService;
+    private final DepositApiService depositApiService;
+    private final MaintenanceApiService maintenanceApiService;
+    private final EngagementApiService engagementApiService;
+    private final NotificationApiService notificationApiService;
+    private final AnnouncementApiService announcementApiService;
+    private final DashboardApiService dashboardApiService;
+    private final LegalApiService legalApiService;
 
     public ApiClient(@NonNull SessionManager sessionManager, @NonNull Gson gson) {
         OkHttpClient.Builder okHttpBuilder = new OkHttpClient.Builder()
@@ -54,8 +63,17 @@ public class ApiClient {
         this.propertyApiService = retrofit.create(PropertyApiService.class);
         this.tourApiService = retrofit.create(TourApiService.class);
         this.bookingApiService = retrofit.create(BookingApiService.class);
+        this.inspectionApiService = retrofit.create(InspectionApiService.class);
+        this.documentApiService = retrofit.create(DocumentApiService.class);
         this.inquiryApiService = retrofit.create(InquiryApiService.class);
         this.billApiService = retrofit.create(BillApiService.class);
+        this.depositApiService = retrofit.create(DepositApiService.class);
+        this.maintenanceApiService = retrofit.create(MaintenanceApiService.class);
+        this.engagementApiService = retrofit.create(EngagementApiService.class);
+        this.notificationApiService = retrofit.create(NotificationApiService.class);
+        this.announcementApiService = retrofit.create(AnnouncementApiService.class);
+        this.dashboardApiService = retrofit.create(DashboardApiService.class);
+        this.legalApiService = retrofit.create(LegalApiService.class);
     }
 
     @NonNull
@@ -89,8 +107,53 @@ public class ApiClient {
     }
 
     @NonNull
+    public InspectionApiService getInspectionApiService() {
+        return inspectionApiService;
+    }
+
+    @NonNull
+    public DocumentApiService getDocumentApiService() {
+        return documentApiService;
+    }
+
+    @NonNull
     public BillApiService getBillApiService() {
         return billApiService;
+    }
+
+    @NonNull
+    public EngagementApiService getEngagementApiService() {
+        return engagementApiService;
+    }
+
+    @NonNull
+    public LegalApiService getLegalApiService() {
+        return legalApiService;
+    }
+
+    @NonNull
+    public NotificationApiService getNotificationApiService() {
+        return notificationApiService;
+    }
+
+    @NonNull
+    public AnnouncementApiService getAnnouncementApiService() {
+        return announcementApiService;
+    }
+
+    @NonNull
+    public DashboardApiService getDashboardApiService() {
+        return dashboardApiService;
+    }
+
+    @NonNull
+    public DepositApiService getDepositApiService() {
+        return depositApiService;
+    }
+
+    @NonNull
+    public MaintenanceApiService getMaintenanceApiService() {
+        return maintenanceApiService;
     }
 
     public InquiryApiService getInquiryApiService() {

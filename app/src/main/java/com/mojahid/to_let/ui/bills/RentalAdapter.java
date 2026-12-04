@@ -1,6 +1,8 @@
 package com.mojahid.to_let.ui.bills;
 
+import android.content.Context;
 import android.view.LayoutInflater;
+import android.view.View;
 import android.view.ViewGroup;
 
 import androidx.annotation.NonNull;
@@ -9,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.mojahid.to_let.R;
 import com.mojahid.to_let.data.remote.dto.BillRentalDto;
 import com.mojahid.to_let.databinding.ItemBillRentalBinding;
+import com.mojahid.to_let.ui.common.UiKit;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.util.ArrayList;
@@ -59,10 +62,11 @@ final class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.Holder> {
         Holder(@NonNull ItemBillRentalBinding binding) {
             super(binding.getRoot());
             this.b = binding;
+            UiKit.attachPressScale(b.btnRentalAdd);
         }
 
         void bind(@NonNull BillRentalDto rental) {
-            android.content.Context ctx = itemView.getContext();
+            Context ctx = itemView.getContext();
             BillRentalDto.Property property = rental.getProperty();
             BillRentalDto.Flat flat = rental.getFlat();
             BillRentalDto.Tenant tenant = rental.getTenant();
@@ -81,7 +85,7 @@ final class RentalAdapter extends RecyclerView.Adapter<RentalAdapter.Holder> {
                 b.tvRentalTenantLine.setText(ctx.getString(R.string.bills_rental_tenant_line,
                         tenant.getPhone(), BillFormat.datePart(rental.getStartDate())));
             }
-            b.btnRentalAdd.setVisibility(canAddBill ? android.view.View.VISIBLE : android.view.View.GONE);
+            b.btnRentalAdd.setVisibility(canAddBill ? View.VISIBLE : View.GONE);
             b.btnRentalAdd.setOnClickListener(v -> listener.onAddUtility(rental));
         }
     }

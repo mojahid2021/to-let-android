@@ -194,7 +194,7 @@ public class FlatDetailViewModel extends AndroidViewModel {
         TourDto activeUpcomingTour = null;
         if (tours != null) {
             for (TourDto t : tours) {
-                if (!propertyId.equals(t.getPropertyId())) continue;
+                if (!flat.getId().equals(t.getFlatId())) continue;
                 String st = t.getStatus() != null ? t.getStatus().toUpperCase() : "";
                 if ("CONFIRMED".equals(st) && DateTimeUtils.isPastOrNow(t.getScheduledAt())) {
                     pastConfirmedTour = t;

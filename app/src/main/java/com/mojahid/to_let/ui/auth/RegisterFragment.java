@@ -1,8 +1,11 @@
 package com.mojahid.to_let.ui.auth;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.SpannableStringBuilder;
 import android.text.Spanned;
@@ -35,6 +38,10 @@ public class RegisterFragment extends Fragment {
     private FragmentRegisterBinding binding;
     private RegisterViewModel viewModel;
     private AuthNavigator navigator;
+    @Nullable
+    private String termsUrl;
+    @Nullable
+    private String privacyUrl;
 
     public static RegisterFragment newInstance() {
         return new RegisterFragment();
@@ -109,11 +116,13 @@ public class RegisterFragment extends Fragment {
         sb.setSpan(new ClickableSpan() {
             @Override
             public void onClick(@NonNull View widget) {
-                CustomToast.showInfo(
-                        requireContext(),
-                        getString(R.string.toast_terms_info_title),
-                        getString(R.string.toast_terms_info_message)
-                );
+                if (!openLegalLink(termsUrl)) {
+                    CustomToast.showInfo(
+                            requireContext(),
+                            getString(R.string.toast_terms_info_title),
+                            getString(R.string.toast_terms_info_message)
+                    );
+                }
             }
 
             @Override
@@ -132,11 +141,13 @@ public class RegisterFragment extends Fragment {
         sb.setSpan(new ClickableSpan() {
             @Override
             public void onClick(@NonNull View widget) {
-                CustomToast.showInfo(
-                        requireContext(),
-                        getString(R.string.toast_privacy_info_title),
-                        getString(R.string.toast_privacy_info_message)
-                );
+                if (!openLegalLink(privacyUrl)) {
+                    CustomToast.showInfo(
+                            requireContext(),
+                            getString(R.string.toast_privacy_info_title),
+                            getString(R.string.toast_privacy_info_message)
+                    );
+                }
             }
 
             @Override
@@ -154,7 +165,21 @@ public class RegisterFragment extends Fragment {
         binding.tvTermsNotice.setHighlightColor(Color.TRANSPARENT);
     }
 
+    private boolean openLegalLink(@Nullable String url) {
+        if (url == null || url.isEmpty()) return false;
+        try {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            return true;
+        } catch (ActivityNotFoundException e) {
+            return false;
+        }
+    }
+
     private void observeViewModel() {
+        viewModel.getLegal().observe(getViewLifecycleOwner(), legal -> {
+            termsUrl = legal.getTermsUrl();
+            privacyUrl = legal.getPrivacyUrl();
+        });
         viewModel.getLoading().observe(getViewLifecycleOwner(), isLoading ->
                 binding.btnRegister.setLoading(Boolean.TRUE.equals(isLoading))
         );

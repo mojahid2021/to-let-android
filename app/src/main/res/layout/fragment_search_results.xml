@@ -120,7 +120,7 @@
                             android:layout_gravity="center"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_filter"
-                            app:tint="@color/white" />
+                            app:tint="@color/text_on_brand" />
 
                         <View
                             android:id="@+id/view_filter_active_dot"
@@ -176,6 +176,15 @@
                         android:maxLines="1"
                         android:textColor="@color/text_secondary"
                         android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/btn_save_search"
+                        style="@style/ToLetTextLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/search_save_action"
+                        android:visibility="gone" />
 
                     <ImageButton
                         android:id="@+id/btn_mode_map"
@@ -419,7 +428,7 @@
                     android:layout_height="36dp"
                     android:background="@drawable/bg_chip_selected"
                     android:text="@string/search_map_view"
-                    android:textColor="@color/white"
+                    android:textColor="@color/brand_on_primary"
                     android:textSize="12.5sp" />
 
                 <TextView

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="deposits_title">Deposits and advance rent</string>
+    <string name="deposits_tab_mine">My deposits</string>
+    <string name="deposits_btn_record">Record deposit</string>
+    <string name="deposits_btn_movement">Record movement</string>
+    <string name="deposits_empty">No deposits yet.</string>
+    <string name="deposits_no_permission">Your account cannot view deposits.</string>
+    <string name="deposits_kind_deposit">Security deposit</string>
+    <string name="deposits_kind_advance">Advance rent</string>
+    <string name="deposits_summary">Received %1$s · Deducted %2$s · Refunded %3$s</string>
+    <string name="deposits_balance">Balance %1$s</string>
+    <string name="deposits_type_received">Received</string>
+    <string name="deposits_type_deducted">Deducted</string>
+    <string name="deposits_type_refunded">Refunded</string>
+    <string name="deposits_form_rental">Rental</string>
+    <string name="deposits_form_rental_id">Rental ID</string>
+    <string name="deposits_form_kind">Kind</string>
+    <string name="deposits_form_amount">Amount (BDT)</string>
+    <string name="deposits_form_note">Note (optional)</string>
+    <string name="deposits_form_type">Movement</string>
+    <string name="deposits_form_submit_create">Record deposit</string>
+    <string name="deposits_form_submit_movement">Save movement</string>
+    <string name="deposits_movement_title">Record movement</string>
+    <string name="deposits_err_rental">Choose a rental.</string>
+    <string name="deposits_err_amount">Enter an amount above 0 with at most two decimals.</string>
+    <string name="deposits_fb_created">Deposit recorded.</string>
+    <string name="deposits_fb_movement">Movement saved.</string>
+    <string name="deposits_err_generic">Something went wrong. Please try again.</string>
+</resources>

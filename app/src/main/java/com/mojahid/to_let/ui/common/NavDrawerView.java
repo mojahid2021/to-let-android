@@ -146,6 +146,11 @@ public class NavDrawerView extends LinearLayout {
                     host.closeDrawer();
                     navigator.switchShellTab(MainShellFragment.TAB_SAVED);
                 });
+        addNavRow(browseCard, R.drawable.ic_map, R.string.tab_maps,
+                activeTab == MainShellFragment.TAB_MAPS, null, () -> {
+                    host.closeDrawer();
+                    navigator.switchShellTab(MainShellFragment.TAB_MAPS);
+                });
         addNavRow(browseCard, R.drawable.ic_location_pin_outline, R.string.account_row_neighborhoods,
                 false, null, () -> {
                     host.closeDrawer();
@@ -157,11 +162,11 @@ public class NavDrawerView extends LinearLayout {
         if (signedIn) {
             boolean canTours = session.hasAnyPermission(
                     PermissionConstants.TOUR_MY_REQUESTS_VIEW,
-                    PermissionConstants.TOUR_PROPERTY_REQUESTS_VIEW,
+                    PermissionConstants.TOUR_LANDLORD_INBOX_VIEW,
                     PermissionConstants.TOUR_REQUEST_CREATE);
             boolean canApplications = session.hasAnyPermission(
                     PermissionConstants.BOOKING_MY_APPLICATIONS_VIEW,
-                    PermissionConstants.BOOKING_PROPERTY_APPLICATIONS_VIEW,
+                    PermissionConstants.BOOKING_LANDLORD_INBOX_VIEW,
                     PermissionConstants.BOOKING_APPLICATION_CREATE);
             boolean canProperties = session.hasAnyPermission(
                     PermissionConstants.PROPERTY_MY_PROPERTIES_VIEW,
@@ -174,14 +179,24 @@ public class NavDrawerView extends LinearLayout {
                     PermissionConstants.BILL_SUMMARY_VIEW,
                     PermissionConstants.BILL_RENTAL_VIEW,
                     PermissionConstants.BILL_RENT_GENERATE,
-                    PermissionConstants.BILL_BILL_CREATE);
+                    PermissionConstants.BILL_BILL_CREATE,
+                    PermissionConstants.BILL_MY_BILLS_VIEW);
+
+            boolean canDeposits = session.hasAnyPermission(
+                    PermissionConstants.DEPOSIT_VIEW,
+                    PermissionConstants.DEPOSIT_MY_VIEW,
+                    PermissionConstants.DEPOSIT_CREATE);
+            boolean canMaintenance = session.hasAnyPermission(
+                    PermissionConstants.MAINTENANCE_MY_REQUESTS_VIEW,
+                    PermissionConstants.MAINTENANCE_PROPERTY_REQUESTS_VIEW,
+                    PermissionConstants.MAINTENANCE_REQUEST_CREATE);
 
             addSectionHeader(container, R.string.drawer_section_activity);
             LinearLayout activityCard = createGroupCard();
             addNavRow(activityCard, R.drawable.ic_dashboard, R.string.dashboard_title,
-                    activeTab == MainShellFragment.TAB_DASHBOARD, null, () -> {
+                    false, null, () -> {
                         host.closeDrawer();
-                        navigator.switchShellTab(MainShellFragment.TAB_DASHBOARD);
+                        navigator.openDashboard();
                     });
             if (canTours) {
                 addNavRow(activityCard, R.drawable.ic_calendar_outline, R.string.dashboard_tile_tours,
@@ -218,6 +233,34 @@ public class NavDrawerView extends LinearLayout {
                             navigator.openBills();
                         });
             }
+            if (canDeposits) {
+                addNavRow(activityCard, R.drawable.ic_document, R.string.deposits_title,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openDeposits();
+                        });
+            }
+            if (canMaintenance) {
+                addNavRow(activityCard, R.drawable.ic_buildings, R.string.maintenance_title,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openMaintenance();
+                        });
+            }
+            if (session.hasPermission(PermissionConstants.SEARCH_SAVED_SEARCH_VIEW)) {
+                addNavRow(activityCard, R.drawable.ic_search_filled, R.string.nav_saved_searches,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openSavedSearches();
+                        });
+            }
+            if (session.hasPermission(PermissionConstants.REVIEW_RECEIVED_VIEW)) {
+                addNavRow(activityCard, R.drawable.ic_document_check, R.string.nav_reviews_received,
+                        false, null, () -> {
+                            host.closeDrawer();
+                            navigator.openReviewsReceived();
+                        });
+            }
             container.addView(activityCard);
         }
 
@@ -228,6 +271,11 @@ public class NavDrawerView extends LinearLayout {
                 false, null, () -> {
                     host.closeDrawer();
                     navigator.openListYourHome();
+                });
+        addNavRow(moreCard, R.drawable.ic_bell, R.string.announcements_title,
+                false, null, () -> {
+                    host.closeDrawer();
+                    navigator.openAnnouncements();
                 });
         addNavRow(moreCard, R.drawable.ic_info_circle, R.string.account_row_how,
                 false, null, () -> {

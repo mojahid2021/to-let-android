@@ -46,10 +46,10 @@ public class RentalDomainLogicTest {
         return gson.fromJson(json, FlatDto.class);
     }
 
-    private TourDto tour(String id, String propertyId, String status, String scheduledAt) {
+    private TourDto tour(String id, String flatId, String status, String scheduledAt) {
         String json = "{"
                 + "\"id\":\"" + id + "\","
-                + "\"propertyId\":\"" + propertyId + "\","
+                + "\"flatId\":\"" + flatId + "\","
                 + "\"tenantId\":\"user-1\","
                 + "\"scheduledAt\":\"" + scheduledAt + "\","
                 + "\"status\":\"" + status + "\""
@@ -62,7 +62,7 @@ public class RentalDomainLogicTest {
         String json = "{"
                 + "\"id\":\"" + id + "\","
                 + appPart
-                + "\"propertyId\":\"" + propertyId + "\","
+                + "\"flatId\":\"" + flatId + "\","
                 + "\"flatId\":\"" + flatId + "\","
                 + "\"tenantId\":\"user-1\","
                 + "\"startDate\":\"2027-01-01T00:00:00.000Z\","
@@ -103,7 +103,7 @@ public class RentalDomainLogicTest {
                 "prop-1",
                 availableFlat,
                 false,
-                Collections.singletonList(tour("t-1", "prop-1", "CONFIRMED", futureIso)),
+                Collections.singletonList(tour("t-1", "flat-1", "CONFIRMED", futureIso)),
                 Collections.emptyList()
         );
         assertEquals(FlatDetailViewModel.ActionMode.VIEW_VISIT, upcoming.actionMode);
@@ -113,7 +113,7 @@ public class RentalDomainLogicTest {
                 "prop-1",
                 availableFlat,
                 false,
-                Collections.singletonList(tour("t-2", "prop-1", "CONFIRMED", pastIso)),
+                Collections.singletonList(tour("t-2", "flat-1", "CONFIRMED", pastIso)),
                 Collections.emptyList()
         );
         assertEquals(FlatDetailViewModel.ActionMode.APPLY_NOW, eligibleToApply.actionMode);
@@ -124,7 +124,7 @@ public class RentalDomainLogicTest {
                 "prop-1",
                 availableFlat,
                 false,
-                Collections.singletonList(tour("t-2", "prop-1", "CONFIRMED", pastIso)),
+                Collections.singletonList(tour("t-2", "flat-1", "CONFIRMED", pastIso)),
                 Collections.singletonList(booking("b-1", "app-1", "prop-1", "flat-1", "APPROVED"))
         );
         assertEquals(FlatDetailViewModel.ActionMode.VIEW_APPLICATION, applied.actionMode);
@@ -210,10 +210,10 @@ public class RentalDomainLogicTest {
         String in10Days = DateTimeUtils.toIsoUtc(new Date(System.currentTimeMillis() + 10L * 86_400_000L));
 
         List<TourDto> tours = Arrays.asList(
-                tour("t-1", "prop-1", "CONFIRMED", in4Days),
-                tour("t-2", "prop-1", "PENDING", in2Days),
-                tour("t-3", "prop-1", "CANCELLED", in2Days),
-                tour("t-4", "prop-1", "PENDING", in10Days)
+                tour("t-1", "flat-1", "CONFIRMED", in4Days),
+                tour("t-2", "flat-1", "PENDING", in2Days),
+                tour("t-3", "flat-1", "CANCELLED", in2Days),
+                tour("t-4", "flat-1", "PENDING", in10Days)
         );
         List<BookingDto> bookings = Arrays.asList(
                 booking("b-1", "a-1", "prop-1", "f-1", "PENDING"),

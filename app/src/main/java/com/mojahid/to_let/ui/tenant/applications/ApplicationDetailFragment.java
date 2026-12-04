@@ -22,6 +22,7 @@ import com.mojahid.to_let.databinding.FragmentApplicationDetailBinding;
 import com.mojahid.to_let.ui.AppNavigator;
 import com.mojahid.to_let.ui.common.CustomToast;
 import com.mojahid.to_let.ui.common.PageHeaderView;
+import com.mojahid.to_let.ui.rental.RentalActions;
 import com.mojahid.to_let.util.DateTimeUtils;
 
 import java.util.ArrayList;
@@ -150,12 +151,13 @@ public class ApplicationDetailFragment extends Fragment {
             binding.lineStep23.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.status_success));
             binding.tvStep3Badge.setBackgroundResource(R.drawable.bg_circle_mint);
             binding.tvStep3Badge.setText("✓");
+            binding.tvStep3Badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_on_brand));
             binding.tvStep3Title.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_primary));
             binding.tvStep3Sub.setText("Landlord approved your application");
 
             binding.lineStep34.setBackgroundColor(ContextCompat.getColor(requireContext(), R.color.status_success));
             binding.tvStep4Badge.setBackgroundResource(R.drawable.bg_circle_primary);
-            binding.tvStep4Badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.white));
+            binding.tvStep4Badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_on_primary));
             binding.tvStep4Title.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary));
             binding.tvMoveInDate.setText("Ready for move-in on " + moveInText);
         } else if ("PENDING".equals(agg)) {
@@ -166,6 +168,7 @@ public class ApplicationDetailFragment extends Fragment {
 
             binding.tvStep3Badge.setBackgroundResource(R.drawable.bg_circle_primary);
             binding.tvStep3Badge.setText("3");
+            binding.tvStep3Badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_on_primary));
             binding.tvStep3Title.setTextColor(ContextCompat.getColor(requireContext(), R.color.brand_primary));
             binding.tvStep3Sub.setText("Waiting for the landlord's reply");
             binding.tvMoveInDate.setText(moveInText + ", if approved");
@@ -181,6 +184,18 @@ public class ApplicationDetailFragment extends Fragment {
             binding.tvStep3Title.setTextColor(ContextCompat.getColor(requireContext(), R.color.status_error_dark));
             binding.tvStep3Sub.setText("Not approved by landlord");
             binding.tvMoveInDate.setText("Closed");
+        } else if ("ENDED".equals(agg)) {
+            binding.cardStatusBanner.setBackgroundResource(R.drawable.bg_soft_card);
+            binding.tvStatusPill.setText("Ended");
+            binding.tvStatusPill.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
+            binding.tvStatusSummary.setText("This tenancy has ended.");
+
+            binding.tvStep3Badge.setBackgroundResource(R.drawable.bg_pill_grey);
+            binding.tvStep3Badge.setText("—");
+            binding.tvStep3Badge.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
+            binding.tvStep3Title.setTextColor(ContextCompat.getColor(requireContext(), R.color.text_secondary));
+            binding.tvStep3Sub.setText("Tenancy ended");
+            binding.tvMoveInDate.setText("Ended");
         } else {
             binding.cardStatusBanner.setBackgroundResource(R.drawable.bg_soft_card);
             binding.tvStatusPill.setText("Cancelled");
@@ -203,6 +218,12 @@ public class ApplicationDetailFragment extends Fragment {
         }
 
         renderPerFlatBreakdown(rows);
+
+        binding.layoutRentalActions.removeAllViews();
+        binding.layoutRentalActions.setVisibility(View.GONE);
+        for (BookingDto row : rows) {
+            RentalActions.render(requireContext(), binding.layoutRentalActions, row, false, viewModel::replaceRow);
+        }
 
         binding.btnMessageLandlord.setOnClickListener(v -> {
             if (navigator != null && primary.getPropertyId() != null) {

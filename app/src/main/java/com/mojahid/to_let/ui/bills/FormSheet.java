@@ -31,7 +31,7 @@ import java.util.Map;
 import java.util.function.Consumer;
 
 /** Bottom sheet form for the bills screens: text, date and dropdown fields with inline errors. */
-final class FormSheet {
+public final class FormSheet {
 
     private final Context ctx;
     private final Dialog dialog;
@@ -44,7 +44,7 @@ final class FormSheet {
     private final Map<String, List<String>> values = new HashMap<>();
     private Consumer<FormSheet> submitAction;
 
-    FormSheet(@NonNull Context ctx, @NonNull String title, @Nullable String subtitle) {
+    public FormSheet(@NonNull Context ctx, @NonNull String title, @Nullable String subtitle) {
         this.ctx = ctx;
         dialog = new Dialog(ctx, R.style.ToLetBottomSheetDialog);
 
@@ -91,7 +91,7 @@ final class FormSheet {
         }
     }
 
-    FormSheet text(@NonNull String key, @NonNull String label, @Nullable String value,
+    public FormSheet text(@NonNull String key, @NonNull String label, @Nullable String value,
                    @Nullable String helper, int inputType) {
         CustomTextField layout = new CustomTextField(ctx);
         layout.setLabel(label);
@@ -104,7 +104,7 @@ final class FormSheet {
         return this;
     }
 
-    FormSheet date(@NonNull String key, @NonNull String label, @NonNull String value) {
+    public FormSheet date(@NonNull String key, @NonNull String label, @NonNull String value) {
         text(key, label, value, null, InputType.TYPE_NULL);
         EditText field = inputs.get(key);
         field.setFocusable(false);
@@ -113,7 +113,7 @@ final class FormSheet {
     }
 
     /** labelsList and valuesList run in parallel; a null value means "no filter". */
-    FormSheet dropdown(@NonNull String key, @NonNull String label,
+    public FormSheet dropdown(@NonNull String key, @NonNull String label,
                        @NonNull List<String> labelsList, @NonNull List<String> valuesList, int selected) {
         CustomTextField layout = new CustomTextField(ctx);
         layout.setLabel(label);
@@ -129,13 +129,27 @@ final class FormSheet {
         return this;
     }
 
-    FormSheet submit(@NonNull String label, @NonNull Consumer<FormSheet> action) {
+    /** Makes a text field act as a button (for example a photo picker): not editable, tap runs the action. */
+    public FormSheet pick(@NonNull String key, @NonNull String label, @NonNull String value, @NonNull Runnable action) {
+        text(key, label, value, null, InputType.TYPE_NULL);
+        EditText field = inputs.get(key);
+        field.setFocusable(false);
+        field.setOnClickListener(v -> action.run());
+        return this;
+    }
+
+    public void setText(@NonNull String key, @NonNull String value) {
+        EditText field = inputs.get(key);
+        if (field != null) field.setText(value);
+    }
+
+    public FormSheet submit(@NonNull String label, @NonNull Consumer<FormSheet> action) {
         submit.setText(label);
         submitAction = action;
         return this;
     }
 
-    String text(@NonNull String key) {
+    public String text(@NonNull String key) {
         EditText field = inputs.get(key);
         if (field == null || field.getText() == null) return "";
         return field.getText().toString().trim();
@@ -143,13 +157,13 @@ final class FormSheet {
 
     /** The value behind the selected dropdown label, or null when none is chosen. */
     @Nullable
-    String choice(@NonNull String key) {
+    public String choice(@NonNull String key) {
         int index = labels.get(key).indexOf(text(key));
         return index >= 0 ? values.get(key).get(index) : null;
     }
 
     /** Shows an inline error under a field; a null or unknown key shows it at the top of the sheet. */
-    void error(@Nullable String key, @Nullable String message) {
+    public void error(@Nullable String key, @Nullable String message) {
         CustomTextField layout = key != null ? layouts.get(key) : null;
         if (layout != null) {
             layout.setErrorMessage(message);
@@ -159,24 +173,24 @@ final class FormSheet {
         topError.setVisibility(message == null ? View.GONE : View.VISIBLE);
     }
 
-    void clearErrors() {
+    public void clearErrors() {
         for (CustomTextField layout : layouts.values()) layout.clearError();
         topError.setVisibility(View.GONE);
     }
 
-    void setBusy(boolean busy) {
+    public void setBusy(boolean busy) {
         submit.setEnabled(!busy);
     }
 
-    void onDismissed(@NonNull Runnable action) {
+    public void onDismissed(@NonNull Runnable action) {
         dialog.setOnDismissListener(d -> action.run());
     }
 
-    void show() {
+    public void show() {
         dialog.show();
     }
 
-    void dismiss() {
+    public void dismiss() {
         dialog.dismiss();
     }
 
